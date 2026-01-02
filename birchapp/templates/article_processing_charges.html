@@ -1,0 +1,702 @@
+{% extends "index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="icon" href="static/images/birch logo.jpg" type="image/x-icon">
+<link rel="stylesheet" href="static/css/about.css">
+<script src="static/js/sidebar.js"></script>
+<!-- <script src="static/js/script.js"></script> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function() {
+        // Hide all section content initially
+        $(".section-content").hide();
+        $(".close-section").hide();
+    
+        // Toggle the section when clicking the open/close icon
+        $(".open-section").click(function() {
+            // Hide other sections if you want only one open at a time
+            $(".section-content").slideUp();
+            $(".open-section").show();
+            $(".close-section").hide();
+            
+            // Open the current section
+            $(this).siblings(".section-content").slideDown();
+            $(this).hide();
+            $(this).siblings(".close-section").show();
+        });
+    
+        $(".close-section").click(function() {
+            // Close the current section
+            $(this).siblings(".section-content").slideUp();
+            $(this).hide();
+            $(this).siblings(".open-section").show();
+        });
+    });
+
+    $(document).ready(function() {
+    $('.read-more-trigger').click(function() {
+        $('.read-more-wrap').toggle();
+        $('.read-more__expand-more, .read-more__expand-less').toggle();
+    });
+});
+    </script>
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 my-4 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <!-- <img src="{% static "images/background img.jpg" %}" alt="Books" class="img-fluid mb-4"> -->
+        <h1 class="display-4 text-white animated slideInDown mb-4">Article Processing Charges</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'index' %}">Home</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page">Article Processing Charges</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<div class="heading2 f1r-page-heading with-breadcrumb">
+    <span class="t-h2">How to Publish</span>
+    <span class="is-hidden float-right is-right margin-top heading5 red header-update-message"></span>
+</div>
+
+<div class="container p-for-referees__content">
+    <div class="row">
+        <div class="sidebar">
+        <!-- Sidebar Left -->
+        <div class="col-md-3">
+            <div class="sidebar section-nav heading11 js-sticky-nav">
+                <ul class="section-nav-list">
+                    <li><a href="{% url 'submit_your_research' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'submit_your_research' %}is-selected{% endif %}">Submit your Research</a></li>
+                
+                    <li><a href="{% url 'my_submissions' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'my_submissions' %}is-selected{% endif %}">My Submissions</a></li>
+                
+                    <li><a href="{% url 'article_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines' %}is-selected{% endif %}">Article Guidelines</a></li>
+                
+                    <li><a href="{% url 'article_guidelines_new' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines_new' %}is-selected{% endif %}">Article Guidelines (New Versions)</a></li>
+                
+                    <li><a href="{% url 'data_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'data_guidelines' %}is-selected{% endif %}">Data Guidelines</a></li>
+                
+                    <li><a href="{% url 'poster_slides' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'poster_slides' %}is-selected{% endif %}">Posters and Slides Guidelines</a></li>
+                
+                    <li><a href="{% url 'document_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'document_guidelines' %}is-selected{% endif %}">Document Guidelines</a></li>
+                
+                    <li><a href="{% url 'article_processing_charges' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_processing_charges' %}is-selected{% endif %}">Article Processing Charges</a></li>
+                
+                    <li><a href="{% url 'peer_review' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'peer_review' %}is-selected{% endif %}">Peer Review</a></li>
+                
+                    <ul class="subsection-nav-list">
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="peer-review"><a href="#prp" class="{% if request.path == '/peer_review/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="etr" data-pageid="peer-review"><a href="#etr" class="{% if request.path == '/peer_review/#etr' %}is-selected{% endif %}">The Editorial Team’s Role</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="uprr" data-pageid="peer-review"><a href="#uprr" class="{% if request.path == '/peer_review/#uprr' %}is-selected{% endif %}">Understanding Peer Review Reports and Statuses</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="rartr" data-pageid="peer-review"><a href="#rartr" class="{% if request.path == '/peer_review/#rartr' %}is-selected{% endif %}">Revising and Responding to Reviewers</a></li>
+                    </ul>
+                
+                    <li><a href="{% url 'find_article_reviewers' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'find_article_reviewers' %}is-selected{% endif %}">Finding Article Reviewers</a></li>
+                
+                    <ul class="subsection-nav-list">
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="tips-for-finding-referees"><a href="#prp" class="{% if request.path == '/find_article_reviewers/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="refc" data-pageid="tips-for-finding-referees"><a href="#refc" class="{% if request.path == '/find_article_reviewers/#refc' %}is-selected{% endif %}">Reviewer Criteria</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="hatfr" data-pageid="tips-for-finding-referees"><a href="#hatfr" class="{% if request.path == '/find_article_reviewers/#hatfr' %}is-selected{% endif %}">Hints and Tips for Finding Reviewers</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="dadsr" data-pageid="tips-for-finding-referees"><a href="#dadsr" class="{% if request.path == '/find_article_reviewers/#dadsr' %}is-selected{% endif %}">Dos and Don’ts for Suggesting Reviewers</a></li>
+                    </ul>
+                </ul>
+            </div>
+        </div>
+    </div>
+        <!-- Main Content -->
+        <div class="col-md-6 content">
+            <div class="main-content">
+                <div class="page-content" >
+                    <div class="c-apc__wrap">
+
+                        <h1 class="u-sr-only">Open Access Article Publishing Charges</h1>
+        <div class="t-h3 u-weight--md p-for-referees__title">Article Processing Charges</div>
+
+            <div class="heading10 section-text u-mt--2">
+                F1000Research charges an article processing charge (APC) for all articles. APCs in F1000Research are based on <a href="/for-authors/article-guidelines" class="in-text-link">article type</a>. This is in recognition of the varying editorial time and effort involved in publishing different article types. APCs are payable upon acceptance of the article, regardless of the peer review outcome.
+            </div>
+            
+            <div class="c-apc__chart-wrap u-mt--3 u-mb--2">
+
+                <div class="c-apc__chart-head">
+
+                    <div class="c-apc__chart-category selected" data-cat="a">  
+                        <div class="c-apc__chart-category-title">Category A</div>
+                        <div class="c-apc__chart-category-includes-wrap">
+                            <div class="t-body u-weight--bd">Includes:</div>
+                            <div class="c-apc__chart-includes t-body">Data Notes, Correspondence, Genome Notes, Case Studies</div>
+                            <div class="c-apc__chart-category-cost-wrap">
+                                <span class="c-apc__chart-currency-symbol">$</span>
+                                <span class="c-apc__chart-charge-value">910</span>
+                                <span class="c-apc__chart-asterix">* †</span>
+                            </div>
+                            <div class="c-apc__chart-category-breakdown-wrap">
+                                Price breakdown <span class="c-apc__chart-category--arrow">▼</span>
+                            </div>
+                        </div>
+                        <div class="c-apc__chart-category-join"></div>
+                    </div>
+
+                    <div class="c-apc__chart-category" data-cat="b">
+
+                        <div class="c-apc__chart-category-title">Category B</div>
+                        <div class="c-apc__chart-category-includes-wrap">
+                            <div class="t-body u-weight--bd">Includes:</div>
+                            <div class="c-apc__chart-includes t-body">Study Protocols, Registered Reports, Software Tool Articles, Brief Reports, Policy Briefs</div>
+                            <div class="c-apc__chart-category-cost-wrap">
+                                <span class="c-apc__chart-currency-symbol">$</span>
+                                <span class="c-apc__chart-charge-value">1,150</span>
+                                <span class="c-apc__chart-asterix">* †</span>
+                            </div>
+                            <div class="c-apc__chart-category-breakdown-wrap">
+                                Price breakdown <span class="c-apc__chart-category--arrow">▼</span>
+                            </div>
+                        </div>
+                        <div class="c-apc__chart-category-join"></div>
+                    </div>
+
+                    <div class="c-apc__chart-category c-apc__chart-category--wide" data-cat="c">  
+                        <div class="c-apc__chart-category-title">Category C</div>
+                        <div class="c-apc__chart-category-includes-wrap">
+                            <div class="t-body u-weight--bd">Includes:</div>
+                            <div class="c-apc__chart-includes t-body">Research Articles, Method Articles, Antibody Validation Articles, Reviews, Systematic Reviews, Clinical Practice Articles, Case Reports, Opinion Articles</div>
+                            <div class="c-apc__chart-category-cost-wrap">
+                                <span class="c-apc__chart-currency-symbol">$</span>
+                                <span class="c-apc__chart-charge-value">1,595</span>
+                                <span class="c-apc__chart-asterix">* †</span>
+                            </div>
+                            <div class="c-apc__chart-category-breakdown-wrap">
+                                Price breakdown <span class="c-apc__chart-category--arrow">▼</span>
+                            </div>
+                        </div>
+                        <div class="c-apc__chart-category-join"></div>
+                    </div>
+                </div>
+
+                <div class="c-apc__chart-main">
+
+                    <!-- cat A -->
+                    <div class="c-apc__chart-info c-apc__chart-info--a selected">
+
+                        <div class="c-apc__chart-category-includes-wrap">
+                            <!-- <div class="t-body u-weight--bd">Includes:</div>
+                            <div class="c-apc__chart-includes">Data Notes, Correspondence, Genome Notes, Case Studies</div> -->
+                        </div>
+
+                        <div class="c-apc__chart-charge-breakdown">
+                            <!-- <div class="c-apc__chart-category-cost-wrap u-mb--4">
+                                <span class="c-apc__chart-currency-symbol">$</span>
+                                <span class="c-apc__chart-charge-value">910</span>
+                                <span class="c-apc__chart-asterix">* †</span>
+                            </div> -->
+
+                            <div style="height: 300px; position: relative;"> <!-- Ensure a container with a set height -->
+                                <img class="c-apc__chart-pie c-apc__chart-pie-center-left" src="static/images/cata.svg" alt="Chart Pie">
+                            </div>
+                            
+
+                            <div class="c-apc__chart-legend-wrap">
+                                    <div class="c-apc__chart-legend">
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--apricot300"></div>
+            <div class="c-apc__chart-title u-left">Community development</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--apricot300">11%</div>
+
+    </div>
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--apricot400"></div>
+            <div class="c-apc__chart-title u-left">Submission to pre-publication checks</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--apricot400">6%</div>
+
+    </div>
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--apricot700"></div>
+            <div class="c-apc__chart-title u-left">Pre-publication checks to publication</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--apricot700">24%</div>
+
+    </div>
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--ash100"></div>
+            <div class="c-apc__chart-title u-left">Peer review management</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--ash100">18%</div>
+
+    </div>
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--ash200"></div>
+            <div class="c-apc__chart-title u-left">Services after publication</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--ash200">4%</div>
+
+    </div>
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--ash300"></div>
+            <div class="c-apc__chart-title u-left">Platform development</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--ash300">17%</div>
+
+    </div>
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--ash400"></div>
+            <div class="c-apc__chart-title u-left">Marketing and business development</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--ash400">17%</div>
+
+    </div>
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--ash700"></div>
+            <div class="c-apc__chart-title u-left">Author and user support</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--ash700">3%</div>
+
+    </div>
+    </div>
+                            </div>
+                            
+                        </div>                      
+                    </div>
+
+                    <!-- cat B -->
+                    <div class="c-apc__chart-info c-apc__chart-info--b">
+
+                        <div class="c-apc__chart-category-includes-wrap">
+                            <div class="t-body u-weight--bd">Includes:</div>
+                            <div class="c-apc__chart-includes t-body">Study Protocols, Registered Reports, Software Tool Articles, Brief Reports, Policy Briefs</div>
+                        </div>
+
+                        <div class="c-apc__chart-charge-breakdown">
+                            <div class="c-apc__chart-category-cost-wrap u-mb--4">
+                                <span class="c-apc__chart-currency-symbol">$</span>
+                                <span class="c-apc__chart-charge-value">1,150</span>
+                                <span class="c-apc__chart-asterix">* †</span>
+                            </div>
+
+                            <img class="c-apc__chart-pie" src="static/images/catb.svg">
+
+                            <div class="c-apc__chart-legend-wrap">
+                                    <div class="c-apc__chart-legend">
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--apricot300"></div>
+            <div class="c-apc__chart-title u-left">Community development</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--apricot300">11%</div>
+
+    </div>
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--apricot400"></div>
+            <div class="c-apc__chart-title u-left">Submission to pre-publication checks</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--apricot400">5%</div>
+
+    </div>
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--apricot700"></div>
+            <div class="c-apc__chart-title u-left">Pre-publication checks to publication</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--apricot700">27%</div>
+
+    </div>
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--ash100"></div>
+            <div class="c-apc__chart-title u-left">Peer review management</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--ash100">19%</div>
+
+    </div>
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--ash200"></div>
+            <div class="c-apc__chart-title u-left">Services after publication</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--ash200">4%</div>
+
+    </div>
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--ash300"></div>
+            <div class="c-apc__chart-title u-left">Platform development</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--ash300">16%</div>
+
+    </div>
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--ash400"></div>
+            <div class="c-apc__chart-title u-left">Marketing and business development</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--ash400">15%</div>
+
+    </div>
+            <div class="c-apc__chart-legend-section">
+
+        <div class="c-apc__chart-circle-wrap">
+            <div class="c-apc__chart-circle c-apc__chart-circle--ash700"></div>
+            <div class="c-apc__chart-title u-left">Author and user support</div>
+        </div>
+
+        <div class="c-apc__chart-percentage c-apc__chart-percentage--ash700">3%</div>
+
+    </div>
+    </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- cat C -->
+                    <div class="c-apc__chart-info c-apc__chart-info--c">
+
+                        <div class="c-apc__chart-category-includes-wrap">
+                            <div class="t-body u-weight--bd">Includes:</div>
+                            <div class="c-apc__chart-includes t-body">Research Articles, Method Articles, Antibody Validation Articles, Reviews, Systematic Reviews, Clinical Practice Articles, Case Reports, Opinion Articles</div>
+                        </div>
+
+                        <div class="c-apc__chart-charge-breakdown">
+                            <div class="c-apc__chart-category-cost-wrap u-mb--4">
+                                <span class="c-apc__chart-currency-symbol">$</span>
+                                <span class="c-apc__chart-charge-value">1,595</span>
+                                <span class="c-apc__chart-asterix">* †</span>
+                            </div>
+
+                            <img class="c-apc__chart-pie" src="/img/research/article-processing-charges/catc.svg">
+
+                            <div class="c-apc__chart-container">
+                                <!-- Chart content on the left -->
+                                <div class="c-apc__chart-content">
+                                    <!-- Chart Pie or other elements go here -->
+                                    <img class="c-apc__chart-pie" src="static/images/cata.svg" alt="Chart Pie">
+                                </div>
+                            
+                                <!-- Legend on the right -->
+                                <div class="c-apc__chart-legend-wrap">
+                                    <div class="c-apc__chart-legend">
+                                        <div class="c-apc__chart-legend-section">
+                                            <div class="c-apc__chart-circle-wrap">
+                                                <div class="c-apc__chart-circle c-apc__chart-circle--apricot300"></div>
+                                                <div class="c-apc__chart-title">Community development</div>
+                                            </div>
+                                            <div class="c-apc__chart-percentage">11%</div>
+                                        </div>
+                                        <div class="c-apc__chart-legend-section">
+                                            <div class="c-apc__chart-circle-wrap">
+                                                <div class="c-apc__chart-circle c-apc__chart-circle--apricot400"></div>
+                                                <div class="c-apc__chart-title">Submission to pre-publication checks</div>
+                                            </div>
+                                            <div class="c-apc__chart-percentage">6%</div>
+                                        </div>
+                                        <!-- Additional legend sections go here... -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="c-apc__text c-apc__text--link">
+                <a href="#apc-breakdown" id="scroll-to-breakdown" class="c-apc__page-text c-apc__text--link">Find out more about the price breakdown</a>
+            </div>
+
+            <div class="c-apc__text c-apc__text--small">
+                <div class="c-apc__chart-key u-mt--1">
+                    <div class="u-ib u-mr--2">*</div>
+                    <div class="u-ib">Value Added Tax on these fees, where applicable, is payable in addition to these fees.</div>
+                </div>
+                <div class="c-apc__chart-key u-mt--1">
+                    <div class="u-ib u-mr--2">†</div>
+                    <div class="u-ib">Data hosting costs: When authors upload their datasets onto a data repository, they may be charged by the repository if the data files exceed certain size limit (for details, please see our <a href="/for-authors/data-guidelines" class="c-apc__text c-apc__text--small c-apc__text--link">Data Guidelines</a>). For large data sets that are visualised in the article via Figshare, F1000Research may charge an additional fee.</div>
+                </div>
+            </div>
+
+            <div class="c-apc__content c-apc__text">
+
+                <div class="c-apc__heading">Revised and Update articles</div>
+
+                <p>Authors can publish one or more new versions of a published article. A <a href="/glossary#revised" class="c-apc__text c-apc__text--link">revised</a> version is usually published in response to points raised during the peer review process – revised versions are published at no extra charge; an <a href="/glossary#update" class="c-apc__text c-apc__text--link">update</a> is a new version that reflects small developments in the research since publication – updates carry a charge of US $400 per update.</p>
+
+                <div class="c-apc__heading">When the APC is payable</div>
+
+                Charges are payable once the article has been accepted for publishing (i.e. following successful completion of our pre-publication checks). Our accounts team will send an invoice following acceptance of your article. The invoice must be paid within 30 days of the final invoice date.<p></p>
+
+                <div id="discounts" class="c-apc__heading">Discounts and waivers</div>
+
+                <p>F1000Research <a href="/advisors" class="c-apc__text c-apc__text--link">Advisory Board members</a>: Our advisory board receive a 20% discount.</p>
+
+                <p>F1000Research reviewers: All reviewers receive a 20% discount on one article submitted within the ensuing 12 months.</p>
+
+                <p>Discounts cannot be combined to cover the fee for a single article. If authors on an article are eligible for various individual discounts, the largest discount is applied.</p>
+
+                <p>Submitting authors with primary affiliation in countries defined by the World Bank as <a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/906519" target="_blank" class="c-apc__text c-apc__text--link">low-income economies</a> are entitled to 100% APC waiver. A 50% discount on the normal APC is also available to authors from countries defined by the World Bank as lower-middle income economies, who have a 2021 gross domestic product (GDP) of less than 200 billion US dollars. Our waiver policy only applies to submitting authors.</p>
+
+                <div class="apc-eligible-countries-list">                                              
+                    <div class="section-box" id="eligible-countries" name="eligible-countries">
+                        <ul class="section-detail">
+                            <li class="section-item ">
+                                <a href="javascript:void(0);" class="about-row-title open-row heading5">Low-income countries eligible for article publishing charge waivers</a>
+                                <a href="javascript:void(0);" class="open-section">+</a>
+                                <a href="javascript:void(0);" class="close-section">‐</a>
+                                <div class="section-content t-body padding-bottom u-clear-first u-clear-last">                                    
+                        <ul>
+                                <li>Afghanistan</li>
+                                <li>Burkina Faso</li>
+                                <li>Burundi</li>
+                                <li>Central African Republic</li>
+                                <li>Chad</li>
+                                <li>Democratic Republic of the Congo</li>
+                                <li>Eritrea</li>
+                                <li>Ethiopia</li>
+                                <li>The Gambia</li>
+                                <li>Guinea-Bissau</li>
+                                <li>Liberia</li>
+                                <li>Madagascar</li>
+                                <li class="orphan-block">Malawi</li>
+                                <li>Mali</li>
+                                <li>Mozambique</li>
+                                <li>Niger</li>
+                                <li>Rwanda</li>
+                                <li>Sierra Leone</li>
+                                <li>Somalia</li>
+                                <li>South Sudan</li>
+                                <li>Sudan</li>
+                                <li>Syrian Arab Republic</li>
+                                <li>Togo</li>
+                                <li>Uganda</li>
+                                <li>Republic of Yemen</li>
+                            </ul>
+                        </div>
+                    </li>                                                                             
+                            <li class="section-item ">
+                                <a href="javascript:void(0);" class="about-row-title open-row heading5">Lower-middle countries eligible for article publishing charge 50% discount</a>
+                                <a href="javascript:void(0);" class="open-section">+</a>
+                                <a href="javascript:void(0);" class="close-section">‐</a>
+                    <div class="section-content t-body padding-bottom u-clear-first u-clear-last">                                    <ul>
+                                <li>Angola</li>
+                                <li>Algeria</li>
+                                <li>Benin</li>
+                                <li>Bhutan</li>
+                                <li>Bolivia</li>
+                                <li>Cabo Verde</li>
+                                <li>Cameroon</li>
+                                <li>Comoros</li>
+                                <li>Republic of the Congo</li>
+                                <li>Côte d’Ivoire</li>
+                                <li>Djibouti</li>
+                                <li>Eswatini</li>
+                                <li>Ghana</li>
+                                <li>Guinea</li>
+                                <li>Haiti</li>
+                                <li>Honduras</li>
+                                <li>Jordan</li>
+                                <li>Kenya</li>
+                                <li>Kiribati</li>
+                                <li>Kyrgyz Republic</li>
+                                <li>Lao PDR</li>
+                                <li>Lebanon</li>
+                                <li class="orphan-block">Lesotho</li>
+                                <li>Mauritania</li>
+                                <li>Federated States of Micronesia</li>
+                                <li>Mongolia</li>
+                                <li>Morocco</li>
+                                <li>Myanmar</li>
+                                <li>Nepal</li>
+                                <li>Nicaragua</li>
+                                <li>Papua New Guinea</li>
+                                <li>Samoa</li>
+                                <li>São Tomé and Principe</li>
+                                <li>Senegal</li>
+                                <li>Solomon Islands</li>
+                                <li>Sri Lanka</li>
+                                <li>Tanzania</li>
+                                <li>Tajikistan</li>
+                                <li>Timor-Leste</li>
+                                <li>Tunisia</li>
+                                <li>Ukraine</li>
+                                <li>Uzbekistan</li>
+                                <li>Vanuatu</li>
+                                <li>Zambia</li>
+                                <li>Zimbabwe</li>
+                            </ul>
+                        </div>
+                </li>        
+            </ul>
+        </div>
+    </div>
+    
+                <div class="c-apc__heading">Institutional Membership Agreements</div>
+
+                <p>These agreements allow institutions to arrange direct payment of article processing charges and reduce the associated administrative burden. Institutions can also foster and raise the profile of their Open Access research through personalized <a href="/institutional-collections" class="c-apc__text c-apc__text--link">Institutional Collections</a> of related research outputs. For more information, please <a href="mailto:info@f1000.com?_ga=910148448.1722511396" class="c-apc__text c-apc__text--link">contact us</a>.</p>
+
+                <div class="c-apc__heading" id="apc-breakdown">APC Breakdown for F1000Research</div>
+
+                <p>F1000Research is committed to providing transparency where possible to demonstrate the services and value we provide for authors. The following APC breakdowns for all F1000Research price categories use the <a href="https://www.informationpower.co.uk/the-plan-s-price-transparency-framework-implementation-guide/" target="_blank" class="c-apc__text c-apc__text--link">Information Power’s Plan S Price Transparency framework breakdown scheme</a>.</p>
+
+                <!-- Read more -->
+                <!-- <input class="read-more-state" id="read-more-controller" type="checkbox"> -->
+                   <br/> 
+                <label class="c-apc__text c-apc__text--read-more c-apc__text--link read-more-trigger u-mt--4 u-ib">
+                    <span class="read-more__expand-more">Read More</span>
+                    <span class="read-more__expand-less" style="display: none;">Read Less</span>
+                </label>
+                
+
+                <div class="read-more-wrap u-left u-mt--4">
+
+                    <div class="c-apc__heading read-more-target">
+                        <span class="c-apc__chart-circle c-apc__chart-circle--apricot300"></span>
+                        Community Development
+                    </div>
+
+                    <p class="read-more-target">F1000Research has a community outreach program working collaboratively with researchers to develop and manage <a href="/gateways" class="c-apc__text c-apc__text--link">gateways</a> and <a href="/collections" class="c-apc__text c-apc__text--link">collections</a>, supporting those communities in publishing a wide range of academic outputs. F1000Research continues to innovate around editorial <a href="/for-authors/article-guidelines" class="c-apc__text c-apc__text--link">guidelines</a> and <a href="/about/policies" class="c-apc__text c-apc__text--link">policies</a>, which incorporate <a href="/for-authors/data-guidelines" class="c-apc__text c-apc__text--link">Findable, Accessible, Interoperable, Reusable (FAIR) data</a> principles and software availability to encourage the best open research practices. F1000Research is an actively contributing member of various industry organizations including <a href="https://publicationethics.org/" target="_blank" class="c-apc__text c-apc__text--link">COPE</a> and <a href="https://oaspa.org/" target="_blank" class="c-apc__text c-apc__text--link">OASPA</a>, and works closely with organizations like <a href="https://www.crossref.org/" target="_blank" class="c-apc__text c-apc__text--link">Crossref</a>, <a href="https://fairsharing.org/" target="_blank" class="c-apc__text c-apc__text--link">FAIRSharing</a> and <a href="https://orcid.org/" target="_blank" class="c-apc__text c-apc__text--link">ORCID</a> to move towards to a more interoperable and connected research infrastructure.</p>
+
+                    <div class="c-apc__heading read-more-target">
+                        <span class="c-apc__chart-circle c-apc__chart-circle--apricot400"></span>
+                        Submission to Pre-publication Checks
+                    </div>
+
+                    <p class="read-more-target">Articles submitted to F1000Research first undergo an editorial triaging process which assess article scope and eligibility, check for plagiarism, and assess whether the underlying data and software has been made available. Before, during and after these checks the F1000Research editorial team also respond to editorial enquiries and provide information to the authors on what is required in order for the full pre-publication checks to begin.</p>
+
+                    <div class="c-apc__heading read-more-target">
+                        <span class="c-apc__chart-circle c-apc__chart-circle--apricot700"></span>
+                        Pre-publication Checks to Publication
+                    </div>
+
+                    <p class="read-more-target">Our in-house editorial team provide a comprehensive service that consists of a set of rigorous <a href="/about" class="c-apc__text c-apc__text--link">pre-publication checks</a> to ensure that all the editorial policies and reporting and ethical guidelines are adhered to. This service includes in-house data and software support where the team advise and guide authors how to ensure their data is <a target="_blank" href="https://www.nature.com/articles/sdata201618" class="c-apc__text c-apc__text--link">FAIR</a> and can be accessed from the information included in the data availability statement. Upon acceptance, the production team ensure articles are made available in industry standard formats (PDF, HTML, XML) so that all content is fully text and data minable. Before an article is published, the production team provide proofs and perform quality checks on citations and references, image resolutions, any included multimedia, as well as ensuring persistent identifiers are assigned and resolve correctly.</p>
+
+                    <div class="c-apc__heading read-more-target">
+                        <span class="c-apc__chart-circle c-apc__chart-circle--ash100"></span>
+                        Peer Review Management
+                    </div>
+
+                    <p class="read-more-target">The editorial team identify and invite expert peer reviewers, and verify any reviewer suggestions made by authors. When a review is submitted, the editorial team check the review and its accompanying peer review status and publish the reviews and names of the reviewers alongside the article. All peer review enquiries and peer review support (including helping find suitable reviewers) are managed by our in-house editorial team.</p>
+
+                    <div class="c-apc__heading read-more-target">
+                        <span class="c-apc__chart-circle c-apc__chart-circle--ash200"></span>
+                        Services after Publication
+                    </div>
+
+                    <p class="read-more-target">Once an article is published, F1000Research provides authors with detailed article-level metrics to see and measure the impact of their work. F1000Research ensures articles are discoverable by including content in major bibliographic indexers (e.g. PubMed, PubMed Central, MEDLINE, Europe PMC, Scopus etc.) and ensuring the content is preserved in perpetuity by archiving it through Portico. For readers, all articles can be live-tracked and easily found through customisable article alerts and feeds.</p>
+
+                    <div class="c-apc__heading read-more-target">
+                        <span class="c-apc__chart-circle c-apc__chart-circle--ash300"></span>
+                        Platform Development
+                    </div>
+
+                    <p class="read-more-target">F1000Research has a scalable, custom-built publishing infrastructure supporting the open research publishing process including registration, submission, publication, post-publication peer review and article versioning. In addition to publishing technology, F1000Research has a built-in peer reviewer selector tool, technology to safeguard quality control, and an agile central management system to support our gateway communities. F1000Research regularly innovates to make content more dynamic, interactive and <a target="_blank" href="https://blog.f1000.com/2019/07/31/f1000research-continue-the-path-towards-reproducible-research/?_ga=910148448.1722511396" class="c-apc__text c-apc__text--link">reproducible</a>, pioneering many firsts such as living and interactive figures and continuous publishing. F1000Research also develops technology that integrates, syndicates and is interoperable with important systems that support the wider research life cycle.</p>
+
+                    <div class="c-apc__heading read-more-target">
+                        <span class="c-apc__chart-circle c-apc__chart-circle--ash400"></span>
+                        Marketing and Business Development
+                    </div>
+
+                    <p class="read-more-target">F1000Research’s marketing and communications team use social media, digital media, monthly newsletters and blogs to promote and highlight authors work. The Marketing and Communications team support our publishing community with promotional material for editorial campaigns, partner sponsorships and academic conference and events. More broadly, they also support the promotion and communication of F1000Research’s open research mission. F1000Research also works closely with institutions, societies and other academic institutions on open access publishing agreements to minimise the administrative effort required by authors and institutions in finding funds to cover publishing costs.</p>
+
+                    <div class="c-apc__heading read-more-target">
+                        <span class="c-apc__chart-circle c-apc__chart-circle--ash700"></span>
+                        Author and User Support
+                    </div>
+
+                    <p class="read-more-target">F1000Research regularly surveys authors and has a dedicated editorial service helpdesk where authors, reviewers and readers can send enquiries and/or feedback on their publishing experience. F1000Research welcomes open debate and discussion and supports and manages an open and transparent <a href="/about/policies#commentspolicy" class="c-apc__text c-apc__text--link">commenting</a> functionality for registered users.</p>
+
+                </div>
+            </div>
+        </div>
+                  </div>           
+        </div>
+    </div>
+</div>
+        <!-- Sidebar Right -->
+        <div class="col-md-2">
+            <div class="site-nav u-hide u-show--ib@md">
+                <div class="site-nav-heading heading5 align-right">
+                    About F1000Research
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'how_it_works' %}" class="sidebar-link" title="Open the How it Works page.">How it Works</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'reviewers' %}" class="sidebar-link" title="Open the Reviewer Guidelines page.">For Reviewers</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'editors' %}" class="sidebar-link" title="Open the advisors page.">Our Advisors</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'policies' %}" class="sidebar-link" title="Open the policies page.">Policies</a>
+                </div>
+                {% comment %} <div class="site-nav-option">
+                    <a href="/glossary" class="sidebar-link" title="Open the glossary page.">Glossary</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="/faqs" class="sidebar-link" title="Open the FAQs page.">FAQs</a>
+                </div> {% endcomment %}
+                <div class="site-nav-option">
+                    <a href="{% url 'contact' %}" class="sidebar-link" title="Open the contact page.">Contact</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+

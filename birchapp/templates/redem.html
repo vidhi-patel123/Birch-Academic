@@ -1,0 +1,48 @@
+{% extends "index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<body>
+    <div class="container">
+        <h1>Redeem Your Code</h1>
+
+        {% if error %}
+        <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+         {% if success %}
+        <p style="color: green;">{{ success }}</p>
+        {% endif %}
+
+        <form id="redeem-form" method="post">
+            {% csrf_token %}
+            <label for="code">Enter Code:</label>
+            <input type="text" id="code" name="code" required>
+            <button type="submit">Redeem</button>
+        </form>
+        <div id="message"></div>
+    </div>
+
+    {% comment %} <script>
+        const validCode = 'LQBVJKUO'; // Replace with the generated code
+        document.getElementById('redeem-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const code = document.getElementById('code').value;
+            const messageDiv = document.getElementById('message');
+
+            // Simulating code verification
+            if (code === validCode) {
+                messageDiv.textContent = 'Code redeemed successfully!';
+                messageDiv.style.color = 'green';
+            } else {
+                messageDiv.textContent = 'Invalid code. Please try again.';
+                messageDiv.style.color = 'red';
+            }
+        });
+    </script> {% endcomment %}
+
+</body>
+
+{% endblock %}

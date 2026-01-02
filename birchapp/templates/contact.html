@@ -1,0 +1,210 @@
+{% extends "index.html" %} 
+
+{% load static %} 
+
+{% block content %}
+
+<!-- Page Header Start -->
+<div
+  class="container-fluid page-header py-6 my-6 mt-0 wow fadeIn"
+  data-wow-delay="0.1s"
+  style="
+    background: linear-gradient(
+        rgba(121, 85, 61, 0.8),
+        rgba(245, 235, 220, 0.8)
+      ),
+      url('{% static 'img/birch-header-bg.jpg' %}') center center no-repeat;">
+  <div class="container text-center">
+    <h1 class="display-4 text-white animated slideInDown mb-4">
+      Connect with Birch Academy
+    </h1>
+    <nav aria-label="breadcrumb animated slideInDown">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item">
+          <a class="text-white" href="{% url 'index' %}">Home</a>
+        </li>
+        <li class="breadcrumb-item text-primary active" aria-current="page">
+          Contact
+        </li>
+      </ol>
+    </nav>
+  </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Quick Contact Info Start -->
+<div class="container-xxl py-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+        <div
+          class="bg-light rounded-4 p-4 h-100 d-flex flex-column align-items-center"
+        >
+          <div
+            class="d-inline-flex align-items-center justify-content-center bg-primary rounded-circle mb-4"
+            style="width: 60px; height: 60px"
+          >
+            <i class="fa fa-map-marker-alt text-white fs-4"></i>
+          </div>
+          <h5>Visit Us</h5>
+          <p class="mb-0 text-center">
+            City Centre 2, Ahmedabad, Gujarat 380009
+          </p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+        <div
+          class="bg-light rounded-4 p-4 h-100 d-flex flex-column align-items-center"
+        >
+          <div
+            class="d-inline-flex align-items-center justify-content-center bg-primary rounded-circle mb-4"
+            style="width: 60px; height: 60px"
+          >
+            <i class="fa fa-phone-alt text-white fs-4"></i>
+          </div>
+          <h5>Call Us</h5>
+          <p class="mb-0">+91 79 2345 6789</p>
+          <p class="mb-0">Toll Free: 1800 123 4567</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+        <div
+          class="bg-light rounded-4 p-4 h-100 d-flex flex-column align-items-center"
+        >
+          <div
+            class="d-inline-flex align-items-center justify-content-center bg-primary rounded-circle mb-4"
+            style="width: 60px; height: 60px"
+          >
+            <i class="fa fa-envelope text-white fs-4"></i>
+          </div>
+          <h5>Email Us</h5>
+          <p class="mb-0">info@birchacademy.edu.in</p>
+          <p class="mb-0">admissions@birchacademy.edu.in</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Quick Contact Info End -->
+
+<!-- Contact Start -->
+<div class="container-xxl py-6">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s" style="min-height: 450px">
+       
+        <div class="position-relative h-100">
+          <iframe class="position-relative w-100 h-100 rounded-4"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3670.713704757257!2d72.5170503738478!3d23.070955414523695!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e9cb30285d153%3A0x9d11ca83836c5529!2sCity%20Centre%202!5e0!3m2!1sen!2sin!4v1716379726953!5m2!1sen!2sin"
+            frameborder="0" style="min-height: 450px; border: 0" allowfullscreen="" aria-hidden="false" tabindex="0">
+          </iframe>
+        </div>
+      </div>
+      <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+        <div class="bg-light rounded-4 p-5">
+          <h6 class="text-primary text-uppercase mb-2">Contact Us</h6>
+          <h1 class="display-6 mb-4">Get in Touch with Birch Academy</h1>
+          
+          <form action="{% url 'contact' %}" method="POST"  role="form" class="form" >
+            {% csrf_token %}
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="text" class="form-control border-0" id="name" name="name" placeholder="Your Name"  required />
+                  <label for="name">Your Name</label>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-floating">
+                  <input type="email" class="form-control border-0" id="email" name="email" placeholder="Your Email" required />
+                  <label for="email">Your Email</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <select class="form-select border-0" id="purpose" name="purpose" required >
+                    <option value="">Select Purpose</option>
+                    <option value="admission">Admission Inquiry</option>
+                    <option value="career">Career Opportunities</option>
+                    <option value="feedback">Feedback</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <label for="purpose">Purpose of Contact</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <input type="text" class="form-control border-0" id="subject" name="subject" placeholder="Subject" required />
+                  <label for="subject">Subject</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-floating">
+                  <textarea class="form-control border-0" placeholder="Leave a message here" id="message" name="message" style="height: 150px" required ></textarea>
+                  <label for="message">Message</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <button class="btn btn-primary py-3 px-5 rounded-pill" type="submit" >
+                  <i class="fas fa-paper-plane me-2"></i>Send Message
+                </button>
+              </div>
+            </div>
+          </form>
+          {% if cuid %}
+          <div class="alert alert-success mt-4" role="alert">
+            <i class="fas fa-check-circle me-2"></i>{{cuid}}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Contact End -->
+
+<!-- Visit Us Section Start -->
+<div class="container-xxl py-6 bg-light">
+  <div class="container">
+    <div
+      class="text-center mx-auto mb-5 wow fadeInUp"
+      data-wow-delay="0.1s"
+      style="max-width: 500px"
+    >
+      <h6 class="text-primary text-uppercase mb-2">Visit Us</h6>
+      <h1 class="display-6 mb-4">Campus Visit Hours</h1>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="bg-white rounded-4 p-4 shadow-sm">
+          <h5 class="mb-3">Academic Days</h5>
+          <p class="mb-2">
+            <i class="far fa-clock text-primary me-2"></i>Monday - Friday
+          </p>
+          <p class="mb-0">9:00 AM - 4:00 PM</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+        <div class="bg-white rounded-4 p-4 shadow-sm">
+          <h5 class="mb-3">Weekend Tours</h5>
+          <p class="mb-2">
+            <i class="far fa-clock text-primary me-2"></i>Saturday
+          </p>
+          <p class="mb-0">10:00 AM - 2:00 PM</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+        <div class="bg-white rounded-4 p-4 shadow-sm">
+          <h5 class="mb-3">Admissions Office</h5>
+          <p class="mb-2">
+            <i class="far fa-clock text-primary me-2"></i>Monday - Saturday
+          </p>
+          <p class="mb-0">9:30 AM - 5:30 PM</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Visit Us Section End -->
+
+{% endblock %}

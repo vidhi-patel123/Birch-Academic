@@ -1,0 +1,588 @@
+{% extends "index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="icon" href="static/images/birch logo.jpg" type="image/x-icon">
+<link rel="stylesheet" href="{% static 'css/courses.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+    
+</style>
+
+<div class="container-fluid page-header py-6 my-6 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <h1 class="display-4 text-white animated slideInDown mb-4"> Associate Degree</h1>
+        </h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'courses' %}">Courses</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page"> Associate Degree</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="cards-container">
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Adult Education</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <!-- Diploma Card 2-->
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Architecture</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 100000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <!-- Diploma Card 3-->
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Ayurvedic Therapy</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 100000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Biochemistry </h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Bioinformatics </h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Biotechnology</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Buddhist Studies</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Business Communication</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Chinese</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Criminology</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Education </h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Food and Nutrition</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 60000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Food Technology</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 60000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Forensic Science </h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Geology</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Home Science</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Hotel &amp; Tourism Management </h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 80000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in House Keeping</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Human Resource Management </h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Human Rights and Duties </h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Information Technology</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Japanese Language</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Law </h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Library and Information Science </h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Linguistics</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Media and communication studies</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 50000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Performing Arts(Dance/Drama/Theatre)</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Psychology</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Risk / Disaster Management </h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Russian Studies </h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Social Medicine and Community Health</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Social Work Education </h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Spanish </h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Statistics</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Visual Arts </h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Web Development</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="icon-container">
+                 <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h5 class="card-title">Associate Degree Program in Women Studies/Gender Studies</h5>
+            <ul>
+                <li><i class="fas fa-book-open"></i> Credit: 40</li>
+                <li><i class="fas fa-clock"></i> Duration: 2 Years</li>
+                <li><i class="fas fa-indian-rupee-sign"></i> Fees: 40000</li>
+            </ul>
+           <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+        </div>
+    </div>
+    </div>
+
+{% endblock %}
+

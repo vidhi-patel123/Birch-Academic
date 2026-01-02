@@ -1,0 +1,419 @@
+{% extends "index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="static/css/about.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<script>
+    document.addEventListener('DOMContentLoaded', (event) => {
+        document.querySelectorAll('.toggle-section').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.closest('.section-item').querySelector('.section-content');
+                if (content.style.display === 'none' || content.style.display === '') {
+                    content.style.display = 'block';
+                    toggle.textContent = '−';
+                } else {
+                    content.style.display = 'none';
+                    toggle.textContent = '+';
+                }
+            });
+        });
+    });
+</script>
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 my-4 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <!-- <img src="{% static "images/background img.jpg" %}" alt="Books" class="img-fluid mb-4"> -->
+        <h1 class="display-4 text-white animated slideInDown mb-4"> How It Works</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'index' %}">Home</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page">How It Works</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<div class="p-for-referees__content">
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-md-6 content">
+            <div class="main-content">
+                <div class="page-content">
+                    <div class="o-layout u-center">
+                        <div class="o-layout__item u-center">
+                            <h2 class="p-about__title">How it Works</h2>
+                        </div>
+                    
+                        <section class="about-section">
+                            <div class="c-hr--shadow"></div>
+                            <div class="o-layout__item u-2/3@sm">
+                                <h3 class="p-about__subtitle u-mb--1">Rapid & Transparent Publishing</h3>
+                                <p class="p-about__body u-mt--0">
+                                    F1000Research is an Open Research publishing platform for scientists, scholars, and clinicians offering rapid publication of articles and other research outputs without editorial bias. All articles benefit from transparent peer review and editorial guidance on making all source data openly available. F1000Research operates under a continuous publication schedule.
+                                </p>
+                            </div>
+                            <div class="c-hr--shadow"></div>
+                        </section>
+                    </div>
+                    
+                    <div class="o-layout__item u-2/3@sm">
+                        <h2 class="p-about__title u-mb--0">Our Publishing Processes</h2>
+                        <div class="custom-border"></div>
+                        <h3 class="p-about__subtitle">For Articles</h3>
+                    </div>
+                    
+                    <div class="o-layout__item">
+                        <div class="c-flow-chart c-flow-chart--desktop c-flow-chart--publishing">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 827 217.36" class="c-flow-chart__svg" preserveAspectRatio="xMidYMid meet">
+                    <circle class="c-flow-chart__filler" cx="60" cy="109" r="50"></circle>
+                    <circle class="c-flow-chart__filler" cx="290" cy="70" r="50"></circle>
+                    <circle class="c-flow-chart__filler" cx="290" cy="160" r="50"></circle>
+                    <circle class="c-flow-chart__filler" cx="500" cy="109" r="50"></circle>
+                    <circle class="c-flow-chart__filler" cx="760" cy="109" r="50"></circle>
+                    <path class="c-flow-chart__primary" d="M636.75,217.36l0-2c2.64-.05,5.3-.2,7.91-.44l.19,2C642.14,217.16,639.43,217.31,636.75,217.36Zm-6-.06c-2.68-.09-5.39-.29-8.05-.58l.22-2c2.61.29,5.27.48,7.9.58Zm20.12-1.11-.3-2c2.61-.39,5.23-.88,7.79-1.46l.45,1.95C656.14,215.29,653.47,215.79,650.82,216.19Zm-34.17-.31c-2.64-.44-5.3-1-7.9-1.63l.48-1.94c2.55.63,5.16,1.17,7.75,1.6Zm48-2.68-.55-1.92c2.53-.73,5.07-1.56,7.53-2.47l.7,1.88C669.79,211.61,667.2,212.46,664.62,213.2Zm-61.71-.55c-2.56-.79-5.12-1.68-7.62-2.65l.73-1.87c2.45,1,5,1.83,7.48,2.6Zm75-4.22-.8-1.84c2.41-1,4.82-2.2,7.14-3.43l.94,1.77C682.82,206.18,680.38,207.36,677.92,208.43Zm-88.2-.79c-2.44-1.11-4.87-2.33-7.22-3.62l1-1.75c2.3,1.26,4.68,2.46,7.08,3.55ZM690.47,202l-1-1.71c2.26-1.35,4.49-2.81,6.64-4.33l1.16,1.63C695,199.1,692.77,200.59,690.47,202Zm-113.19-1c-2.27-1.41-4.52-2.94-6.68-4.52l1.18-1.62c2.13,1.56,4.33,3.06,6.56,4.45Zm124.8-7-1.24-1.56c2.06-1.64,4.09-3.37,6-5.15l1.36,1.47C706.25,190.49,704.18,192.26,702.08,193.92Zm-136.26-1.21c-2.07-1.7-4.1-3.51-6-5.35l1.38-1.45c1.9,1.82,3.9,3.58,5.93,5.26Zm146.73-8.26-1.43-1.39c1.83-1.89,3.61-3.87,5.3-5.88l1.54,1.28C716.23,180.52,714.42,182.53,712.55,184.45Zm-157-1.39c-1.84-2-3.62-4-5.3-6.09l1.56-1.26c1.65,2,3.4,4.06,5.2,6Z"></path>
+                    <polygon class="c-flow-chart__primary" points="711 174.48 723.83 168.98 722.18 182.84 711 174.48"></polygon>
+                    <polygon class="c-flow-chart__secondary" points="761.99 114.27 761.99 116.04 765.02 116.04 765.02 119.07 766.79 119.07 770.45 115.41 765.65 110.61 761.99 114.27"></polygon>
+                    <path class="c-flow-chart__secondary" d="M767,49a60,60,0,1,0,60,60A60,60,0,0,0,767,49Zm19.1,70.68v8.81a3.51,3.51,0,0,1-3.5,3.51H752.5a3.51,3.51,0,0,1-3.5-3.51V99.15l12.33-12.32h17.53l-5.49,5.49h-9.84v9h-9v24.11a1,1,0,0,0,.55.9l-.15.15h19.88v0h4.81c.56,0,1-.46,1-1.34v-9l5.5-5.49Zm-18.05,2.45H759V113l21.23-21.23,9.09,9.1ZM794.2,96l-2.91,2.91-9.09-9.1,2.9-2.9a3.07,3.07,0,0,1,4.3,0l4.8,4.8A3.06,3.06,0,0,1,794.2,96Z"></path>
+                    <polygon class="c-flow-chart__arrow" points="678 109.48 665.46 101.98 665.46 107.93 596 107.93 596 111.03 665.46 111.03 665.46 116.98 678 109.48"></polygon>
+                    <path class="c-flow-chart__secondary" d="M507,49a60,60,0,1,0,60,60A60,60,0,0,0,507,49ZM487,91a2,2,0,0,1,2-2h26a2,2,0,0,1,2,2v18a2,2,0,0,1-2,2H495l-8,8Zm40,38-8-8H497a2,2,0,0,1-2-2v-4h26V97h4a2,2,0,0,1,2,2Z"></path>
+                    <path class="c-flow-chart__primary" d="M723,48.94c-.92-1.37-1.9-2.75-2.9-4.1l1.6-1.19c1,1.37,2,2.77,3,4.17ZM551.78,41.65l-1.56-1.26c1.69-2.08,3.47-4.13,5.3-6.09L557,35.67C555.18,37.59,553.43,39.6,551.78,41.65Zm164.64-1.47c-1.69-2-3.47-4-5.3-5.88l1.43-1.39c1.87,1.92,3.68,3.93,5.41,6ZM561.16,31.45,559.78,30c1.94-1.85,4-3.65,6-5.35l1.27,1.54C565.06,27.86,563.07,29.63,561.16,31.45Zm145.7-1.3c-1.93-1.78-4-3.52-6-5.15l1.24-1.57c2.1,1.67,4.17,3.43,6.14,5.25ZM571.78,22.54l-1.18-1.61c2.16-1.58,4.41-3.11,6.68-4.53l1.06,1.7C576.11,19.49,573.91,21,571.78,22.54Zm124.3-1.1c-2.15-1.52-4.38-3-6.64-4.33l1-1.72c2.3,1.38,4.57,2.86,6.77,4.41ZM583.47,15.09l-1-1.75c2.35-1.29,4.78-2.51,7.22-3.62l.83,1.82C588.15,12.63,585.77,13.83,583.47,15.09Zm100.79-.9c-2.33-1.23-4.73-2.38-7.14-3.43l.8-1.83c2.45,1.07,4.9,2.24,7.28,3.49ZM596,9.22l-.73-1.86c2.5-1,5.07-1.87,7.62-2.65l.59,1.92C601,7.39,598.47,8.27,596,9.22Zm75.58-.67c-2.46-.91-5-1.74-7.53-2.47l.55-1.92c2.58.74,5.16,1.58,7.68,2.51Zm-62.37-3.5-.48-1.95c2.6-.63,5.26-1.18,7.9-1.62l.33,2C614.39,3.88,611.78,4.42,609.23,5.05Zm49.08-.44c-2.56-.58-5.18-1.07-7.79-1.46l.3-2c2.65.4,5.32.9,7.94,1.49Zm-35.44-2-.22-2C625.3.35,628,.15,630.7.05l.07,2C628.13,2.15,625.47,2.34,622.87,2.63Zm21.75-.19c-2.61-.24-5.27-.39-7.91-.44l0-2c2.68.05,5.39.2,8.06.45Z"></path>
+                    <polygon class="c-flow-chart__primary" points="556.83 45.34 544 50.84 545.65 36.98 556.83 45.34"></polygon>
+                    <polygon class="c-flow-chart__arrow" points="436 109.48 423.46 101.98 423.46 107.93 354 107.93 354 111.03 423.46 111.03 423.46 116.98 436 109.48"></polygon>
+                    <polygon class="c-flow-chart__primary" points="292.5 116.48 295.5 116.48 295.5 110.48 301.5 110.48 301.5 107.48 295.5 107.48 295.5 101.48 292.5 101.48 292.5 107.48 286.5 107.48 286.5 110.48 292.5 110.48 292.5 116.48"></polygon>
+                    <path class="c-flow-chart__primary" d="M330,109a60,60,0,1,0-72,0,60,60,0,1,0,72,0ZM275.67,41.15a2,2,0,0,1,2-2h3.83v43h-3.83a2,2,0,0,1-2-2ZM294,94a15,15,0,1,1-15,15A15,15,0,0,1,294,94Zm-9.5,82H275V157h9.5Zm14.25,0h-9.5V138h9.5ZM313,176h-9.5V149.86H313Zm.67-95.83a2,2,0,0,1-2,2H283v-43h16.08V61.31l4.4-2.81,4.27,2.81V39.15h3.92a2,2,0,0,1,2,2Z"></path>
+                    <polygon class="c-flow-chart__arrow" points="218 109.48 205.46 101.98 205.46 107.93 136 107.93 136 111.03 205.46 111.03 205.46 116.98 218 109.48"></polygon>
+                    <path class="c-flow-chart__secondary" d="M60,49a60,60,0,1,0,60,60A60,60,0,0,0,60,49Zm-.23,80.47H41.39A3.43,3.43,0,0,1,38,126V97.12L49.92,85H70.49a3.42,3.42,0,0,1,3.38,3.45v17.44l-5.31-4.54V91.72c0-.88-.44-1.33-1-1.33H52v8.9H43.31V123a1,1,0,0,0,.53.89l-.13.14H59.77Zm14-9.59V133h-11V119.86h-9L68.34,105l14.57,14.83Z"></path>
+                    </svg>
+                    </div>
+                    </div>
+                    
+                    <div class="row">
+                    <div class="o-layout__item u-1/4">
+                        <h4 class="p-about__diagram-title heading5">Article Submission</h4>
+                        <p class="p-about__diagram-text heading9">Submission is via a single-page submission system. The in-house editorial team carries out a comprehensive set of prepublication checks to ensure that all policies and ethical guidelines are adhered to.</p>
+                    </div>
+                    
+                    <div class="o-layout__item u-1/4">
+                        <h4 class="p-about__diagram-title heading5">Publication &amp;<br>Data Deposition</h4>
+                        <p class="p-about__diagram-text heading9">Once the authors have finalised the manuscript, the article is published within a week, enabling immediate viewing and citation.</p>
+                    </div>
+                    
+                    <div class="o-layout__item u-1/4">
+                        <h4 class="p-about__diagram-title heading5">Open Peer Review<br>&amp; User Commenting</h4>
+                        <p class="p-about__diagram-text heading9">Expert reviewers are selected and invited, and their reports and names are published alongside the article, together with the authors' responses and comments from registered users.</p>
+                    </div>
+                    
+                    <div class="o-layout__item u-1/4">
+                        <h4 class="p-about__diagram-title heading5">Article Revision</h4>
+                        <p class="p-about__diagram-text heading9">Authors are encouraged to publish revised versions of their article. All versions of an article are linked and independently citable. Articles that pass peer review are indexed in external databases such as PubMed and  Scopus; all published articles are included in Google Scholar, irrespective of peer review status.</p>
+                    </div>
+                    </div> 
+                    
+                    <div class="c-hr--shadow"></div>
+                    
+                    <div class="o-layout__item u-2/3@sm">
+                        <h3 class="p-about__subtitle">For Posters &amp; Slides</h3>
+                    </div>
+                    
+                    <div class="u-hide u-show@md u-center">
+                        <div class="o-layout__item u-2/3 u-left">
+                            <div class="o-layout">
+                                <div class="o-layout__item u-center u-mb--2">
+                                    <div class="c-flow-chart c-flow-chart--desktop c-flow-chart--assets">
+                    <svg class="c-flow-chart__svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 583 120" width="583" height="120">
+                    <path class="c-flow-chart__secondary" d="M523,0a60,60,0,1,0,60,60A60,60,0,0,0,523,0ZM505.25,82H501V39h4.25Zm6.43,0h-1.5V39h1.5Zm3,0h-1.5V39h1.5Zm2.47,0h-1V39h1Zm4.36,0h-2V39h2Zm2.46,0h-1V39h1Zm4.75,0h-1V39h1Zm2.89,0h-2V39h2Zm4.56,0h-3V39h3Zm2.16,0h-1V39h1Zm6.64,0h-1.5V39h1.5Z"></path>
+                    <polygon class="c-flow-chart__arrow" points="452 60.5 439.46 53 439.46 58.95 370 58.95 370 62.05 439.46 62.05 439.46 68 452 60.5"></polygon>
+                    <path class="c-flow-chart__primary" d="M294,0a60,60,0,1,0,60,60A60,60,0,0,0,294,0ZM281.5,81.17h-3.83a2,2,0,0,1-2-2v-39a2,2,0,0,1,2-2h3.83Zm32.17-2a2,2,0,0,1-2,2H283v-43h16.08V60.33l4.4-2.81,4.27,2.81V38.17h3.92a2,2,0,0,1,2,2Z"></path>
+                    <polygon class="c-flow-chart__arrow" points="218 60.5 205.46 53 205.46 58.95 136 58.95 136 62.05 205.46 62.05 205.46 68 218 60.5"></polygon>
+                    <path class="c-flow-chart__secondary" d="M60,0a60,60,0,1,0,60,60A60,60,0,0,0,60,0Zm-.23,80.47H41.39A3.43,3.43,0,0,1,38,77V48.14L49.92,36H70.49a3.42,3.42,0,0,1,3.38,3.45V56.89l-5.31-4.55V42.73c0-.87-.44-1.32-1-1.32H52v8.9H43.31V74.05a1,1,0,0,0,.53.89l-.13.14H59.77Zm14-9.59V84h-11V70.88h-9L68.34,56.05,82.91,70.88Z"></path>
+                    
+                    <text class="c-flow-chart__label" x="173" y="85">
+                        <tspan class="c-flow-chart__highlight c-flow-chart__centered">
+                            <tspan x="173" dy="0">Instant</tspan>
+                                <tspan x="173" dy="1.2em">visibility</tspan>
+                        </tspan>
+                    </text>
+                    
+                    <text class="c-flow-chart__label c-flow-chart__highlight c-flow-chart__centered" x="404" y="85">
+                    </text>
+                    </svg>
+                    </div>                    
+                    </div>
+                            <div class="row">
+                                <div class="o-layout__item u-1/3">
+                                    <h4 class="p-about__diagram-title heading5">Submission</h4>
+                                    <p class="p-about__diagram-text heading9">Submitting posters and slides is easy. It only takes a couple of minutes with our single-page submission system, and there are no author fees.</p>
+                                </div>
+                    
+                                <div class="o-layout__item u-1/3">
+                                    <h4 class="p-about__diagram-title heading5">Publication</h4>
+                                    <p class="p-about__diagram-text heading9">Posters and slides are immediately visible on F1000Research to share with the wider community. Publication is fully open access.</p>
+                                </div>
+                    
+                                <div class="o-layout__item u-1/3">
+                                    <h4 class="p-about__diagram-title heading5">DOI</h4>
+                                    <p class="p-about__diagram-text heading9">Published posters and slides receive a DOI (digital object identifier) and become citable after a very basic check by our in-house editors.</p>
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-list">
+                        <div class="o-wrapper">            
+                            <div class="section-box" id="aims-and-scope" name="aims-and-scope">
+                            <div class="heading2 section-title">1. Aims and Scope</div>         
+                            <ul class="section-detail">
+                                <li class="section-item ">
+                            <div class="open-row">
+                                <span class="about-row-title heading5">What is F1000Research's scope?</span>
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body padding-bottom u-clear-first u-clear-last">               
+                                    <p>F1000Research publishes articles and other research outputs reporting basic scientific, scholarly, translational and clinical research across the physical and life sciences, engineering, medicine, social sciences and humanities. F1000Research is a scholarly publication platform set up for the scientific, scholarly and medical research community; each article has at least one author who is a qualified researcher, scholar or clinician actively working in their speciality and who has made a key contribution to the article.</p>
+                                    <p>Articles must be original (not duplications). All research is suitable irrespective of the perceived level of interest or novelty; we welcome confirmatory and negative results, as well as null studies. F1000Research publishes different type of research, including clinical trials, systematic reviews, software tools, method articles, and many others. Reviews and Opinion articles providing a balanced and comprehensive overview of the latest discoveries in a particular field, or presenting a personal perspective on recent developments, are also welcome. See the <a href="/for-authors/article-guidelines" class="f1r-standard-link in-text-link">full list of article types</a> we accept for more information.</p>
+                                    <p>All articles are published using a fully transparent model; the authors are solely responsible for the content of their article. Invited peer review takes place openly after publication and once peer review has been completed and the platform has been formally approved by bibliographic databases, articles that pass peer review will be indexed there.</p>
+                                    <p>F1000Research is an Open Science platform: all articles are published open access; the publishing and peer review processes are fully transparent; and authors are asked to include detailed descriptions of methods and to provide full and easy access to the source data underlying the results in order to improve reproducibility.</p>
+                                    <p>F1000Research also publishes other research outputs, collectively called documents, such as policies, guidelines, and workflows- these vary in formats and often differ from traditional scholarly publications. They are always linked to a specific gateway or collection (see below) and are published as a service to the wider research community.</p>
+                                    <p>Posters, slides and documents are not peer reviewed, and do not appear in bibliographic databases such as PubMed.</p>
+                                </div>
+                        </li>
+                            </ul>  
+                        </div>           
+                        <div class="section-box" id="section-box-2" name="section-box-2">
+                            <div class="heading2 section-title">2. Publishing Model and Processes</div>         
+                            <ul class="section-detail">
+                                <li class="section-item ">
+                            <div class="open-row">
+                                <span class="about-row-title heading5">Checks before publication</span>
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body padding-bottom u-clear-first u-clear-last">                
+                                    <p>Article submissions to F1000Research undergo a rapid initial check by the in-house editorial team before being published with the status ‘<a href="/glossary#apr" class="f1r-standard-link in-text-link">Awaiting Peer Review</a>’. There is no Editor (or Editor-in-Chief) to make a decision on whether to accept or reject the article, or to oversee the peer-review process. F1000Research has an <a href="/advisors" class="f1r-standard-link in-text-link">Advisory Board</a> comprising a large group of leading subject experts; they provide strategic input, advise occasionally on issues arising with specific articles, and some members of the board also act as invited reviewers.</p>
+                                    <p>Our editorial team will ensure that the article is within scope and adheres to the <a href="/about/policies" class="f1r-standard-link in-text-link">ethical and editorial policies</a>, including our <a href="/about/policies" class="f1r-standard-link in-text-link">data policies</a>. The team will also check that the article is intelligible and written in good English so that it is suitable for peer review, and that its content can be fully assessed by invited peer reviewers and readers. If a submission fails the initial checks it will be returned to the authors to address the issues, and if they are not resolved satisfactorily the article will not be accepted.</p>
+                                    <p>Posters and slides are not initially checked by the editorial team and are published immediately on submission, although a DOI is not assigned until they have been checked for scope and correct metadata. Documents undergo a basic screen before publication to ensure that they meet the criteria defined by the collection advisers who invited them.</p>
+                            </div>
+                        </li>
+                    
+                        <li class="section-item ">
+                            <div class="open-row">
+                                <span class="about-row-title heading5">Peer review process for articles</span>
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body padding-bottom u-clear-first u-clear-last">                
+                                <p class="u-mb--0">Peer review of articles on F1000Research takes place after publication; once the article is published, expert reviewers are formally invited to review under our open and transparent peer review model. To improve the consistency of definitions and terminology in peer review, F1000Research uses the <a href="https://www.niso.org/publications/z39106-2023-peerreview" class="in-text-link" target="_blank">NISO standard terminology for peer review</a> to summarise our peer review process as:</p>
+                                    <ul class="bullet-list">
+                                        <li class="standard-padding">Identity transparency: All identities visible</li>
+                                        <li class="standard-padding">Reviewer interacts with: Editor, other reviewers, authors</li>
+                                        <li class="standard-padding">Review information published: Review reports, submitted manuscript, reviewer identities</li>
+                                        <li class="standard-padding">Post publication commenting: Open</li>
+                                    </ul>
+                                    <p><span class="bold">Identity transparency:</span> Peer review at F1000Research occurs on a published version of the article, with the authors’ full names and affiliations available to reviewers and readers. Peer reviewers’ names and affiliations are published alongside their peer review reports - if multiple people write a peer review report, they can all be named.</p>
+                                    <p><span class="bold">Reviewer interacts with:</span> Peer reviewers are invited to review by the F1000Research team, who also provide support to them throughout the process. Reviewers are also able to read any existing peer review reports for the article, and respond to them using the Comments section if they choose. Authors are encouraged to respond to peer review reports openly using the Comments section, however this is not mandatory. Authors must not contact peer reviewers directly, and we ask reviewers to notify us if this has occurred.</p>
+                                    <p><span class="bold">Review information published:</span> The most recently published version of the article is the version currently undergoing peer review. When a peer review report is submitted, it undergoes an editorial check to ensure that it meets the <a href="/for-referees/guidelines" class="f1r-standard-link in-text-link" target="_blank">peer reviewer Code of Conduct</a> and is then published alongside the reviewers’ full names and affiliations. The peer review report is assigned a DOI, and is citeable independently of the article.</p>
+                                    <p><span class="bold">Post publication commenting:</span> F1000Research has a comment system that can be used for open academic discussion between the authors, reviewers, and readers. Comments should focus on the scholarly content presented in the article with which they are associated.</p>
+                                </div>
+                        </li>
+                    
+                        <li class="section-item ">
+                            <div class="open-row">
+                                <span class="about-row-title heading5">The author's role during peer review of articles</span>
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body padding-bottom u-clear-first u-clear-last">                
+                                <p>The Editorial team will identify and invite suitable reviewers, however authors are able to suggest their own reviewers (in line with our <a href="/for-authors/tips-for-finding-referees" class="f1r-standard-link in-text-link">reviewer criteria</a>) and nominate opposed reviewers if they wish. Authors can suggest reviewers who they know are experts in their fields, and we also provide a tool which uses an algorithm to suggest potential reviewers who have published on the topic presented in the article. Authors are asked not to contact peer reviewers directly about the peer review process.</p>
+                            </div>
+                        </li>
+                        <li class="section-item ">
+                            <span class="about-row-title open-row heading5">Reviewer criteria</span>
+                            <div class="open-row">
+                                
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body padding-bottom u-clear-first u-clear-last">                
+                                <p>When selecting reviewers, authors must apply the following criteria:</p>
+                                    <ol>
+                                        <li>Scientific expertise: reviewers must have demonstrated expertise in the key topics of the study presented and/or the methods used. They must have published at least three articles as a lead author in a relevant topic, with at least one article having been published in the last five years.</li>
+                                        <li>Level of experience: reviewers must have reached a certain level of qualification (in the life sciences, usually a PhD or MD) and have a formal appointment at a recognised institution or organization.</li>
+                                        <li>Independence: reviewers must not be working at the same institute as the authors, should not be close collaborators of the authors or in other ways personally, financially or professionally associated with them. Reviewers must declare any conflicts of interest on the published report.</li>
+                                    </ol>
+                                </div>
+                        </li>
+                        <li class="section-item ">
+                            <div class="open-row">
+                                <span class="about-row-title heading5">The reviewer's role</span>
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body padding-bottom u-clear-first u-clear-last">                
+                                <p>Reviewers are given <a href="/for-referees/guidelines#rar" class="f1r-standard-link in-text-link">guidelines specific to each article type</a>. They are generally asked to assess whether the research is scientifically sound, that is:</p>
+                                    <ul>
+                                        <li>whether the work is discussed appropriately in the context of the current literature;</li>
+                                        <li>whether suitable methods have been used;</li>
+                                        <li>whether sufficient information and source data have been provided to allow others to repeat every step of the work;</li>
+                                        <li>whether the conclusions are supported by the findings.</li>
+                                    </ul>
+                                    <p>For some article types, such as Case Reports or Opinion articles, reviewers are asked to comment on the facts and approaches used, not necessarily whether they agree with the author’s opinion.</p>
+                                    <p>In addition to their written report, reviewers also select one of three statuses:</p>
+                                    <ul>
+                                        <li><span class="bold">Approved:</span> No or only minor changes are required. For original research, this means that the experimental design, including controls and methods, is adequate; results are presented accurately and the conclusions are justified and supported by the data.</li>
+                                        <li><span class="bold">Approved with Reservations:</span> The reviewer believes the paper has academic merit, but has asked for a number of small changes to the article, or specific, sometimes more significant revisions.</li>
+                                        <li><span class="bold">Not Approved:</span> The article is of very poor quality and there are fundamental flaws in the article that seriously undermine the findings and conclusions.</li>
+                                    </ul>
+                                    <p>The approval status is shown on the article, together with the reviewer's name and affiliation, and the detailed report supporting the status they selected.</p>
+                                    <p>If an author decides to revise the article to address the reviewers' comments, all reviewers are invited to provide additional reports on the new version; reviewers are especially encouraged to re-review if they had originally given an ‘Approved with Reservations’ or ‘Not Approved’ status, as they are asked to assess whether the work has been sufficiently improved to achieve a better approval status.</p>
+                                    <p>Reviewers who have been invited to assess a specific article may find our at-a-glance <a href="/for-referees/guidelines" class="f1r-standard-link in-text-link">reviewer guidelines</a> helpful, including an explanation of the <a href="/for-referees/incentives" class="f1r-standard-link in-text-link">benefits of reviewing</a> for F1000Research. We also offer <a href="/for-referees/peer-reviewing-tips" class="f1r-standard-link in-text-link">tips for how to write a good peer review report</a>.</p>
+                                </div>
+                        </li>
+                        <li class="section-item ">
+                            <div class="open-row">
+                                <span class="about-row-title heading5">Revisions and updates of articles</span>
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body padding-bottom u-clear-first u-clear-last">                <p>We strongly encourage authors to address the reviewers' criticisms by publishing revised versions and/or by adding author comments to the peer review reports.</p>
+                                    <p>All versions of an article are publicly available and can be independently cited, but the latest version will be displayed as the default on F1000Research. A short summary of the revisions is displayed at the start of each new version.</p>
+                                    <p>All articles are ‘living’, even after peer review is complete: authors can publish an updated version of their articles at any time if there have been small developments relevant to the findings.</p>
+                                </div>
+                        </li>
+                        <li class="section-item ">
+                            <div class="open-row">
+                                <span class="about-row-title heading5">Peer review status and indexing of articles</span>
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body padding-bottom u-clear-first u-clear-last">                
+                                <p>The peer review status of an article is clearly indicated at all stages:</p>
+                                    <ul>
+                                        <li>Immediately on publication, and until the first peer review report is published, the article is labelled <em>AWAITING PEER REVIEW</em> - as part of the article title and in the Open Peer Review summary box on both the article HTML and PDF.</li>
+                                        <li>As soon as a peer review report is published alongside the article, the current <a href="/glossary#approved" class="f1r-standard-link in-text-link">approval status</a> is displayed. As additional reports are received, the approval status is updated.</li>
+                                        <li>Once an article receives two ‘Approved’ statuses, or two ‘Approved with Reservations’ statuses and one ‘Approved’ status, it will be <a href="#section-box-4" class="f1r-standard-link in-text-link">indexed in various bibliographic databases</a>.</li>
+                                    </ul>
+                                    <p>Editorials do not undergo external peer review and are therefore labelled <em>NOT PEER REVIEWED.</em></p>
+                                    <p>A small number of articles may become labelled <em>PEER REVIEW DISCONTINUED</em> if the authors had serious difficulties in securing any reviewers for their article after a long period of time; in those rare circumstances, the <a href="/faqs#articles-not-under-peer-review" class="f1r-standard-link in-text-link">peer review is no longer ‘active’</a>.</p>
+                                </div>
+                        </li>
+                            </ul>
+                        </div>          
+                        <div class="section-box" id="section-box-3" name="section-box-3">
+                            <div class="heading2 section-title">3. Licenses</div>         
+                                <ul class="section-detail">
+                                        <li class="section-item ">
+                            <div class="open-row">
+                                <span class="about-row-title heading5">The licenses that apply to articles and other research outputs, data and peer review reports</span>
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body padding-bottom u-clear-first u-clear-last">                
+                                <p>F1000Research articles are usually published under a <a href="https://creativecommons.org/licenses/by/4.0/" class="f1r-standard-link in-text-link" target="_blank">CC BY license</a>, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited, and leaves the copyright of the article with the current copyright holder (usually the author or their institution). Additional waivers are used by some institutions, for example governmental employees, where appropriate. As the specific version of the CC BY license applied to articles may change due to periodic updates, the copyright information for each article is shown below the abstract.</p>
+                                    <p>Most posters, slides and documents are also published under a CC BY license, but other CC licenses may apply, as indicated for each research output’s published page under the image.</p>
+                                    <p>Data associated with F1000Research articles (not posters, slides and documents unless specifically stated) are made available, where possible, under the terms of a Creative Commons Public Domain Dedication (<a href="https://creativecommons.org/publicdomain/zero/1.0/" class="f1r-standard-link in-text-link" target="_blank">CC0 license</a>). This facilitates and encourages data re-use and helps prevent the problems of attribution stacking when combining multiple datasets each authored by multiple authors that use multiple different licenses.</p>
+                                    <p>Peer review reports that are published with a given article are available under the <a href="https://creativecommons.org/licenses/by/4.0/" class="f1r-standard-link in-text-link" target="_blank">CC BY license</a>.</p>
+                                </div>
+                        </li>
+                            </ul>
+                        </div>           
+                        <div class="section-box" id="section-box-4" name="section-box-4">
+                            <div class="heading2 section-title">4. Indexing</div>         
+                                <ul class="section-detail">
+                                        <li class="section-item ">
+                            <div class="open-row">
+                                <span class="about-row-title heading5">When and where articles are indexed</span>
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body js-can-auto-expand padding-bottom u-clear-first u-clear-last">                
+                                    <p>All articles will appear in Google Scholar.</p>
+                                    <p>Once an article has passed peer review (i.e. it has received at least two ‘Approved’ statuses, or one ‘Approved’ and two ‘Approved with Reservations’ statuses from independent and invited peer reviewers) it will be indexed in PubMed, PubMed Central, MEDLINE, Europe PMC, Scopus, Chemical Abstract Service, British Library, CrossRef, DOAJ and Embase. If an article is indexed, all versions, along with the peer review reports, are deposited.</p>
+                                </div>
+                        </li>
+                        </ul>  
+                    </div>        
+                        <div class="section-box" id="section-box-5" name="section-box-5">
+                            <div class="heading2 section-title">5. Citing F1000Research Publications, Datasets and Peer Review Reports</div>         
+                            <ul class="section-detail">
+                                        <li class="section-item ">
+                            <div class="open-row">
+                                <span class="about-row-title heading5">Citing an article</span>
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body padding-bottom u-clear-first u-clear-last">                
+                                <p>Articles in F1000Research can be updated and amended at any time post publication, but each version is independently citable with its own DOI (digital object identifier). The most recent version is displayed as the default. The citation can be found by clicking the Cite button on the article page.</p>
+                                    <p>Every article is indexed by the CrossMark Identification Service™, which summarizes the history of an article and any linked publications. Clicking on the CrossMark logo in the HTML or PDF of the article provides up-to-date information on the latest article version, as well as new peer review reports and any associated articles (which will be linked [threaded] together).</p>
+                                    <p>Standard citation approaches are insufficient for F1000Research articles because:</p>
+                                    <ul>
+                                        <li>The reviewer status of an article will change after publication</li>
+                                        <li>An article may have multiple versions following revision or update by the authors</li>
+                                    </ul>
+                                    <p>After discussion with our Advisory Board, major indexing services and others, we have adapted the traditional system of citation to include an indication of the reviewer status and the version of an article.</p>
+                                    <p>This citation includes two additional elements, placed in square brackets, immediately after the article title (to avoid them being accidentally removed on copying):</p>
+                                    <ol>
+                                        <li>Article version number, for example version 1 for the first version, and version 2 for the next version, and so on.</li>
+                                        <li>Details of the peer review status, i.e. number of reviews that are ‘Approved’, ‘Approved with Reservations’, or ‘Not Approved’. The status will be ‘Awaiting peer review’ before the reviews are published.</li>
+                                    </ol>
+                                    <p>An article should be cited like this:</p>
+                                    <p>Authors. Article title [version number; details of peer review status]. <em>F1000Research</em> Year, Volume: Publication number (doi)</p>
+                                </div>
+                        </li>
+                        <li class="section-item ">
+                            <div class="open-row">
+                                <span class="about-row-title heading5">Citing posters, slides and documents</span>
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body padding-bottom u-clear-first u-clear-last">                
+                                    <p>Posters and slides published after July 2015 have a permanent DOI (digital object identifier). The full citation can be found by clicking the Cite button.</p>
+                                    <p>Posters, slides and documents should be cited like this:</p>
+                                    <p>Authors. Poster title. <em>F1000Research</em> Year, Volume: Publication number (poster) (doi)</p>
+                                    <p>Authors. Slides title. <em>F1000Research</em> Year, Volume: Publication number (slides) (doi)</p>
+                                    <p>Authors. Document title. <em>F1000Research</em> Year, Volume: Publication number (document) (doi)</p>
+                                </div>
+                        </li>
+                        <li class="section-item ">
+                            <div class="open-row">
+                                <span class="about-row-title heading5">Citing a dataset</span>
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body padding-bottom u-clear-first u-clear-last">                
+                                <p>Source datasets associated with F1000Research articles are deposited in repositories that meet <a href="/for-authors/data-guidelines" class="f1r-standard-link in-text-link">certain criteria</a>. Articles include a "Data Availability" section outlining where the source data can be found, including the permanent identifier the dataset(s) have been assigned by the repository and a reference with details of how to cite the dataset(s).</p>
+                                </div>
+                        </li>
+                         <li class="section-item ">
+                            <div class="open-row">
+                                <span class="about-row-title heading5">Citing a peer review report</span>
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body padding-bottom u-clear-first u-clear-last">               
+                                    <p>Peer review reports on F1000Research articles are published under a <a href="https://creativecommons.org/licenses/by/4.0/" class="f1r-standard-link in-text-link" target="_blank">CC BY license</a>. A DOI (digital object identifier) is assigned to every peer review report, so it can be cited independently from the article. The full citation can be found by clicking the Cite button next to each peer review report on the article page.</p>
+                                    <p>A peer review report should be cited like this:</p>
+                                    <p>Reviewer name(s). Peer Review Report For: Article title [version number; details of peer review status]. <em>F1000Research</em> Year, Volume: Publication number (review doi)</p>
+                                </div>
+                        </li>
+                            </ul> 
+                        </div>                        
+                        <div class="section-box" id="section-box-6" name="section-box-6">
+                            <div class="heading2 section-title">6. Posting a Comment on an F1000Research Article or other Research Output</div>        
+                             <ul class="section-detail">
+                                <li class="section-item ">
+                            <div class="open-row">
+                                <span class="about-row-title heading5">How to comment on articles, posters, slides or documents</span>
+                                <span class="toggle-section">+</span>
+                            </div>
+                            <div class="section-content t-body padding-bottom u-clear-first u-clear-last">                
+                                    <p>We encourage constructive debate on articles and other content published in F1000Research.</p>
+                                    <p>To submit a comment about the article in general, either click the link to ‘Add a comment’ in the side bar or go to the end of the article page and click ‘Comment’. To comment on a particular reviewer report, click the link to read the report in the table in the side bar and then click ‘Respond’. You will be prompted to login to/register an account before you can comment. Comments are automatically labelled with your role, be it author, reviewer or reader.</p>
+                                    <p>Similarly, to comment on a poster, slide or document, go to the bottom of the page of the specific research output you want to comment on and click ‘Add your comment’.</p>
+                                    <p>When you’re ready to submit your comment, please ensure you’ve accepted the Terms and Conditions and then click ‘post’.</p>
+                            </div>
+                        </li>  
+                    </ul>    
+        </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+{% endblock %}
+
+ 

@@ -1,0 +1,224 @@
+{
+  "US": {
+    "AL": [
+      { "code": "BHM", "name": "Birmingham" },
+      { "code": "MOB", "name": "Mobile" },
+      { "code": "HSV", "name": "Huntsville" },
+      { "code": "MTJ", "name": "Montgomery" }
+    ],
+    "CA": [
+      { "code": "LA", "name": "Los Angeles" },
+      { "code": "SF", "name": "San Francisco" },
+      { "code": "SD", "name": "San Diego" },
+      { "code": "SJ", "name": "San Jose" },
+      { "code": "FRE", "name": "Fresno" }
+    ],
+    "NY": [
+      { "code": "NYC", "name": "New York City" },
+      { "code": "BUF", "name": "Buffalo" },
+      { "code": "ROC", "name": "Rochester" },
+      { "code": "SYR", "name": "Syracuse" },
+      { "code": "ALB", "name": "Albany" }
+    ],
+    "TX": [
+      { "code": "DAL", "name": "Dallas" },
+      { "code": "HOU", "name": "Houston" },
+      { "code": "ATX", "name": "Austin" },
+      { "code": "SAN", "name": "San Antonio" },
+      { "code": "ELP", "name": "El Paso" }
+    ],
+    "FL": [
+      { "code": "MIA", "name": "Miami" },
+      { "code": "ORL", "name": "Orlando" },
+      { "code": "JAC", "name": "Jacksonville" },
+      { "code": "TAM", "name": "Tampa" },
+      { "code": "HIA", "name": "Hialeah" }
+    ],
+    "IL": [
+      { "code": "CHI", "name": "Chicago" },
+      { "code": "SPR", "name": "Springfield" },
+      { "code": "PEO", "name": "Peoria" },
+      { "code": "NAP", "name": "Naperville" }
+    ],
+    "PA": [
+      { "code": "PHI", "name": "Philadelphia" },
+      { "code": "PIT", "name": "Pittsburgh" },
+      { "code": "ALL", "name": "Allentown" },
+      { "code": "ERIE", "name": "Erie" }
+    ],
+    "OH": [
+      { "code": "CLE", "name": "Cleveland" },
+      { "code": "CIN", "name": "Cincinnati" },
+      { "code": "COL", "name": "Columbus" },
+      { "code": "DAY", "name": "Dayton" }
+    ],
+    "MI": [
+      { "code": "DET", "name": "Detroit" },
+      { "code": "GRR", "name": "Grand Rapids" },
+      { "code": "FLI", "name": "Flint" },
+      { "code": "LIV", "name": "Livonia" }
+    ],
+    "GA": [
+      { "code": "ATL", "name": "Atlanta" },
+      { "code": "MAC", "name": "Macon" },
+      { "code": "SAV", "name": "Savannah" },
+      { "code": "COL", "name": "Columbus" }
+    ],
+    "WA": [
+      { "code": "SEA", "name": "Seattle" },
+      { "code": "TAC", "name": "Tacoma" },
+      { "code": "SPO", "name": "Spokane" },
+      { "code": "BEL", "name": "Bellevue" }
+    ],
+    "CO": [
+      { "code": "DEN", "name": "Denver" },
+      { "code": "COL", "name": "Colorado Springs" },
+      { "code": "AUR", "name": "Aurora" },
+      { "code": "BOU", "name": "Boulder" }
+    ],
+    "NV": [
+      { "code": "LV", "name": "Las Vegas" },
+      { "code": "REN", "name": "Reno" },
+      { "code": "HEN", "name": "Henderson" },
+      { "code": "CAR", "name": "Carson City" }
+    ],
+    "AZ": [
+      { "code": "PHX", "name": "Phoenix" },
+      { "code": "TUC", "name": "Tucson" },
+      { "code": "MESA", "name": "Mesa" },
+      { "code": "GLN", "name": "Glendale" }
+    ],
+    "MA": [
+      { "code": "BOS", "name": "Boston" },
+      { "code": "WOR", "name": "Worcester" },
+      { "code": "SPR", "name": "Springfield" },
+      { "code": "CAM", "name": "Cambridge" }
+    ],
+    "MD": [
+      { "code": "BAL", "name": "Baltimore" },
+      { "code": "SIL", "name": "Silver Spring" },
+      { "code": "GAI", "name": "Gaithersburg" },
+      { "code": "ROC", "name": "Rockville" }
+    ],
+    "WI": [
+      { "code": "MIL", "name": "Milwaukee" },
+      { "code": "MAD", "name": "Madison" },
+      { "code": "KEN", "name": "Kenosha" },
+      { "code": "RAC", "name": "Racine" }
+    ],
+    "TN": [
+      { "code": "MEM", "name": "Memphis" },
+      { "code": "NASH", "name": "Nashville" },
+      { "code": "KNO", "name": "Knoxville" },
+      { "code": "CHATT", "name": "Chattanooga" }
+    ],
+    "MO": [
+      { "code": "STL", "name": "St. Louis" },
+      { "code": "KC", "name": "Kansas City" },
+      { "code": "SPR", "name": "Springfield" },
+      { "code": "COLUM", "name": "Columbia" }
+    ]
+  },
+  "GJ": [
+    { "code": "AHM", "name": "Ahmedabad" },
+    { "code": "SUR", "name": "Surat" },
+    { "code": "BAR", "name": "Baroda" },
+    { "code": "RAJ", "name": "Rajkot" },
+    { "code": "JAM", "name": "Jamnagar" },
+    { "code": "GAND", "name": "Gandhinagar" },
+    { "code": "VAD", "name": "Vadodara" },
+    { "code": "BHUJ", "name": "Bhuj" },
+    { "code": "AMRELI", "name": "Amreli" },
+    { "code": "DIA", "name": "Diu" },
+    { "code": "PALI", "name": "Pali" },
+    { "code": "MOD", "name": "Modasa" },
+    { "code": "PAL", "name": "Palanpur" },
+    { "code": "UNJ", "name": "Unjha" },
+    { "code": "KUTCH", "name": "Kutch" },
+    { "code": "SURE", "name": "Surendranagar" },
+    { "code": "DAHEJ", "name": "Dahej" },
+    { "code": "ANAND", "name": "Anand" },
+    { "code": "KADI", "name": "Kadi" },
+    { "code": "BORSAD", "name": "Borsad" }
+  ],
+  "CA": {
+    "AB": [
+      { "code": "CAL", "name": "Calgary" },
+      { "code": "EDM", "name": "Edmonton" },
+      { "code": "RED", "name": "Red Deer" },
+      { "code": "LLO", "name": "Lethbridge" }
+    ],
+    "BC": [
+      { "code": "VAN", "name": "Vancouver" },
+      { "code": "VIC", "name": "Victoria" },
+      { "code": "KEL", "name": "Kelowna" },
+      { "code": "ABB", "name": "Abbotsford" }
+    ],
+    "MB": [
+      { "code": "WIN", "name": "Winnipeg" },
+      { "code": "BRAN", "name": "Brandon" },
+      { "code": "THO", "name": "Thompson" },
+      { "code": "DAUP", "name": "Dauphin" }
+    ],
+    "NB": [
+      { "code": "FRE", "name": "Fredericton" },
+      { "code": "MON", "name": "Moncton" },
+      { "code": "SAI", "name": "Saint John" },
+      { "code": "EDM", "name": "Edmundston" }
+    ],
+    "NL": [
+      { "code": "STJ", "name": "St. John's" },
+      { "code": "MDR", "name": "Mount Pearl" },
+      { "code": "GLO", "name": "Glovertown" },
+      { "code": "CUP", "name": "Cupids" }
+    ],
+    "NS": [
+      { "code": "HAL", "name": "Halifax" },
+      { "code": "DART", "name": "Dartmouth" },
+      { "code": "SYD", "name": "Sydney" },
+      { "code": "TRU", "name": "Truro" }
+    ],
+    "NT": [
+      { "code": "YEL", "name": "Yellowknife" },
+      { "code": "HAY", "name": "Hay River" },
+      { "code": "INUV", "name": "Inuvik" },
+      { "code": "FORT", "name": "Fort Smith" }
+    ],
+    "NU": [
+      { "code": "IKT", "name": "Iqaluit" },
+      { "code": "ARV", "name": "Arviat" },
+      { "code": "RANK", "name": "Rankin Inlet" },
+      { "code": "PANG", "name": "Pangnirtung" }
+    ],
+    "ON": [
+      { "code": "TOR", "name": "Toronto" },
+      { "code": "OTT", "name": "Ottawa" },
+      { "code": "HAM", "name": "Hamilton" },
+      { "code": "LON", "name": "London" }
+    ],
+    "PE": [
+      { "code": "CHA", "name": "Charlottetown" },
+      { "code": "SUM", "name": "Summerside" },
+      { "code": "MAL", "name": "Montague" },
+      { "code": "ALB", "name": "Alberton" }
+    ],
+    "QC": [
+      { "code": "MON", "name": "Montreal" },
+      { "code": "QUE", "name": "Quebec City" },
+      { "code": "GAT", "name": "Gatineau" },
+      { "code": "SHER", "name": "Sherbrooke" }
+    ],
+    "SK": [
+      { "code": "SAS", "name": "Saskatoon" },
+      { "code": "REG", "name": "Regina" },
+      { "code": "PRIN", "name": "Prince Albert" },
+      { "code": "MOOS", "name": "Moose Jaw" }
+    ],
+    "YT": [
+      { "code": "WHT", "name": "Whitehorse" },
+      { "code": "DAW", "name": "Dawson City" },
+      { "code": "MAY", "name": "Mayo" },
+      { "code": "HAIN", "name": "Haines Junction" }
+    ]
+  }
+}

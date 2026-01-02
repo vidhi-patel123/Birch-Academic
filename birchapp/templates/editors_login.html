@@ -1,0 +1,378 @@
+{% extends 'book_home.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editorial Board</title>
+    <link rel="icon" href="static/images/birch logo.jpg" type="image/x-icon">
+    <style>
+        {% comment %} * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        } {% endcomment %}
+        
+        {% comment %} .container {
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            padding: 30px;
+        }
+         {% endcomment %}
+        h1 {
+            color: #222;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        h2 {
+            color: #222;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .sections {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .section-column {
+            flex: 0 0 48%;
+        }
+        
+        .sections ul {
+            list-style-type: none;
+        }
+        
+        .sections li {
+            margin-bottom: 15px;
+            position: relative;
+            padding-left: 20px;
+            color: #444;
+            font-size: 16px;
+        }
+        
+        .sections li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #555;
+        }
+        
+        .note {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+        }
+        
+        .note a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .search-box {
+            margin: 30px 0;
+            text-align: right;
+        }
+        
+        .search-box input {
+            width: 400px;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .member {
+            display: flex;
+            padding: 25px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .member-photo {
+            flex: 0 0 120px;
+            margin-right: 25px;
+        }
+        
+        .member-photo img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #eee;
+        }
+        
+        .member-info {
+            flex: 1;
+        }
+        
+        .member-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .member-role {
+            font-style: italic;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .member-affiliation {
+            margin-bottom: 10px;
+            color: #444;
+            line-height: 1.4;
+        }
+        
+        .member-interests {
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .member-special {
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .website-link {
+            color: #0066cc;
+            text-decoration: none;
+            margin-left: 10px;
+            font-size: 15px;
+        }
+        
+        .interests-label, .special-label {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .sharing-icons {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .sharing-icons .icon {
+            display: block;
+            width: 40px;
+            height: 40px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .sharing-icons .icon:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .warning-icon {
+            background-color: #f8f8f8;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            color: #444;
+            margin-top: 10px;
+        }
+
+        /* ---------------------------Notification Styles------------------------- */
+        .notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 300px;
+            z-index: 1000;
+        }
+        
+        .notification {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            color: white;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateX(100%);
+            animation: slideIn 0.5s forwards, fadeOut 0.5s 4s forwards;
+            position: relative;
+        }
+        
+        /* Colors for different message types */
+        .success { background-color: #4CAF50; }
+        .error { background-color: #f44336; }
+        .info { background-color: #2196F3; }
+        .warning { background-color: #ff9800; }
+        
+        /* Slide-in Animation */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Fade-out Animation */
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateX(100%); }
+        }
+        
+        /* Close Button */
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            padding-left: 10px;
+        }
+        
+        .close-btn:hover {
+            color: black;
+        }
+
+    </style>
+</head>
+<body>
+
+<!--  Notification POP-UP  -->
+<div class="notification-container" id="notification-container">
+    {% for message in messages %}
+        <div class="notification {{ message.tags }}">
+            <span>{{ message }}</span>
+            {% comment %} <button class="close-btn" onclick="this.parentElement.style.display='none'">×</button> {% endcomment %}
+        </div>
+    {% endfor %}
+  </div>
+
+    <div class="container">
+        <h1>Editorial Board</h1>
+        
+        <div class="sections">
+            <div class="section-column">
+                <ul>
+                    <li>Information Systems Section</li>
+                    <li>Information Processes Section</li>
+                    <li>Information Theory and Methodology Section</li>
+                    <li>Information Applications Section</li>
+                    <li>Information and Communications Technology Section</li>
+                </ul>
+            </div>
+            <div class="section-column">
+                <ul>
+                    <li>Artificial Intelligence Section</li>
+                    <li>Internet of Things (IoT) Section</li>
+                    <li>Information Security and Privacy Section</li>
+                    <li>Wireless Technologies Section</li>
+                    <li>Biomedical Information and Health Section</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="note">
+            Please note that the order in which the Editors appear on this page is alphabetical, and follows the structure of the editorial board presented on the MDPI website under information for editors: <a href="#">editorial board responsibilities</a>.
+        </div>
+        
+        <h2>Members</h2>
+        
+        <div class="search-box">
+            <input type="text" placeholder="Search by first name, last name, affiliation, interest...">
+        </div>
+        
+        <div class="member">
+            <div class="member-photo">
+                <img src="https://via.placeholder.com/120" alt="Prof. Dr. Willy Susilo">
+            </div>
+            <div class="member-info">
+                <div class="member-name">Prof. Dr. Willy Susilo <a href="#" class="website-link">Website</a></div>
+                <div class="member-role">Editor-in-Chief</div>
+                <div class="member-affiliation">School of Computer Science and Software Engineering, University of Wollongong, Northfields Avenue, Wollongong, NSW 2522, Australia</div>
+                <div class="member-interests"><span class="interests-label">Interests:</span> cryptography; computer security; design of signature schemes</div>
+                <div class="member-special"><span class="special-label">Special Issues, Collections and Topics in MDPI journals</span></div>
+            </div>
+        </div>
+        
+        <div class="member">
+            <div class="member-photo">
+                <img src="https://via.placeholder.com/120" alt="Prof. Dr. Luis Martínez López">
+            </div>
+            <div class="member-info">
+                <div class="member-name">Prof. Dr. Luis Martínez López <a href="#" class="website-link">Website</a></div>
+                <div class="member-role">Section Editor-in-Chief</div>
+                <div class="member-affiliation">Department of Computer Science, University of Jaén, 23071 Jaén, Spain</div>
+                <div class="member-interests"><span class="interests-label">Interests:</span> computational intelligence; fuzzy decision making; recommender systems</div>
+                <div class="member-special"><span class="special-label">Special Issues, Collections and Topics in MDPI journals</span></div>
+            </div>
+        </div>
+        
+        <div class="member">
+            <div class="member-photo">
+                <img src="https://via.placeholder.com/120" alt="Prof. Dr. Wade Trappe">
+            </div>
+            <div class="member-info">
+                <div class="member-name">Prof. Dr. Wade Trappe <a href="#" class="website-link">Website</a></div>
+                <div class="member-role">Section Editor-in-Chief</div>
+                <div class="member-affiliation">Department of Electrical and Computer Engineering, Rutgers University, The State University of New Jersey, Piscataway, NJ 08854, USA</div>
+                <div class="member-interests"><span class="interests-label">Interests:</span> multimedia security; wireless security; wireless networking; cryptography</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="sharing-icons">
+        <div class="icon">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M13.5 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.5 2.5 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5z"/>
+            </svg>
+        </div>
+        <div class="warning-icon">!</div>
+    </div>
+
+<!--Notification POP-UP CODE-->
+<script>
+    // Auto-hide notifications after 5 seconds
+    setTimeout(() => {
+        document.querySelectorAll(".notification").forEach(notification => {
+            notification.style.opacity = "0";
+            setTimeout(() => notification.remove(), 500);
+        });
+    }, 5000);
+  </script>
+
+</body>
+</html>
+
+{% endblock %}
+

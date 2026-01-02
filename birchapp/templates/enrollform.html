@@ -1,0 +1,308 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="icon" href="static/images/birch logo.jpg" type="image/x-icon">
+    <link href="{% static 'css/enrollform.css' %}" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>  
+    <script src="{% static 'js/script.js' %}"></script>
+
+    <title>Birch Scholars</title>
+
+    <style>
+        /* ---------------------------Notification Styles------------------------- */
+        .notification-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 300px;
+            z-index: 1000;
+        }
+        
+        .notification {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            font-size: 14px;
+            color: white;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateX(100%);
+            animation: slideIn 0.5s forwards, fadeOut 0.5s 4s forwards;
+            position: relative;
+        }
+        
+        /* Colors for different message types */
+        .success { background-color: #4CAF50; }
+        .error { background-color: #f44336; }
+        .info { background-color: #2196F3; }
+        .warning { background-color: #ff9800; }
+        
+        /* Slide-in Animation */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Fade-out Animation */
+        @keyframes fadeOut {
+            to { opacity: 0; transform: translateX(100%); }
+        }
+        
+        /* Close Button */
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            padding-left: 10px;
+        }
+        
+        .close-btn:hover {
+            color: black;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!--  Notification POP-UP  -->
+    <div class="notification-container" id="notification-container">
+        {% for message in messages %}
+            <div class="notification {{ message.tags }}">
+                <span>{{ message }}</span>
+                {% comment %} <button class="close-btn" onclick="this.parentElement.style.display='none'">×</button> {% endcomment %}
+            </div>
+        {% endfor %}
+      </div>
+
+    <div class="container">
+        <div class="form-header">
+            <div class="logo-container">
+                <img src="{% static 'images/birch logo.jpg' %}"  alt="Birch Academia Logo" class="logo">
+            </div>
+            <div class="header-text">
+                <h1>Birch Scholars Academy</h1>
+                <p>Empowering Minds, Shaping Futures</p>
+            </div>
+        </div>
+
+    {% if enid %}
+    <div class="alert alert-success" role="alert">
+        {{enid}}
+    </div>
+    {% endif %}
+
+    <form action="{% url 'enrollform' %}" method="post">
+        {% csrf_token %}
+        <div class="form first">
+            <!-- Personal Details Section -->
+            <section class="details personal">
+                <h2 class="title">Personal Details</h2>
+                <div class="fields">
+                    <div class="input-field">
+                        <label for="first_name">First Name</label>
+                        <input type="text" id="first_name" name="first_name" placeholder="Enter your First name" required>
+                    </div>
+    
+                    <div class="input-field">
+                        <label for="last_name">Last Name</label>
+                        <input type="text" id="last_name" name="last_name" placeholder="Enter your Last name" required>
+                    </div>
+    
+                    <div class="input-field">
+                        <label for="date_of_birth">Date of Birth</label>
+                        <input type="date" id="date_of_birth" name="date_of_birth" placeholder="Enter birth date" required>
+                    </div>
+    
+                    <div class="input-field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+    
+                    <div class="input-field">
+                        <label for="mobile">Mobile Number</label>
+                        <input type="tel" id="mobile" name="mobile" placeholder="Enter mobile number" required>
+                    </div>
+    
+                    <div class="input-field">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option disabled selected>Select gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Others</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+    
+            <!-- Additional Details Section -->
+            <section class="details address">
+                <h2 class="title">Additional Details</h2>
+                <div class="fields">
+                    <div class="input-field">
+                        <label for="country">Country</label>
+                        <select id="country" name="country" required>
+                            <option value="">Select Country</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-field">
+                        <label for="state">State</label>
+                        <select id="state" name="state" required>
+                            <option value="">Select State</option>
+                            <option value="other">Other State</option>
+                        </select>
+                        <div id="newStateField" class="input-field" style="display:none;">
+                            <input type="text" id="newStateInput" placeholder="Enter new state name">
+                            <a href="#" id="resetState">reset</a>
+                        </div>
+                    </div>
+                    
+                    <div class="input-field">
+                        <label for="city">City/Town</label>
+                        <select id="city" name="city" required>
+                            <option value="">Select City/Town</option>
+                            <option value="other">Other City/Town</option>
+                        </select>
+                        <div id="newCityField" class="input-field" style="display:none;">
+                            <input type="text" id="newCityInput" placeholder="Enter city/town name">
+                            <a href="#" id="resetCity">reset</a>
+                        </div>
+                    </div>
+    
+                    <div class="input-field">
+                        <label for="address">Permanent Address</label>
+                        <textarea id="address" name="address" placeholder="Enter your Permanent Address" required></textarea>
+                    </div>
+    
+                    <div class="input-field">
+                        <label for="pincode">Pincode</label>
+                        <input type="text" id="pincode" name="pincode" placeholder="Enter your pincode" required>
+                    </div>
+                </div>
+            </section>
+    
+
+            <section class="details course">
+                <h2 class="title">Course Selection</h2>
+                    <div class="fields">
+                        <div class="input-field">
+                            <label for="course">Course</label>
+                            <select id="course" name="course" required>
+                                <option disabled {% if not selected_course %}selected{% endif %}>Select Course</option>
+                                <option value="Associate Degree Program in Adult Education" {% if selected_course == "Associate Degree Program in Adult Education" %}selected{% endif %}>Associate Degree Program in Adult Education</option>
+                                <option value="Associate Degree Program in Architecture" {% if selected_course == "Associate Degree Program in Architecture" %}selected{% endif %}>Associate Degree Program in Architecture</option>
+                                <option value="Associate Degree Program in Ayurvedic Therapy" {% if selected_course == "Associate Degree Program in Ayurvedic Therapy" %}selected{% endif %}>Associate Degree Program in Ayurvedic Therap</option>
+                                <option value="Associate Degree Program in Biochemistry" {% if selected_course == "Associate Degree Program in Biochemistry" %}selected{% endif %}>Associate Degree Program in Biochemistry</option>
+                                <option value="Associate Degree Program in Bioinformatics" {% if selected_course == "Associate Degree Program in Bioinformatics" %}selected{% endif %}>Associate Degree Program in Bioinformatics</option>
+                                <option value="Associate Degree Program in Biotechnology" {% if selected_course == "Associate Degree Program in Biotechnology" %}selected{% endif %}>Associate Degree Program in Biotechnology</option>
+                                <option value="Associate Degree Program in Buddhist Studies" {% if selected_course == "Associate Degree Program in Buddhist Studies" %}selected{% endif %}>Associate Degree Program in Buddhist Studies</option>
+                                <option value="Associate Degree Program in Business Communication" {% if selected_course == "Associate Degree Program in Business Communication" %}selected{% endif %}>Associate Degree Program in Business Communication</option>
+                                <option value="Associate Degree Program in Chinese" {% if selected_course == "Associate Degree Program in Chinese" %}selected{% endif %}>Associate Degree Program in Chinese</option>
+                                <option value="Associate Degree Program in Criminology" {% if selected_course == "Associate Degree Program in Criminology" %}selected{% endif %}>Associate Degree Program in Criminology</option>
+                                <option value="Associate Degree Program in Education" {% if selected_course == "Associate Degree Program in Education" %}selected{% endif %}>Associate Degree Program in Education</option>
+                                <option value="Associate Degree Program in Food and Nutrition" {% if selected_course == "Associate Degree Program in Food and Nutrition" %}selected{% endif %}>Associate Degree Program in Food and Nutrition</option>
+                                <option value="Associate Degree Program in Food Technology" {% if selected_course == "Associate Degree Program in Food Technology" %}selected{% endif %}>Associate Degree Program in Food Technology</option>
+                                <option value="Associate Degree Program in Forensic Science" {% if selected_course == "Associate Degree Program in Forensic Science" %}selected{% endif %}>Associate Degree Program in Forensic Science</option>
+                                <option value="Associate Degree Program in Geology" {% if selected_course == "Associate Degree Program in Geology" %}selected{% endif %}>Associate Degree Program in Geology</option>
+                                <option value="Associate Degree Program in Home Science" {% if selected_course == "Associate Degree Program in Home Science" %}selected{% endif %}>Associate Degree Program in Home Science</option>
+                                <option value="Associate Degree Program in Hotel &amp; Tourism Management" {% if selected_course == "Associate Degree Program in Hotel &amp; Tourism Management" %}selected{% endif %}>Associate Degree Program in Hotel &amp; Tourism Management</option>
+                                <option value="Associate Degree Program in House Keeping" {% if selected_course == "Associate Degree Program in House Keeping" %}selected{% endif %}>Associate Degree Program in House Keeping</option>
+                                <option value="Associate Degree Program in Human Resource Management" {% if selected_course == "Associate Degree Program in Human Resource Management" %}selected{% endif %}>Associate Degree Program in Human Resource Management</option>
+                                <option value="Associate Degree Program in Human Rights and Duties" {% if selected_course == "Associate Degree Program in Human Rights and Duties" %}selected{% endif %}>Associate Degree Program in Human Rights and Duties</option>
+                                <option value="Associate Degree Program in Information Technology" {% if selected_course == "Associate Degree Program in Information Technology" %}selected{% endif %}>Associate Degree Program in Information Technology</option>
+                                <option value="Associate Degree Program in Japanese Language" {% if selected_course == "Associate Degree Program in Japanese Language" %}selected{% endif %}>Associate Degree Program in Japanese Language</option>
+                                <option value="Associate Degree Program in Law" {% if selected_course == "Associate Degree Program in Law" %}selected{% endif %}>Associate Degree Program in Law</option>
+                                <option value="Associate Degree Program in Library and Information Science" {% if selected_course == "Associate Degree Program in Library and Information Science" %}selected{% endif %}>Associate Degree Program in Library and Information Science</option>
+                                <option value="Associate Degree Program in Linguistics" {% if selected_course == "Associate Degree Program in Linguistics" %}selected{% endif %}>Associate Degree Program in Linguistics</option>
+                                <option value="Associate Degree Program in Media and communication studies" {% if selected_course == "Associate Degree Program in Media and communication studies" %}selected{% endif %}>Associate Degree Program in Media and communication studies</option>
+                                <option value="Associate Degree Program in Performing Arts(Dance/Drama/Theatre)" {% if selected_course == "Associate Degree Program in Performing Arts(Dance/Drama/Theatre)" %}selected{% endif %}>Associate Degree Program in Performing Arts(Dance/Drama/Theatre)</option>
+                                <option value="Associate Degree Program in Psychology" {% if selected_course == "Associate Degree Program in Psychology" %}selected{% endif %}>Associate Degree Program in Psychology</option>
+                                <option value="Associate Degree Program in Risk / Disaster Management" {% if selected_course == "Associate Degree Program in Risk / Disaster Management" %}selected{% endif %}>Associate Degree Program in Risk / Disaster Management</option>
+                                <option value="Associate Degree Program in Russian Studies" {% if selected_course == "Associate Degree Program in Russian Studies" %}selected{% endif %}>Associate Degree Program in Russian Studies</option>
+                                <option value="Associate Degree Program in Social Medicine and Community Health" {% if selected_course == "Associate Degree Program in Social Medicine and Community Health" %}selected{% endif %}>Associate Degree Program in Social Medicine and Community Health</option>
+                                <option value="Associate Degree Program in Social Work Education" {% if selected_course == "Associate Degree Program in Social Work Education" %}selected{% endif %}>Associate Degree Program in Social Work Education</option>
+                                <option value="Associate Degree Program in Spanish" {% if selected_course == "Associate Degree Program in Spanish" %}selected{% endif %}>Associate Degree Program in Spanish</option>
+                                <option value="Associate Degree Program in Statistics" {% if selected_course == "Associate Degree Program in Statistics" %}selected{% endif %}>Associate Degree Program in Statistics</option>
+                                <option value="Associate Degree Program in Visual Arts" {% if selected_course == "Associate Degree Program in Visual Arts" %}selected{% endif %}>Associate Degree Program in Visual Arts</option>
+                                <option value="Associate Degree Program in Web Development" {% if selected_course == "Associate Degree Program in Web Development" %}selected{% endif %}>Associate Degree Program in Web Development</option>
+                                <option value="Associate Degree Program in Women Studies/Gender Studies" {% if selected_course == "Associate Degree Program in Women Studies/Gender Studies" %}selected{% endif %}>Associate Degree Program in Women Studies/Gender Studies</option>
+                                <option value="Diploma in Bakery and Confectionery" {% if selected_course == "Diploma in Bakery and Confectionery" %}selected{% endif %}>Diploma in Bakery and Confectionery</option>
+                                <option value="Diploma in Beauty Therapy & Hair care" {% if selected_course == "Diploma in Beauty Therapy & Hair care" %}selected{% endif %}>Diploma in Beauty Therapy & Hair care</option>
+                                <option value="Diploma in Bio-Gas Energy Technician" {% if selected_course == "Diploma in Bio-Gas Energy Technician" %}selected{% endif %}>Diploma in Bio-Gas Energy Technician</option>
+                                <option value="Diploma in Care of the Elderly (General Care And Specific Need of the Elderly)" {% if selected_course == "Diploma in Care of the Elderly (General Care And Specific Need of the Elderly)" %}selected{% endif %}>Diploma in Care of the Elderly (General Care And Specific Need of the Elderly)</option>
+                                <option value="Diploma in Construction Supervision (Civil)" {% if selected_course == "Diploma in Construction Supervision (Civil)" %}selected{% endif %}>Diploma in Construction Supervision (Civil)</option>
+                                <option value="Diploma in Customer Relationship Management Domestic Voice" {% if selected_course == "Diploma in Customer Relationship Management Domestic Voice" %}selected{% endif %}>Diploma in Customer Relationship Management Domestic Voice</option>
+                                <option value="Diploma in Fire Prevention and Industrial Safety" {% if selected_course == "Diploma in Fire Prevention and Industrial Safety" %}selected{% endif %}>Diploma in Fire Prevention and Industrial Safety</option>
+                                <option value="Diploma in Footwear Design & Production" {% if selected_course == "Diploma in Footwear Design & Production" %}selected{% endif %}>Diploma in Footwear Design & Production</option>
+                                <option value="Diploma in Four Wheeler Mechanism" {% if selected_course == "Diploma in Four Wheeler Mechanism" %}selected{% endif %}>Diploma in Four Wheeler Mechanism</option>
+                                <option value="Diploma in Homeopathic Dispensing" {% if selected_course == "Diploma in Homeopathic Dispensing" %}selected{% endif %}>Diploma in Homeopathic Dispensing</option>
+                                <option value="Diploma in Medical Imaging and Technology" {% if selected_course == "Diploma in Medical Imaging and Technology" %}selected{% endif %}>Diploma in Medical Imaging and Technology</option>
+                                <option value="Diploma in Medical Laboratory Technology" {% if selected_course == "Diploma in Medical Laboratory Technology" %}selected{% endif %}>Diploma in Medical Laboratory Technology</option>
+                                <option value="Diploma in Naturopathy and Yogic Science" {% if selected_course == "Diploma in Naturopathy and Yogic Science" %}selected{% endif %}>Diploma in Naturopathy and Yogic Science</option>
+                                <option value="Diploma in Pharmaceutical Science" {% if selected_course == "Diploma in Pharmaceutical Science" %}selected{% endif %}>Diploma in Pharmaceutical Science</option>
+                                <option value="Diploma in Physical Education, Sports and Health Education" {% if selected_course == "Diploma in Physical Education, Sports and Health Education" %}selected{% endif %}>Diploma in Physical Education, Sports and Health Education</option>
+                                <option value="Diploma in Plumbing and Sanitation" {% if selected_course == "Diploma in Plumbing and Sanitation" %}selected{% endif %}>Diploma in Plumbing and Sanitation</option>
+                                <option value="Diploma in Refrigeration And Airconditioning" {% if selected_course == "Diploma in Refrigeration And Airconditioning" %}selected{% endif %}>Diploma in Refrigeration And Airconditioning</option>
+                                <option value="Diploma in Solar Energy Technician" {% if selected_course == "Diploma in Solar Energy Technician" %}selected{% endif %}>Diploma in Solar Energy Technician</option>
+                                <option value="Diploma in Two Wheeler Mechanism" {% if selected_course == "Diploma in Two Wheeler Mechanism" %}selected{% endif %}>Diploma in Two Wheeler Mechanism</option>
+                                <option value="Diploma in Welding Technology" {% if selected_course == "Diploma in Welding Technology" %}selected{% endif %}>Diploma in Welding Technology</option>
+                                <option value="Certificate in Bakery and Confectionery" {% if selected_course == "Certificate in Bakery and Confectionery" %}selected{% endif %}>Certificate in Bakery and Confectionery</option>
+                                <option value="Certificate in Beauty Therapy & Hair care" {% if selected_course == "Certificate in Beauty Therapy & Hair care" %}selected{% endif %}>Certificate in Beauty Therapy & Hair care</option>
+                                <option value="Certificate in Bio-Gas Energy Technician" {% if selected_course == "Certificate in Bio-Gas Energy Technician" %}selected{% endif %}>Certificate in Bio-Gas Energy Technician</option>
+                                <option value="Certificate in Care of the Elderly (General Care And Specific Need of the Elderly)" {% if selected_course == "Certificate in Care of the Elderly (General Care And Specific Need of the Elderly)" %}selected{% endif %}>Certificate in Care of the Elderly (General Care And Specific Need of the Elderly)</option>
+                                <option value="Certificate in Construction Supervision (Civil)" {% if selected_course == "Certificate in Construction Supervision (Civil)" %}selected{% endif %}>Certificate in Construction Supervision (Civil)</option>
+                                <option value="Certificate in Customer Relationship Management Domestic Voice" {% if selected_course == "Certificate in Customer Relationship Management Domestic Voice" %}selected{% endif %}>Certificate in Customer Relationship Management Domestic Voice</option>
+                                <option value="Certificate in Fire Prevention and Industrial Safety" {% if selected_course == "Certificate in Fire Prevention and Industrial Safety" %}selected{% endif %}>Certificate in Fire Prevention and Industrial Safety</option>
+                                <option value="Certificate in Footwear Design & Production" {% if selected_course == "Certificate in Footwear Design & Production" %}selected{% endif %}>Certificate in Footwear Design & Production</option>
+                                <option value="Certificate in Four Wheeler Mechanism" {% if selected_course == "Certificate in Four Wheeler Mechanism" %}selected{% endif %}>Certificate in Four Wheeler Mechanism</option>
+                                <option value="Certificate in Homeopathic Dispensing" {% if selected_course == "Certificate in Homeopathic Dispensing" %}selected{% endif %}>Certificate in Homeopathic Dispensing</option>
+                                <option value="Certificate in Medical Imaging and Technology" {% if selected_course == "Certificate in Medical Imaging and Technology" %}selected{% endif %}>Certificate in Medical Imaging and Technology</option>
+                                <option value="Certificate in Medical Laboratory Technology" {% if selected_course == "Certificate in Medical Laboratory Technology" %}selected{% endif %}>Certificate in Medical Laboratory Technology</option>
+                                <option value="Certificate in Naturopathy and Yogic Science" {% if selected_course == "Certificate in Naturopathy and Yogic Science" %}selected{% endif %}>Certificate in Naturopathy and Yogic Science</option>
+                                <option value="Certificate in Pharmaceutical Science" {% if selected_course == "Certificate in Pharmaceutical Science" %}selected{% endif %}>Certificate in Pharmaceutical Science</option>
+                                <option value="Certificate in Physical Education, Sports and Health Education" {% if selected_course == "Certificate in Physical Education, Sports and Health Education" %}selected{% endif %}>Certificate in Physical Education, Sports and Health Education </option>
+                                <option value="Certificate in Plumbing and Sanitation" {% if selected_course == "Certificate in Plumbing and Sanitation" %}selected{% endif %}>Certificate in Plumbing and Sanitation</option>
+                                <option value="Certificate in Refrigeration And Airconditioning" {% if selected_course == "Certificate in Refrigeration And Airconditioning" %}selected{% endif %}>Certificate in Refrigeration And Airconditioning</option>
+                                <option value="Certificate in Solar Energy Technician" {% if selected_course == "Certificate in Solar Energy Technician" %}selected{% endif %}>Certificate in Solar Energy Technician</option>
+                                <option value="Certificate in Two Wheeler Mechanism" {% if selected_course == "Certificate in Two Wheeler Mechanism" %}selected{% endif %}>Certificate in Two Wheeler Mechanism</option>
+                                <option value="Certificate in Welding Technology" {% if selected_course == "Certificate in Welding Technology" %}selected{% endif %}>Certificate in Welding Technology</option>
+                            </select>
+                        </div>
+                   </div>
+                </div>
+            </section>
+
+                <button  class="submit-btn">
+                    <span class="btnText">Submit</span>
+                    <i class="uil uil-navigator"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script src="{% static 'js/dropdown.js' %}"></script>
+   
+<!--Notification POP-UP CODE-->
+<script>
+    // Auto-hide notifications after 5 seconds
+    setTimeout(() => {
+        document.querySelectorAll(".notification").forEach(notification => {
+            notification.style.opacity = "0";
+            setTimeout(() => notification.remove(), 500);
+        });
+    }, 5000);
+  </script>
+</body>
+</html>

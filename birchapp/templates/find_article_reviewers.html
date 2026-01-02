@@ -1,0 +1,259 @@
+{% extends "index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="static/css/about.css">
+<script src="static/js/sidebar.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 my-4 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <!-- <img src="{% static "images/background img.jpg" %}" alt="Books" class="img-fluid mb-4"> -->
+        <h1 class="display-4 text-white animated slideInDown mb-4">Tips For Finding Reviewers</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'index' %}">Home</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page">Tips For Finding Reviewers</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<div class="heading2 f1r-page-heading with-breadcrumb">
+  <span class="t-h2">How to Publish</span>
+  <span class="is-hidden float-right is-right margin-top heading5 red header-update-message"></span>
+</div>
+
+<div class="container p-for-referees__content">
+  <div class="row">
+      <div class="sidebar">
+      <!-- Sidebar Left -->
+      <div class="col-md-3">
+          <div class="sidebar section-nav heading11 js-sticky-nav">
+            <ul class="section-nav-list">
+              <li><a href="{% url 'submit_your_research' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'submit_your_research' %}is-selected{% endif %}">Submit your Research</a></li>
+          
+              <li><a href="{% url 'my_submissions' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'my_submissions' %}is-selected{% endif %}">My Submissions</a></li>
+          
+              <li><a href="{% url 'article_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines' %}is-selected{% endif %}">Article Guidelines</a></li>
+          
+              <li><a href="{% url 'article_guidelines_new' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines_new' %}is-selected{% endif %}">Article Guidelines (New Versions)</a></li>
+          
+              <li><a href="{% url 'data_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'data_guidelines' %}is-selected{% endif %}">Data Guidelines</a></li>
+          
+              <li><a href="{% url 'poster_slides' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'poster_slides' %}is-selected{% endif %}">Posters and Slides Guidelines</a></li>
+          
+              <li><a href="{% url 'document_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'document_guidelines' %}is-selected{% endif %}">Document Guidelines</a></li>
+          
+              <li><a href="{% url 'article_processing_charges' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_processing_charges' %}is-selected{% endif %}">Article Processing Charges</a></li>
+          
+              <li><a href="{% url 'peer_review' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'peer_review' %}is-selected{% endif %}">Peer Review</a></li>
+          
+              <ul class="subsection-nav-list">
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="peer-review"><a href="#prp" class="{% if request.path == '/peer_review/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+          
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="etr" data-pageid="peer-review"><a href="#etr" class="{% if request.path == '/peer_review/#etr' %}is-selected{% endif %}">The Editorial Team’s Role</a></li>
+          
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="uprr" data-pageid="peer-review"><a href="#uprr" class="{% if request.path == '/peer_review/#uprr' %}is-selected{% endif %}">Understanding Peer Review Reports and Statuses</a></li>
+          
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="rartr" data-pageid="peer-review"><a href="#rartr" class="{% if request.path == '/peer_review/#rartr' %}is-selected{% endif %}">Revising and Responding to Reviewers</a></li>
+              </ul>
+          
+              <li><a href="{% url 'find_article_reviewers' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'find_article_reviewers' %}is-selected{% endif %}">Finding Article Reviewers</a></li>
+          
+              <ul class="subsection-nav-list">
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="tips-for-finding-referees"><a href="#prp" class="{% if request.path == '/find_article_reviewers/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+          
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="refc" data-pageid="tips-for-finding-referees"><a href="#refc" class="{% if request.path == '/find_article_reviewers/#refc' %}is-selected{% endif %}">Reviewer Criteria</a></li>
+          
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="hatfr" data-pageid="tips-for-finding-referees"><a href="#hatfr" class="{% if request.path == '/find_article_reviewers/#hatfr' %}is-selected{% endif %}">Hints and Tips for Finding Reviewers</a></li>
+          
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="dadsr" data-pageid="tips-for-finding-referees"><a href="#dadsr" class="{% if request.path == '/find_article_reviewers/#dadsr' %}is-selected{% endif %}">Dos and Don’ts for Suggesting Reviewers</a></li>
+              </ul>
+          </ul>
+          </div>
+      </div>
+  </div>
+      <!-- Main Content -->
+      <div class="col-md-6 content">
+          <div class="main-content">
+              <div class="page-content" >
+                <!-- <h1 class="u-sr-only">Finding Article Reviewers</h1> -->
+    <div class="t-h3 u-weight--md p-for-referees__title">Finding Article Reviewers</div>
+
+    <div class="heading4 section-text u-mt--2" id="prp">The Peer Review Process</div>
+    <div class="heading10 section-text">
+        Peer review of articles on F1000Research takes place after publication; once the article is published, expert reviewers are formally invited to review under our open and transparent peer review model. To improve the consistency of definitions and terminology in peer review, F1000Research uses the <a href="https://www.niso.org/publications/z39106-2023-peerreview" class="in-text-link" target="_blank">NISO standard terminology for peer review</a> to summarise our peer review process as:</div>
+    <ul class="bullet-list heading10">
+        <li class="standard-padding">Identity transparency: All identities visible</li>
+        <li class="standard-padding">Reviewer interacts with: Editor, other reviewers, authors</li>
+        <li class="standard-padding">Review information published: Review reports, submitted manuscript, reviewer identities</li>
+        <li class="standard-padding">Post publication commenting: Open</li>
+    </ul>
+    <div class="heading10 section-text">
+        More information is available on Peer review process for articles section of the <a href="/about" class="in-text-link">How it Works</a> page.</div>
+    <div class="heading10 section-text">
+      The peer review process for F1000Research is managed by the editorial team, who identify and invite appropriate experts from relevant fields. Authors are also able to suggest reviewers if they wish, and the editorial team check to ensure these reviewers meet the criteria below before they are invited to review.
+    </div>
+    <div class="heading10 section-text">
+      We provide a reviewer finding algorithm for each submission, which scans the article and reference list to identify researchers who may be suitable to review the article. Authors can suggest appropriate reviewers from this automatically generated list or suggest their own.
+    </div>
+    <div class="heading10 section-text">
+      To ensure balance and to facilitate the peer review process the editorial team may also suggest suitable reviewers when required.
+    </div>
+    <div class="heading10 section-text">
+      If your study includes complex statistical analysis or new statistical methods, please ensure that at least one of your initial reviewer suggestions has a proven track record as a statistics expert. Be aware that we may ask you to suggest additional statistics experts as the peer review process progresses.
+    </div>
+    <div class="heading10 section-text">
+      <strong>Authors should not approach reviewers about the peer review process independently, as this has the potential to influence and invalidate their review.</strong>
+    </div>
+
+    <div class="heading4 section-text u-mt--3" id="refc">Reviewer Criteria</div>
+    <div class="heading10 section-text">
+      <ul class="bullet-list heading10">
+        <li class="standard-padding"><span class="bold">Qualified:</span> Reviewers should typically hold a doctorate (PhD/MD/MBBS or equivalent). Exceptions will be made for scholarly disciplines where doctorates are not necessary (e.g. Education, Library Science), or when an individual has a demonstrable public record of expertise. If possible, when a reviewer suggestion is rejected due to lack of qualifications, the editorial team will suggest that their Principal Investigator/Supervisor is invited instead, and the original person could then take the role of co-reviewer.</li>
+        <li class="standard-padding"><span class="bold">Expert:</span> Reviewers should have published at least <span class="bold">three articles as lead author</span> in a relevant topic, <span class="bold">with at least one article having been published in the last five years</span>. In fields where a reviewer’s expertise is not typically measured by their publication record or if the suggested reviewer’s expertise is demonstrable in ways other than their publication record, please provide an explanation of their suitability.</li>
+        <li class="standard-padding"><span class="bold">Impartial:</span> Reviewers should not have any competing interests that can bias their assessment of the article - they should not be close collaborators of authors or be personally, associated with them. For example, a reviewer should not:
+        <ul class="circle-list heading10">
+          <li class="standard-padding">have co-authored with any of the lead authors in the three years preceding publication of Version 1;</li>
+          <li class="standard-padding">have co-authored with any of the lead authors since the publication of Version 1;</li>
+          <li class="standard-padding">currently work at the same institution as the authors;</li>
+          <li class="standard-padding">be a close collaborator with an author.</li>
+        </ul>
+          We understand that in small/specialized fields of research, it may not be possible to suggest reviewers who have not collaborated with the authors; if that is the case, please <a href="mailto:research@f1000.com?_ga=910148448.1722511396">contact the Editorial Team</a> to discuss how best to proceed.
+        </li>
+        <li class="standard-padding"><span class="bold">Global:</span> For any given article, we require that <span class="bold">reviewers are from different institutions</span>. (This does not apply to large, multi-site institutions, such as Max-Planck Institutes or University of California). We also strongly encourage that <span class="bold">geographically-diverse reviewers</span> are invited to review, to gain an international perspective on the article.<br><br>In cases where we receive multiple reviewer suggestions from the same country, the editorial team can only invite one of these reviewers at a time. Providing a geographically-diverse set of reviewers will help to prevent delays to the peer review process.</li>
+      </ul>
+    </div>
+    <div class="heading10 section-text">
+      If you feel that our standard reviewer criteria are not appropriate for your area of research please do not hesitate to <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link">get in touch</a>, and we’ll be happy to discuss this with you.
+    </div>
+
+    <div class="heading4 section-text u-mt--3" id="hatfr">Hints and Tips for Finding Reviewers</div>
+    <div class="heading10 section-text">
+      To help authors identify suitable reviewers, we’ve compiled a list of methods:
+    </div>
+    <ul class="bullet-list heading10">
+      <li class="standard-padding">Use the authors of the references cited in your article as a starting point for finding reviewers working in your specific field.</li>
+      <li class="standard-padding">
+        Search abstracting and indexing databases such as <a href="https://scholar.google.co.uk/" class="in-text-link" target="_blank">Google Scholar</a>, <a href="https://www.ncbi.nlm.nih.gov/pubmed" target="_blank" class="in-text-link">PubMed</a>, <a href="http://wokinfo.com/" target="_blank" class="in-text-link">Web of Science</a>* and <a href="https://www.scopus.com/search/form.uri?display=basic" target="_blank" class="in-text-link">Scopus</a>* (or other subject-specific literature databases) for recent articles with specific keywords can help you to identify authors currently working in the same field as yourself, and who may be suitable to review your article.
+        <div class="heading10 section-text">As an expert in your area of research, you will likely be aware of prominent laboratories whose staff may be suitable to review your articles - try searching their website for potential reviewers. You can also search for specific experts with whom you have no recent collaborations, as they or their postdocs may be suitable to review.</div>
+      </li>
+      <li class="standard-padding"><a href="http://jane.biosemantics.org/" target="_blank" class="in-text-link">Try the Journal/Author Name Estimator</a> and other similar tools can help to identify authors who have published related articles.</li>
+      <li class="standard-padding">Use our Reviewer Finder Tool. This tool analyzes the submission and provides a ranked list of reviewer candidates based on leading authors of related published studies. Authors can access this tool via the 'Suggest Reviewers' link next to submitted and published articles in the Submissions section in <a href="/my/submissions?st=sp" class="in-text-link">My Research</a>. As this is an automatically generated list of potential reviewers, authors must use their own judgement to determine if the suggested reviewers have the appropriate expertise to review the article.</li>
+    </ul>
+    <div class="heading10 section-text">
+      <strong>Looking for further information?</strong> Read our blogpost <strong>“<a href="https://blog.f1000.com/2019/11/01/hints-and-tips-for-finding-reviewers/?_ga=910148448.1722511396" target="_blank" class="in-text-link">How to find peer reviewers: 5 actionable tips from our experts</a>”</strong>, which contains additional information about how to find reviewers for your article.
+    </div>
+    <div class="section-text information-text">* These are subscription-based services and may not be available at your institution.
+    </div>
+
+    <div class="heading4 section-text u-mt--3" id="dadsr">Dos and Don’ts for Suggesting Reviewers</div>
+    <div class="heading10 section-text">
+      Authors are welcome to suggest additional reviewers on F1000Research, provided that they meet our reviewer criteria. When suggesting reviewers please consider the following guidance:
+    </div>
+    <div class="heading4 section-text"><span class="bold u-italic">Do:</span></div>
+    <ul class="bullet-list heading10">
+      <li class="standard-padding">
+        <span class="bold">Make sure suggested reviewers are experts in the relevant subject area</span>
+        <div class="u-italic u-mb--1">
+          F1000Research will only invite reviewers who have expertise in the field of research covered by the article. Not only does this ensure thorough peer review, but also reviewers are more likely to agree to provide a report when the subject matter is close to their own area of expertise.
+        </div>
+      </li>
+      <li class="standard-padding">
+        <span class="bold">Try and ensure a global spread of reviewers</span>
+        <div class="u-italic u-mb--1">
+          For any given article, the reviewers must come from separate institutions and should not be affiliated with the authors’ institutions. We also strongly encourage that reviewers from around the world are invited to review where possible so that a global perspective can be gained for the article, and to ensure that all aspects of the work are reviewed.
+        </div>
+      </li>
+      <li class="standard-padding">
+        <span class="bold">Ensure reviewers from the algorithm are suitable before approving them</span>
+        <div class="u-italic u-mb--1">
+          To provide authors who wish to suggest reviewers with a shortlist, each article is scanned by our Reviewer Finder Tool, which automatically provides a list of researchers who have published related articles. Authors can suggest appropriate reviewers from this automatically generated list (which can be accessed via the ‘Suggest Reviewers’ link next to your submitted or published article in <a href="/my/submissions?st=sp" class="in-text-link is-italic">My Research</a>), but must use their own judgement to determine if the suggested reviewers have the appropriate expertise to review the article.
+        </div>
+      </li>
+      <li class="standard-padding">
+        <span class="bold">Discuss with your co-authors</span>
+        <div class="u-italic u-mb--1">
+          It may be that your co-authors would like to suggest reviewers – only the submitting author is able to provide these, however we welcome suggestions on your other authors’ behalfs. We would also be happy to change the submitting author so that a co-author can submit reviewers directly, please contact the <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link is-italic">editorial team</a> if you wish to do this.
+        </div>
+      </li>
+      <li class="standard-padding">
+        <span class="bold">Contact us if you have any questions</span>
+        <div class="u-italic u-mb--1">
+          If we have rejected a reviewer who you believe to be suitable, or if you have any questions or concerns about our reviewer criteria, we are always happy to discuss. Please <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link is-italic">email us</a> so that we can explore possible options.
+        </div>
+      </li>
+    </ul>
+    <div class="heading4 section-text u-mt--3"><span class="bold u-italic">Don’t:</span></div>
+    <ul class="bullet-list heading10">
+      <li class="standard-padding">
+        <span class="bold">Suggest reviewers who have recently closely collaborated with you or your co-authors</span>
+        <div class="u-italic u-mb--1">
+          We consider this to be a potential conflict of interest. A reviewer should not be based at the same institution as any author, be a close collaborator, or have co-authored with any of the lead authors for three years before the publication of the article. Please note that we make exceptions for cases where researchers have published together on the findings or consensus from a large consortia.
+        </div>
+      </li>
+      <li class="standard-padding">
+        <span class="bold">Suggest reviewers who do not have the right expertise</span>
+        <div class="u-italic u-mb--1">
+          The editorial team will not invite reviewers who do not appear to have appropriate expertise. Suggesting inappropriate reviewers can cause significant delays to the peer review process.
+        </div>
+      </li>
+      <li class="standard-padding">
+        <span class="bold">Contact the reviewers directly</span>
+        <div class="u-italic u-mb--1">
+          To ensure a fair peer review process is maintained, the editorial team acts as the intermediary between authors and reviewers. By directly contacting the reviewers, authors could not only influence their assessment of the article, but could also dissuade them from reviewing. Please be aware that if evidence of an author coercing reviewers is brought to our attention, we will investigate and take appropriate action.
+        </div>
+        <div class="u-italic u-mb--1">
+          Authors can respond to a peer review report by posting a comment under the report.
+        </div>
+      </li>
+    </ul>
+
+                                  <!-- </div>
+                              </div> -->
+                          <!-- </div>
+                      </div> -->
+                  </div>            
+      </div>
+  </div>
+</div>
+      <!-- Sidebar Right -->
+      <div class="col-md-2">
+        <div class="site-nav u-hide u-show--ib@md">
+            <div class="site-nav-heading heading5 align-right">
+                About F1000Research
+            </div>
+            <div class="site-nav-option">
+                <a href="{% url 'how_it_works' %}" class="sidebar-link" title="Open the How it Works page.">How it Works</a>
+            </div>
+            <div class="site-nav-option">
+                <a href="{% url 'reviewers' %}" class="sidebar-link" title="Open the Reviewer Guidelines page.">For Reviewers</a>
+            </div>
+            <div class="site-nav-option">
+                <a href="{% url 'editors' %}" class="sidebar-link" title="Open the advisors page.">Our Advisors</a>
+            </div>
+            <div class="site-nav-option">
+                <a href="{% url 'policies' %}" class="sidebar-link" title="Open the policies page.">Policies</a>
+            </div>
+            {% comment %} <div class="site-nav-option">
+                <a href="/glossary" class="sidebar-link" title="Open the glossary page.">Glossary</a>
+            </div>
+            <div class="site-nav-option">
+                <a href="/faqs" class="sidebar-link" title="Open the FAQs page.">FAQs</a>
+            </div> {% endcomment %}
+            <div class="site-nav-option">
+                <a href="{% url 'contact' %}" class="sidebar-link" title="Open the contact page.">Contact</a>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}  

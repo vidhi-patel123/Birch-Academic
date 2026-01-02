@@ -1,0 +1,1367 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Birch Scholars</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+   <!-- Favicon -->
+<link href="{% static 'images/favicon.ico' %}" rel="icon">
+<link rel="icon" href="static/images/birch logo.jpg" type="image/x-icon">
+<!-- Google Web Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"> 
+
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css">
+
+<!-- Swiper JS -->
+<script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>   
+
+<!-- Icon Font Stylesheet -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Libraries Stylesheet -->
+<link href="{% static 'lib/animate/animate.min.css' %}" rel="stylesheet">
+<link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+
+<!-- Customized Bootstrap Stylesheet -->
+<link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+<!-- Template Stylesheet -->
+<link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+
+<style>
+    @keyframes pulse {
+        0% {
+            transform: scale(0.95);
+            opacity: 0.7;
+        }
+        70% {
+            transform: scale(1.1);
+            opacity: 0.3;
+        }
+        100% {
+            transform: scale(0.95);
+            opacity: 0.7;
+        }
+    }
+    
+    .fact-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .icon-circle {
+        transition: all 0.3s ease;
+    }
+    
+    .fact-card:hover .icon-circle {
+        transform: scale(1.1);
+    }
+    
+    /* ---------------------------Notification Styles------------------------- */
+    .notification-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        width: 300px;
+        z-index: 1000;
+    }
+    
+    .notification {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        font-size: 14px;
+        color: white;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        transform: translateX(100%);
+        animation: slideIn 0.5s forwards, fadeOut 0.5s 4s forwards;
+        position: relative;
+    }
+    
+    /* Colors for different message types */
+    .success { background-color: #4CAF50; }
+    .error { background-color: #f44336; }
+    .info { background-color: #2196F3; }
+    .warning { background-color: #ff9800; }
+    
+    /* Slide-in Animation */
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateX(100%); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    
+    /* Fade-out Animation */
+    @keyframes fadeOut {
+        to { opacity: 0; transform: translateX(100%); }
+    }
+    
+    /* Close Button */
+    .close-btn {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        padding-left: 10px;
+    }
+    
+    .close-btn:hover {
+        color: black;
+    }
+
+    </style>
+    <!-- Facts End -->
+
+<body>
+    <!-- Spinner Start -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" role="status"></div>
+    </div>
+    <!-- Spinner End -->
+
+   <!-- Topbar Start -->
+<div class="container-fluid text-light p-0" style="background-color: #4E3629;">
+    <div class="row gx-0 d-none d-lg-flex">
+        
+        {% if request.session.email %}
+        <div class="col-lg-10 px- text-end">
+            <div class="h-100 d-inline-flex align-items-center mx-n2">
+                <a class="btn btn-square btn-link rounded-0 topbar-link" href="{% url 'logout' %}">Logout</a>
+            </div>
+        </div>
+        {% else %}
+        
+        <div class="col-lg-7 px-5 text-start">
+            <div class="h-100 d-inline-flex align-items-center me-4">
+                <a class="ms-4 topbar-link" href="{% url 'login' %}">Login</a>
+                <a class="ms-3 topbar-link" href="{% url 'register' %}">Register</a>
+            </div>
+        </div>
+        
+        {% endif %}
+        
+    </div>
+</div>
+<!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top p-0">
+        <a href="{% url 'index' %}" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+            <div class="logo-container">
+                <img class="logo-size" src="{% static 'images/birch logo.jpg' %}" alt="Birch Scholars Logo">
+            </div>
+        </a>
+        <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="navbar-nav ms-auto p-4 p-lg-0">
+               
+                <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'index' %}">Home</a>
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Our Services</a>
+                    <div class="dropdown-menu bg-light m-0">
+                        <a class="dropdown-item {% if request.path == '/presentation' %}active{% endif %}" href="{% url 'presentation' %}">Presentation</a>
+                        <a class="dropdown-item {% if request.path == '/conference' %}active{% endif %}" href="{% url 'conference' %}">Conference</a>
+                        <a class="dropdown-item {% if request.path == '/redem' %}active{% endif %}" href="{% url 'redem' %}">Redem</a>
+                        <a class="dropdown-item {% if request.path == '/journals' %}active{% endif %}" href="{% url 'journals' %}">Journals & Magazines</a>
+                        <a class="dropdown-item {% if request.path == '/books' %}active{% endif %}" href="{% url 'books' %}">Books</a>
+                        <a class="dropdown-item {% if request.path == '/courses' %}active{% endif %}" href="{% url 'courses' %}">Courses</a>
+                    </div>
+                </div>
+                <!-- <a class="nav-link" {% if request.path == '/books' %}active{% endif %}" href="{% url 'books' %}">Books</a> -->
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">HOW TO PUBLISH</a>
+                    <div class="dropdown-menu bg-light m-0">
+                        <a class="dropdown-item {% if request.path == '/submit_your_research' %}active{% endif %}" href="{% url 'submit_your_research' %}">Submit your research</a>
+                        <a class="dropdown-item {% if request.path == '/my_submissions' %}active{% endif %}" href="{% url 'my_submissions' %}">My Submissions</a>
+                        <a class="dropdown-item {% if request.path == '/article_guidelines' %}active{% endif %}" href="{% url 'article_guidelines' %}">Article Guidelines</a>
+                        <a class="dropdown-item {% if request.path == '/article_guidelines_new' %}active{% endif %}" href="{% url 'article_guidelines_new' %}">Article Guidelines (New Versions)</a>
+                        <a class="dropdown-item {% if request.path == '/data_guidelines' %}active{% endif %}" href="{% url 'data_guidelines' %}">Data Guidelines</a>
+                        <a class="dropdown-item {% if request.path == '/poster_slides' %}active{% endif %}" href="{% url 'poster_slides' %}">Poster&Slides Guidelines</a>
+                        <a class="dropdown-item {% if request.path == '/document_guidelines' %}active{% endif %}" href="{% url 'document_guidelines' %}">Document Guidelines</a>
+                        <a class="dropdown-item {% if request.path == '/article_processing_charges' %}active{% endif %}" href="{% url 'article_processing_charges' %}">Article_Processing Charges</a>
+                        <a class="dropdown-item {% if request.path == '/peer_review' %}active{% endif %}" href="{% url 'peer_review' %}">Peer Review</a>
+                        <a class="dropdown-item {% if request.path == '/find_article_reviewers' %}active{% endif %}" href="{% url 'find_article_reviewers' %}">Find Article Reviewers</a>
+                    </div>
+                </div>
+                <a class="nav-link {% if request.path == '/interview' %}active{% endif %}" href="{% url 'interview' %}">interviews</a>
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">About</a>
+                    <div class="dropdown-menu bg-light m-0">
+                        <a class="dropdown-item {% if request.path == '/how_it_works' %}active{% endif %}" href="{% url 'how_it_works' %}">How it Works</a>
+                        <a class="dropdown-item {% if request.path == '/reviewers' %}active{% endif %}" href="{% url 'reviewers' %}">For Reviewers</a>
+                        <a class="dropdown-item {% if request.path == '/editors' %}active{% endif %}" href="{% url 'editors' %}">Our Editiors</a>
+                        <a class="dropdown-item {% if request.path == '/policies' %}active{% endif %}" href="{% url 'policies' %}">Policies</a>
+                    </div>
+                </div>
+                <a class="nav-link {% if request.path == '/contact' %}active{% endif %}" href="{% url 'contact' %}">Contact Us</a>
+            </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Navbar End -->
+    
+    {% block content %}
+
+     <!-- Carousel Start -->
+     <div class="container-fluid p-0 wow fadeIn" data-wow-delay="0.1s">
+        <div id="hero-carousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <!-- Carousel Item 1 -->
+                <div class="carousel-item active">
+                    <div class="hero-banner position-relative">
+                        <img class="w-50" src="{% static 'images/heroimg1.jpg' %}" alt="Owl in a forest with graduation caps">
+                        <div class="carousel-caption text-center text-light">
+                            <div class="container">
+                                <div class="row justify-content-center">
+                                    <div class="col-lg-8">
+                                        <h1 class="display-2 fw-bold text-glow mb-4 animated fadeInDown">Empowering Minds, Cultivating Futures</h1>
+                                        <p class="lead mb-5 animated fadeInUp">
+                                            Explore a world of knowledge, innovation, and growth tailored to inspire the leaders of tomorrow.
+                                        </p>
+                                        <a href="/programs" class="btn btn-primary py-sm-3 px-sm-5 me-3 animated fadeInUp">
+                                            Explore Programs
+                                        </a>
+                                        <a href="/register" class="btn btn-light py-sm-3 px-sm-5 animated fadeInUp">
+                                            Join Us Today
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Carousel Item 2 -->
+                <div class="carousel-item">
+                    <div class="hero-banner position-relative">
+                        <img class="w-50" src="{% static 'images/heroimg2.jpg' %}" alt="Glowing trees in a forest">
+                        <div class="carousel-caption text-center text-light">
+                            <div class="container">
+                                <div class="row justify-content-center">
+                                    <div class="col-lg-8">
+                                        <h1 class="display-2 fw-bold text-glow mb-4 animated fadeInDown">Innovation Begins Here</h1>
+                                        <p class="lead mb-5 animated fadeInUp">
+                                            Take the first step towards your future in an environment designed for excellence.
+                                        </p>
+                                        <a href="/programs" class="btn btn-primary py-sm-3 px-sm-5 me-3 animated fadeInUp">
+                                            Explore Programs
+                                        </a>
+                                        <a href="/register" class="btn btn-light py-sm-3 px-sm-5 animated fadeInUp">
+                                            Join Us Today
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Carousel Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#hero-carousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#hero-carousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Carousel End -->
+
+   <!-- Facts Start -->
+<div class="container-fluid facts py-5 pt-lg-0">
+    <div class="container py-5 pt-lg-0">
+        <div class="row gx-0">
+            <div class="col-lg-4 wow fadeIn" data-wow-delay="0.1s">
+                <div class="bg-white shadow d-flex align-items-center h-100 p-4 fact-card" style="min-height: 150px; border-radius: 15px; border-left: 5px solid #4e73df; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0 btn-lg-square position-relative">
+                            <div class="icon-circle" style="background: rgba(78, 115, 223, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fa fa-graduation-cap text-primary" style="font-size: 28px; position: relative; z-index: 2;"></i>
+                                <div class="pulse-ring" style="position: absolute; width: 70px; height: 70px; border: 3px solid rgba(78, 115, 223, 0.3); border-radius: 50%; animation: pulse 2s infinite;"></div>
+                            </div>
+                        </div>
+                        <div class="ps-4">
+                            <h5 class="mb-2" style="color: #4e73df; font-weight: 700;">Comprehensive Online Courses</h5>
+                            <span class="text-secondary">Flexible learning paths with expert-curated content across multiple disciplines</span>
+                            {% comment %} <div class="mt-2 d-flex">
+                                <span class="badge bg-primary me-1" style="font-size: 10px;">24/7 Access</span>
+                                <span class="badge bg-info me-1" style="font-size: 10px;">Interactive</span>
+                                <span class="badge bg-success" style="font-size: 10px;">Certified</span>
+                            </div> {% endcomment %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 wow fadeIn" data-wow-delay="0.3s">
+                <div class="bg-white shadow d-flex align-items-center h-100 p-4 fact-card" style="min-height: 150px; border-radius: 15px; border-left: 5px solid #1cc88a; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0 btn-lg-square position-relative">
+                            <div class="icon-circle" style="background: rgba(28, 200, 138, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fa fa-book-open text-success" style="font-size: 28px; position: relative; z-index: 2;"></i>
+                                <div class="pulse-ring" style="position: absolute; width: 70px; height: 70px; border: 3px solid rgba(28, 200, 138, 0.3); border-radius: 50%; animation: pulse 2s infinite;"></div>
+                            </div>
+                        </div>
+                        <div class="ps-4">
+                            <h5 class="mb-2" style="color: #1cc88a; font-weight: 700;">Academic Journals Repository</h5>
+                            <span class="text-secondary">Extensive collection of peer-reviewed research and scholarly publications</span>
+                            {% comment %} <div class="mt-2 d-flex">
+                                <span class="badge bg-success me-1" style="font-size: 10px;">10,000+ Papers</span>
+                                <span class="badge bg-warning me-1" style="font-size: 10px;">Full-Text</span>
+                                <span class="badge bg-danger" style="font-size: 10px;">Updated Weekly</span>
+                            </div> {% endcomment %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 wow fadeIn" data-wow-delay="0.5s">
+                <div class="bg-white shadow d-flex align-items-center h-100 p-4 fact-card" style="min-height: 150px; border-radius: 15px; border-left: 5px solid #f6c23e; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0 btn-lg-square position-relative">
+                            <div class="icon-circle" style="background: rgba(246, 194, 62, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fa fa-globe text-warning" style="font-size: 28px; position: relative; z-index: 2;"></i>
+                                <div class="pulse-ring" style="position: absolute; width: 70px; height: 70px; border: 3px solid rgba(246, 194, 62, 0.3); border-radius: 50%; animation: pulse 2s infinite;"></div>
+                            </div>
+                        </div>
+                        <div class="ps-4">
+                            <h5 class="mb-2" style="color: #f6c23e; font-weight: 700;">International Webinar Conferences</h5>
+                            <span class="text-secondary">Global knowledge exchange with leading experts across various academic fields</span>
+                            {% comment %} <div class="mt-2 d-flex">
+                                <span class="badge bg-warning me-1" style="font-size: 10px;">Live Events</span>
+                                <span class="badge bg-secondary me-1" style="font-size: 10px;">50+ Countries</span>
+                                <span class="badge bg-dark" style="font-size: 10px;">Q&A Sessions</span>
+                            </div> {% endcomment %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+      <!-- About Start -->
+      <div class="container-xxl py-6">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Image Section -->
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="position-relative overflow-hidden ps-5 pt-5 h-100" style="min-height: 400px;">
+                        <img class="position-absolute w-100 h-100" src="{% static 'images/about us1.jpg' %}" alt="Academic Excellence Collage" style="object-fit: cover;">
+                        <img class="position-absolute top-0 start-0 bg-white pe-3 pb-3" src="{% static 'images/about us2.jpg' %}" alt="Workshops and Achievements" style="width: 200px; height: 200px;">
+                    </div>
+                </div>
+                <!-- Content Section -->
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="h-100">
+                        <h6 class="text-primary text-uppercase mb-2">About Us</h6>
+                        <h1 class="display-6 mb-4">Why Birch Academia?</h1>
+                        <p class="mb-4">
+                            At Birch Academia, we blend timeless wisdom with modern learning. From comprehensive programs to personalized mentorship, we empower students to reach their highest potential.
+                        </p>
+                        <p class="mb-4">
+                            With a strong foundation in innovation, knowledge, and community, we cultivate an environment where curiosity thrives and leaders are born. Explore a world where your ambitions take flight.
+                        </p>
+                        <div class="row g-2 mb-4 pb-2">
+                            <div class="col-sm-6">
+                                <i class="fa fa-check text-primary me-2"></i>Innovative Curriculum
+                            </div>
+                            <div class="col-sm-6">
+                                <i class="fa fa-check text-primary me-2"></i>Personalized Mentorship
+                            </div>
+                            <div class="col-sm-6">
+                                <i class="fa fa-check text-primary me-2"></i>Global Perspectives
+                            </div>
+                            <div class="col-sm-6">
+                                <i class="fa fa-check text-primary me-2"></i>Empowered Community
+                            </div>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-sm-6">
+                                <a class="btn btn-primary py-3 px-5" href="/about">Read More</a>
+                            </div>
+                            {% comment %} <div class="col-sm-6">
+                                <a class="d-inline-flex align-items-center btn btn-outline-primary border-2 p-2" href="tel:+1234567890">
+                                     <span class="flex-shrink-0 btn-square bg-primary">
+                                        <i class="fa fa-phone-alt text-white"></i>
+                                    </span> 
+                                     <span class="px-3">+123 456 7890</span> 
+                                </a>
+                            </div> {% endcomment %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- About End -->
+
+    <div class="highlights-container">
+        <h2 class="title">What We Offer</h2>
+    
+        <div class="highlights-grid">
+            <div class="highlight-card">
+                <div class="icon-wrapper">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="card-title">Expert Faculty</h3>
+                <p class="card-description">Learn from world-class educators and industry leaders.</p>
+            </div>
+    
+            <div class="highlight-card">
+                <div class="icon-wrapper">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                </div>
+                <h3 class="card-title">Cutting-Edge Curriculum</h3>
+                <p class="card-description">Stay ahead with modern tools and techniques.</p>
+            </div>
+    
+            <div class="highlight-card">
+                <div class="icon-wrapper">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="card-title">Global Community</h3>
+                <p class="card-description">Join a diverse network of students and alumni.</p>
+            </div>
+    
+            <div class="highlight-card">
+                <div class="icon-wrapper">
+                    <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                    </svg>
+                </div>
+                <h3 class="card-title">Innovative Learning</h3>
+                <p class="card-description">Embrace AI, VR, and gamified education techniques.</p>
+            </div>
+        </div>
+    </div>      
+    <!--course Start -->
+    <section class="journal-section">
+            <div class="container">
+                <div class="stories-header wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="header-line"></div>
+                    <h6 class="stories-title">Our Courses</h6>
+                    <div class="header-line"></div>
+                    <h1 class="stories-heading">Discover Latest Research & Academic Publications</h1>
+                    <p class="stories-description">Explore cutting-edge research papers and academic journals from leading scholars and researchers worldwide.</p>
+                </div>
+    
+                <div class="featured-journals wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="journal-slider">
+                        <div class="slider-container">
+                            <div class="slider-item">
+                                <div class="slider-image">
+                                    <img src="{% static 'images/journals img.jpg' %}"  alt="Featured Journal">
+                                </div>
+                                <div class="slider-content">
+                                    <span class="text-primary">Featured Publication</span>
+                                    <h2>Advances in Machine Learning Research</h2>
+                                    <p>Explore the latest developments in machine learning algorithms and their applications in solving real-world problems.</p>
+                                    <a href="#" class="btn-read-more">Read Publication</a>
+                                </div>
+                            </div>
+                            <!-- Add more slider items as needed -->
+                        </div>
+                        <div class="slider-controls">
+                            <span class="slider-dot active"></span>
+                            <span class="slider-dot"></span>
+                            <span class="slider-dot"></span>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="journal-grid">
+                    <div class="journal-card wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="journal-image">
+                            <img src="{% static 'images/birch2.jpg' %}" alt="Journal">
+                        </div>
+                        <div class="journal-content">
+                            <div class="journal-category">Computer Science</div>
+                            <h3 class="journal-title">Journal of Computer Science</h3>
+                            <p class="journal-excerpt">Exploring innovative solutions in computer science and technology.</p>
+                        </div>
+                        <div class="journal-footer">
+                            <div class="journal-stats">
+                                <span><i class="fas fa-eye"></i> 1.2k Views</span>
+                                <span><i class="fas fa-bookmark"></i> 45 Citations</span>
+                            </div>
+                            <a href="#" class="btn-read-more">Read More</a>
+                        </div>
+                    </div>
+    
+                    <div class="journal-card wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="journal-image">
+                            <img src="{% static 'images/birch2.jpg' %}" alt="Journal">
+                        </div>
+                        <div class="journal-content">
+                            <div class="journal-category">Data Science</div>
+                            <h3 class="journal-title">Journal of Data Science</h3>
+                            <p class="journal-excerpt">Advanced analytics and data-driven insights for modern challenges.</p>
+                        </div>
+                        <div class="journal-footer">
+                            <div class="journal-stats">
+                                <span><i class="fas fa-eye"></i> 980 Views</span>
+                                <span><i class="fas fa-bookmark"></i> 32 Citations</span>
+                            </div>
+                            <a href="#" class="btn-read-more">Read More</a>
+                        </div>
+                    </div>
+    
+                    <div class="journal-card wow fadeInUp" data-wow-delay="0.5s">
+                        <div class="journal-image">
+                            <img src="{% static 'images/birch2.jpg' %}" alt="Journal">
+                        </div>
+                        <div class="journal-content">
+                            <div class="journal-category">AI Research</div>
+                            <h3 class="journal-title">Journal of AI Research</h3>
+                            <p class="journal-excerpt">Cutting-edge research in artificial intelligence and machine learning.</p>
+                        </div>
+                        <div class="journal-footer">
+                            <div class="journal-stats">
+                                <span><i class="fas fa-eye"></i> 1.5k Views</span>
+                                <span><i class="fas fa-bookmark"></i> 56 Citations</span>
+                            </div>
+                            <a href="#" class="btn-read-more">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- course End -->
+
+   <!-- Conference Section -->
+<section class="section-container">
+    <div class="container">
+        <div class="stories-header wow fadeInUp" data-wow-delay="0.1s">
+            <div class="header-line"></div>
+            <h6 class="stories-title">Our conference</h6>
+            <div class="header-line"></div>
+            <h1 class="stories-heading">Upcoming Research Conferences</h1>
+            {% comment %} <h2 class="mb-4">Upcoming Research Conferences</h2> {% endcomment %}
+        </div>
+        {% comment %} <div class="section-title wow fadeInUp" data-wow-delay="0.1s">
+            <h6 class="text-primary text-uppercase mb-2">Our Conferences</h6>
+            <h2 class="display-6 mb-4">Upcoming Research Conferences</h2>
+        </div> {% endcomment %}
+
+        <div class="carousel-section wow fadeInUp" data-wow-delay="0.2s">
+            <div class="custom-carousel">
+                <div class="card-container">
+                    <!-- First Conference Card -->
+                    <div class="custom-card conference-card">
+                        <div class="card-img ">
+                            <img src="{% static 'images/conference.jpg' %}" alt="AI Conference">
+                            <div class="card-date">Oct 15-17, 2024</div>
+                            <div class="card-badge flagship">Flagship Event</div>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-tag">Computer Science</span>
+                            <h3 class="card-title">International Conference on AI & Machine Learning</h3>
+                            <div class="card-details">
+                                <span><i class="fas fa-map-marker-alt"></i> New York, USA</span>
+                                <span><i class="fas fa-users"></i> 500+ Attendees</span>
+                            </div>
+                            <p class="card-description">Join leading researchers and practitioners in AI and ML for groundbreaking discussions.</p>
+                            <div class="card-highlights">
+                                <span><i class="fas fa-microphone"></i> 50+ Speakers</span>
+                                <span><i class="fas fa-certificate"></i> CEU Credits</span>
+                            </div>
+                            <a href="#" class="card-btn conference-btn">Learn More</a>
+                        </div>
+                    </div>
+
+                    <!-- Second Conference Card -->
+                    <div class="custom-card conference-card">
+                        <div class="card-img ">
+                            <img src="{% static 'images/conference.jpg' %}" alt="AI Conference">
+                            <div class="card-date">Nov 5-7, 2024</div>
+                            <div class="card-badge workshop">With Workshops</div>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-tag">Robotics</span>
+                            <h3 class="card-title">Global Robotics & Automation Summit</h3>
+                            <div class="card-details">
+                                <span><i class="fas fa-map-marker-alt"></i> Tokyo, Japan</span>
+                                <span><i class="fas fa-users"></i> 300+ Attendees</span>
+                            </div>
+                            <p class="card-description">Explore the future of robotics with hands-on workshops and demonstrations.</p>
+                            <div class="card-highlights">
+                                <span><i class="fas fa-robot"></i> Live Demos</span>
+                                <span><i class="fas fa-hands-on"></i> Workshops</span>
+                            </div>
+                            <a href="#" class="card-btn conference-btn">Learn More</a>
+                        </div>
+                    </div>
+
+                    <!-- Third Conference Card -->
+                    <div class="custom-card conference-card">
+                        <div class="card-img ">
+                            <img src="{% static 'images/conference.jpg' %}" alt="AI Conference">
+                            <div class="card-date">Dec 1-3, 2024</div>
+                            <div class="card-badge early-bird">Early Bird Open</div>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-tag">Quantum Computing</span>
+                            <h3 class="card-title">Quantum Technology Conference</h3>
+                            <div class="card-details">
+                                <span><i class="fas fa-map-marker-alt"></i> London, UK</span>
+                                <span><i class="fas fa-users"></i> 200+ Attendees</span>
+                            </div>
+                            <p class="card-description">Discover the latest breakthroughs in quantum computing and cryptography.</p>
+                            <div class="card-highlights">
+                                <span><i class="fas fa-atom"></i> Expert Panels</span>
+                                <span><i class="fas fa-percentage"></i> Early Bird Discount</span>
+                            </div>
+                            <a href="#" class="card-btn conference-btn">Register Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-control next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+</section>
+
+<!-- Webinar Section -->
+<section class="section-container">
+    <div class="container">
+        <div class="stories-header wow fadeInUp" data-wow-delay="0.1s">
+            <div class="header-line"></div>
+            <h6 class="stories-title">Our Webinars</h6>
+            <div class="header-line"></div>
+            <h1 class="stories-heading">Featured Online Sessions</h1>
+            {% comment %} <p class="stories-description">Explore cutting-edge research papers and academic journals from leading scholars and researchers worldwide.</p> {% endcomment %}
+        </div>
+    
+        <div class="carousel-section wow fadeInUp" data-wow-delay="0.2s">
+            <div class="custom-carousel">
+                <div class="card-container">
+                    <!-- First Webinar Card -->
+                    <div class="custom-card webinar-card">
+                        <div class="card-img ">
+                            <img src="{% static 'images/webinar.jpg' %}" alt="Data Analytics">
+                            <div class="card-date">Live on Sep 20, 2024</div>
+                            <div class="card-badge featured">Featured</div>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-tag">Data Science</span>
+                            <h3 class="card-title">Advanced Data Analytics Workshop</h3>
+                            <div class="card-details">
+                                <span><i class="fas fa-clock"></i> 2:00 PM GMT</span>
+                                <span><i class="fas fa-user"></i> Dr. John Smith</span>
+                            </div>
+                            <p class="card-description">Master advanced analytics techniques with real-world applications.</p>
+                            <div class="webinar-stats">
+                                <span><i class="fas fa-user-graduate"></i> 200 Enrolled</span>
+                                <span><i class="fas fa-star"></i> 4.9/5 Rating</span>
+                            </div>
+                            <a href="#" class="card-btn conference-btn">Register Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Second Webinar Card -->
+                    <div class="custom-card webinar-card">
+                        <div class="card-img ">
+                            <img src="{% static 'images/webinar.jpg' %}" alt="Deep Learning">
+                            <div class="card-date">Live on Sep 25, 2024</div>
+                            <div class="card-badge premium">Premium</div>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-tag">Deep Learning</span>
+                            <h3 class="card-title">Neural Networks Masterclass</h3>
+                            <div class="card-details">
+                                <span><i class="fas fa-clock"></i> 3:30 PM GMT</span>
+                                <span><i class="fas fa-user"></i> Prof. Maria Garcia</span>
+                            </div>
+                            <p class="card-description">Deep dive into neural network architectures and implementations.</p>
+                            <div class="webinar-stats">
+                                <span><i class="fas fa-certificate"></i> Certificate</span>
+                                <span><i class="fas fa-clock"></i> 4 Hours</span>
+                            </div>
+                            <a href="#" class="card-btn conference-btn">Join Waitlist</a>
+                        </div>
+                    </div>
+
+                    <!-- Third Webinar Card -->
+                    <div class="custom-card webinar-card">
+                        <div class="card-img">
+                            <img src="{% static 'images/webinar.jpg' %}" alt="Cloud Computing">
+                            <div class="card-date">Live on Sep 30, 2024</div>
+                            <div class="card-badge interactive">Interactive</div>
+                        </div>
+                        <div class="card-content">
+                            <span class="card-tag">Cloud Computing</span>
+                            <h3 class="card-title">Cloud Architecture Workshop</h3>
+                            <div class="card-details">
+                                <span><i class="fas fa-clock"></i> 1:00 PM GMT</span>
+                                <span><i class="fas fa-user"></i> Alex Thompson</span>
+                            </div>
+                            <p class="card-description">Hands-on session on designing scalable cloud solutions.</p>
+                            <div class="webinar-stats">
+                                <span><i class="fas fa-laptop-code"></i> Live Coding</span>
+                                <span><i class="fas fa-comments"></i> Q&A Session</span>
+                            </div>
+                            <a href="#" class="card-btn conference-btn">Join Session</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-control next"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <div class="section-footer">
+            <a href="#" class="view-all-btn">
+                View All Events <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+    {% comment %} <div class="container-xxl courses my-4 py-4 pb-0">
+        <div class="container">
+            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 500px;">
+                <h6 class="text-primary text-uppercase mb-2">Our Conference</h6>
+                <!-- <p class="subheading">Explore our expertly designed courses that help you achieve your career goals.</p> -->
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="container-fluid p-0 wow fadeIn" data-wow-delay="0.1s">
+                    <div id="header-carousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <!-- Slide 1 -->
+                            <div class="carousel-item active">
+                                <div class="d-flex justify-content-center">
+                                    <div class="card mx-2" style="width: 18rem;">
+                                        <img class="card-img-top" src="{% static 'images/journal-1.jpg' %}" alt="Journal Image 1">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">Journal of Computer Science</h5>
+                                            <!-- <p class="card-text">Volume 10, Issue 2, August 2024</p>
+                                            <p class="card-text">ISSN: 1234-5678</p> -->
+                                            <a href="" class="btn btn-primary">Read More</a>
+                                        </div>
+                                    </div>
+                                    <div class="card mx-2" style="width: 18rem;">
+                                        <img class="card-img-top" src="{% static 'images/journal-2.jpg' %}" alt="Journal Image 2">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">Journal of Data Science</h5>
+                                            <!-- <p class="card-text">Volume 8, Issue 1, July 2024</p>
+                                            <p class="card-text">ISSN: 2345-6789</p> -->
+                                            <a href="" class="btn btn-primary">Read More</a>
+                                        </div>
+                                    </div>
+                                    <div class="card mx-2" style="width: 18rem;">
+                                        <img class="card-img-top" src="{% static 'images/journal-1.jpg' %}" alt="Journal Image 3">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">Journal of AI Research</h5>
+                                            <!-- <p class="card-text">Volume 5, Issue 3, September 2024</p>
+                                            <p class="card-text">ISSN: 3456-7890</p> -->
+                                            <a href="" class="btn btn-primary">Read More</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="carousel-item">
+                                <div class="d-flex justify-content-center">
+                                    <div class="card mx-2" style="width: 18rem;">
+                                        <img class="card-img-top" src="{% static 'images/journal-2.jpg' %}" alt="Journal Image 4">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">Journal of Machine Learning</h5>
+                                            <!-- <p class="card-text">Volume 7, Issue 4, October 2024</p>
+                                            <p class="card-text">ISSN: 4567-8901</p> -->
+                                            <a href="" class="btn btn-primary">Read More</a>
+                                        </div>
+                                    </div>
+                                    <div class="card mx-2" style="width: 18rem;">
+                                        <img class="card-img-top" src="{% static 'images/journal-1.jpg' %}" alt="Journal Image 5">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">Journal of Cloud Computing</h5>
+                                            <!-- <p class="card-text">Volume 6, Issue 1, November 2024</p>
+                                            <p class="card-text">ISSN: 5678-9012</p> -->
+                                            <a href="" class="btn btn-primary">Read More</a>
+                                        </div>
+                                    </div>
+                                    <div class="card mx-2" style="width: 18rem;">
+                                        <img class="card-img-top" src="{% static 'images/journal-2.jpg' %}" alt="Journal Image 6">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">Journal of Cybersecurity</h5>
+                                            <!-- <p class="card-text">Volume 4, Issue 2, December 2024</p>
+                                            <p class="card-text">ISSN: 6789-0123</p> -->
+                                            <a href="" class="btn btn-primary">Read More</a>
+                                        </div>
+                                    </div>
+                                    <div class="centered-link">
+                                        <a href="{% url 'books' %}">
+                                            See More <i class="fas fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Add more slides as needed -->
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#header-carousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#header-carousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+        <div class="container">
+            <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 500px;">
+                <h6 class="text-primary text-uppercase mb-2">Our Webinars</h6>
+                <!-- <p class="subheading">Explore our expertly designed courses that help you achieve your career goals.</p> -->
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="container-fluid p-0 wow fadeIn" data-wow-delay="0.1s">
+                    <div id="header-carousel" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <!-- Slide 1 -->
+                            <div class="carousel-item active">
+                                <div class="d-flex justify-content-center">
+                                    <div class="card mx-2" style="width: 18rem;">
+                                        <img class="card-img-top" src="{% static 'images/journal-1.jpg' %}" alt="Journal Image 1">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">Journal of Computer Science</h5>
+                                            <!-- <p class="card-text">Volume 10, Issue 2, August 2024</p>
+                                            <p class="card-text">ISSN: 1234-5678</p> -->
+                                            <a href="" class="btn btn-primary">Read More</a>
+                                        </div>
+                                    </div>
+                                    <div class="card mx-2" style="width: 18rem;">
+                                        <img class="card-img-top" src="{% static 'images/journal-2.jpg' %}" alt="Journal Image 2">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">Journal of Data Science</h5>
+                                            <!-- <p class="card-text">Volume 8, Issue 1, July 2024</p>
+                                            <p class="card-text">ISSN: 2345-6789</p> -->
+                                            <a href="" class="btn btn-primary">Read More</a>
+                                        </div>
+                                    </div>
+                                    <div class="card mx-2" style="width: 18rem;">
+                                        <img class="card-img-top" src="{% static 'images/journal-1.jpg' %}" alt="Journal Image 3">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">Journal of AI Research</h5>
+                                            <!-- <p class="card-text">Volume 5, Issue 3, September 2024</p>
+                                            <p class="card-text">ISSN: 3456-7890</p> -->
+                                            <a href="" class="btn btn-primary">Read More</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="carousel-item">
+                                <div class="d-flex justify-content-center">
+                                    <div class="card mx-2" style="width: 18rem;">
+                                        <img class="card-img-top" src="{% static 'images/journal-2.jpg' %}" alt="Journal Image 4">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">Journal of Machine Learning</h5>
+                                            <!-- <p class="card-text">Volume 7, Issue 4, October 2024</p>
+                                            <p class="card-text">ISSN: 4567-8901</p> -->
+                                            <a href="" class="btn btn-primary">Read More</a>
+                                        </div>
+                                    </div>
+                                    <div class="card mx-2" style="width: 18rem;">
+                                        <img class="card-img-top" src="{% static 'images/journal-1.jpg' %}" alt="Journal Image 5">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">Journal of Cloud Computing</h5>
+                                            <!-- <p class="card-text">Volume 6, Issue 1, November 2024</p>
+                                            <p class="card-text">ISSN: 5678-9012</p> -->
+                                            <a href="" class="btn btn-primary">Read More</a>
+                                        </div>
+                                    </div>
+                                    <div class="card mx-2" style="width: 18rem;">
+                                        <img class="card-img-top" src="{% static 'images/journal-2.jpg' %}" alt="Journal Image 6">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">Journal of Cybersecurity</h5>
+                                            <!-- <p class="card-text">Volume 4, Issue 2, December 2024</p>
+                                            <p class="card-text">ISSN: 6789-0123</p> -->
+                                            <a href="" class="btn btn-primary">Read More</a>
+                                        </div>
+                                    </div>
+                                    <div class="centered-link">
+                                        <a href="{% url 'books' %}">
+                                            See More <i class="fas fa-arrow-right"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Add more slides as needed -->
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#header-carousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#header-carousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> {% endcomment %}
+
+<!-- Journals & Magazines -->
+<div class="stories-container">
+    <div class="stories-header wow fadeInUp" data-wow-delay="0.1s">
+        <div class="header-line"></div>
+        <h6 class="stories-title">Journals & Magazines</h6>
+        <div class="header-line"></div>
+    </div>
+    
+    <div class="stories-grid">
+        <!-- Journal Item 1 -->
+        <div class="story-card wow fadeInUp" data-wow-delay="0.1s">
+            <div class="story-image-wrapper">
+                <img src="{% static 'images/journal1.jpg' %}" alt="Scientific Journal">
+                <div class="story-overlay">
+                    <span class="story-category">Peer-Reviewed</span>
+                </div>
+            </div>
+            <div class="story-content">
+                <h3 class="story-title">Journal of Advanced Research</h3>
+                <p class="story-description">A peer-reviewed publication featuring cutting-edge research papers across multiple scientific disciplines.</p>
+                <div class="story-meta">
+                    <span class="story-date"><i class="fas fa-calendar"></i> Oct 2024 Issue</span>
+                    <span class="story-read-time"><i class="fas fa-book-open"></i> Volume 42</span>
+                </div>
+                <a href="#" class="story-link">View Journal <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+        
+        <!-- Journal Item 2 -->
+        <div class="story-card wow fadeInUp" data-wow-delay="0.2s">
+            <div class="story-image-wrapper">
+                <img src="{% static 'images/journal2.jpg' %}" alt="Technology Magazine">
+                <div class="story-overlay">
+                    <span class="story-category">Open Access</span>
+                </div>
+            </div>
+            <div class="story-content">
+                <h3 class="story-title">TechInnovate Magazine</h3>
+                <p class="story-description">Monthly publication covering technological innovations, industry trends, and expert insights for tech enthusiasts.</p>
+                <div class="story-meta">
+                    <span class="story-date"><i class="fas fa-calendar"></i> October 2024</span>
+                    <span class="story-read-time"><i class="fas fa-book-open"></i> Issue 85</span>
+                </div>
+                <a href="#" class="story-link">View Magazine <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+        
+        <!-- Journal Item 3 -->
+        <div class="story-card wow fadeInUp" data-wow-delay="0.3s">
+            <div class="story-image-wrapper">
+                <img src="{% static 'images/journal3.jpg' %}" alt="Science Review">
+                <div class="story-overlay">
+                    <span class="story-category">Impact Factor 8.2</span>
+                </div>
+            </div>
+            <div class="story-content">
+                <h3 class="story-title">Scientific Review Quarterly</h3>
+                <p class="story-description">Comprehensive review of groundbreaking scientific discoveries and research developments from around the world.</p>
+                <div class="story-meta">
+                    <span class="story-date"><i class="fas fa-calendar"></i> Q3 2024</span>
+                    <span class="story-read-time"><i class="fas fa-book-open"></i> Volume 18</span>
+                </div>
+                <a href="#" class="story-link">View Journal <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+<!--Journals & Magazines End-->
+
+  <!--Latest Story-->
+  <section class="news-section">
+    <div class="stories-header wow fadeInUp" data-wow-delay="0.1s">
+        <div class="header-line"></div>
+        {% comment %} <p class="section-subtitle">Stay Informed</p> {% endcomment %}
+        <h6 class="stories-title">Latest News</h6>
+        <div class="header-line"></div>
+    </div>
+
+    <div class="news-grid">
+        <!-- News Card 1 -->
+        <article class="news-card">
+            {% comment %} <img src="{% static 'images/technews.jpg' %}"  alt="Technology News" class="news-image"> {% endcomment %}
+            <div class="news-content">
+                <span class="news-category">Technology</span>
+                <h3 class="news-title">Future of AI in Healthcare</h3>
+                <p class="news-description">Breakthrough developments in AI-powered diagnostic tools are revolutionizing patient care and treatment planning.</p>
+                <div class="news-footer">
+                    <span class="news-date">Jan 20, 2025</span>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- News Card 2 -->
+        <article class="news-card">
+            {% comment %} <img src="{% static 'images/environews.jpg' %}" alt="Environment News" class="news-image"> {% endcomment %}
+            <div class="news-content">
+                <span class="news-category">Environment</span>
+                <h3 class="news-title">Sustainable Cities Initiative</h3>
+                <p class="news-description">Major metropolitan areas announce ambitious plans to achieve carbon neutrality through innovative urban planning.</p>
+                <div class="news-footer">
+                    <span class="news-date">Jan 21, 2025</span>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+        </article>
+
+        <!-- News Card 3 -->
+        <article class="news-card">
+            {% comment %} <img src="{% static 'images/sciencenews.jpg' %}"  alt="Science News" class="news-image"> {% endcomment %}
+            <div class="news-content">
+                <span class="news-category">Science</span>
+                <h3 class="news-title">Space Tourism Milestone</h3>
+                <p class="news-description">Private space company achieves record-breaking civilian orbital flight, marking new era in space tourism.</p>
+                <div class="news-footer">
+                    <span class="news-date">Jan 22, 2025</span>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </div>
+        </article>
+    </div>
+</section>
+  <!--End Story-->
+    
+    <!-- Courses Start -->
+    <section class="trending-section">
+        <div class="container">
+            <div class="stories-header wow fadeInUp" data-wow-delay="0.1s">
+                <div class="header-line"></div>
+                <h6 class="stories-title">TRENDING NEWS</h6>
+                <div class="header-line"></div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 animate-fadeInUp" style="animation-delay: 0.1s">
+                    <div class="news-card">
+                        <div class="news-image-wrapper">
+                            <img src="{% static 'images/trending-news.jpg' %}" alt="News 1" class="news-image">
+                            <div class="news-overlay">
+                                <a href="#" class="read-more-btn">Read More</a>
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <h3 class="news-title">Breaking Technology Trends</h3>
+                            <p class="news-excerpt">Discover the latest innovations shaping our digital future and transforming industries worldwide.</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="col-lg-4 col-md-6 animate-fadeInUp" style="animation-delay: 0.2s">
+                    <div class="news-card">
+                        <div class="news-image-wrapper">
+                            <img src="{% static 'images/trending-news.jpg' %}" alt="News 2" class="news-image">
+                            <div class="news-overlay">
+                                <a href="#" class="read-more-btn">Read More</a>
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <h3 class="news-title">Global Economic Updates</h3>
+                            <p class="news-excerpt">Stay informed about the latest developments in global markets and economic trends.</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="col-lg-4 col-md-6 animate-fadeInUp" style="animation-delay: 0.3s">
+                    <div class="news-card">
+                        <div class="news-image-wrapper">
+                            <img src="{% static 'images/trending-news.jpg' %}" alt="News 3" class="news-image">
+                            <div class="news-overlay">
+                                <a href="#" class="read-more-btn">Read More</a>
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <h3 class="news-title">Environmental Initiatives</h3>
+                            <p class="news-excerpt">Explore groundbreaking environmental projects and sustainability efforts around the world.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Start -->
+    <section class="political-news-section">
+        <div class="container">
+            <div class="stories-header wow fadeInUp" data-wow-delay="0.1s">
+                <div class="header-line"></div>
+                <h6 class="stories-title">POLITICAL NEWS HEADLINES</h6>
+                <div class="header-line"></div>
+            </div>
+            <div class="news-grid">
+                <div class="political-card animate-fadeInUp" style="animation-delay: 0.1s">
+                    <div class="card-image-container">
+                        <img src="{% static 'images/politics-news.jpg' %}" alt="Political News 1" class="card-image">
+                        <div class="card-overlay">
+                            <a href="#" class="read-more-btn">Read More</a>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Latest Political Developments</h3>
+                        <p class="card-text">Breaking news and analysis of current political events and policy changes.</p>
+                    </div>
+                </div>
+    
+                <div class="political-card animate-fadeInUp" style="animation-delay: 0.2s">
+                    <div class="card-image-container">
+                        <img src="{% static 'images/politics-news.jpg' %}" alt="Political News 2" class="card-image">
+                        <div class="card-overlay">
+                            <a href="#" class="read-more-btn">Read More</a>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Election Updates</h3>
+                        <p class="card-text">Latest updates on electoral processes and campaign developments.</p>
+                    </div>
+                </div>
+    
+                <div class="political-card animate-fadeInUp" style="animation-delay: 0.3s">
+                    <div class="card-image-container">
+                        <img src="{% static 'images/politics-news.jpg' %}" alt="Political News 3" class="card-image">
+                        <div class="card-overlay">
+                            <a href="#" class="read-more-btn">Read More</a>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Policy Reforms</h3>
+                        <p class="card-text">Comprehensive coverage of new policy initiatives and legislative changes.</p>
+                    </div>
+                </div>
+    
+                <div class="political-card animate-fadeInUp" style="animation-delay: 0.4s">
+                    <div class="card-image-container">
+                        <img src="{% static 'images/politics-news.jpg' %}" alt="Political News 4" class="card-image">
+                        <div class="card-overlay">
+                            <a href="#" class="read-more-btn">Read More</a>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">International Relations</h3>
+                        <p class="card-text">Updates on diplomatic developments and international political events.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Team End -->
+ <!-- Info Box Start -->
+ <div class="awards-container">
+    <div class="stories-header wow fadeInUp" data-wow-delay="0.1s">
+        <div class="header-line"></div>
+        <h6 class="stories-title">OUR Awards</h6>
+        <div class="header-line"></div>
+    </div>
+    
+    <div class="awards-grid">
+        <!-- Award Card 1 -->
+        <div class="award-card">
+            <div class="award-image">
+                <img src="{% static 'images/awards.jpg' %}" alt="Young Scientific Award">
+                <div class="overlay"></div>
+            </div>
+            <div class="award-content">
+                <div class="award-icon">🏆</div>
+                <h3>Young Scientific Award</h3>
+                <p>Recognizing excellence in scientific innovation</p>
+            </div>
+        </div>
+
+        <!-- Award Card 2 -->
+        <div class="award-card">
+            <div class="award-image">
+                <img src="{% static 'images/awards.jpg' %}" alt="Life Time Achievement Award">
+                <div class="overlay"></div>
+            </div>
+            <div class="award-content">
+                <div class="award-icon">🌟</div>
+                <h3>Life Time Achievement Award</h3>
+                <p>Honoring distinguished career accomplishments</p>
+            </div>
+        </div>
+
+        <!-- Award Card 3 -->
+        <div class="award-card">
+            <div class="award-image">
+                <img src="{% static 'images/awards.jpg' %}" alt="Teacher's Spirit Awards">
+                <div class="overlay"></div>
+            </div>
+            <div class="award-content">
+                <div class="award-icon">📚</div>
+                <h3>Teacher's Spirit Awards 2022</h3>
+                <p>Celebrating excellence in education</p>
+            </div>
+        </div>
+    </div>
+</div>
+    {% endblock %}
+
+    <!-- Footer Start -->
+<div class="container-fluid text-light footer my-4 mb-0 py-4 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-3 col-md-6">
+                <h4 class="text-white mb-4">Get In Touch</h4>
+                <img class="logo-size" src="{% static 'images/birch logo.jpg' %}" alt="Birch Scholars Logo">
+                <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>614/City center2, Nr.Shukan mall, Science City Road, Ahmedabad, India</p>
+                <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+91 1111111111</p>
+                <p class="mb-2"><i class="fa fa-envelope me-3"></i>birchacadamic@gmail.com</p>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h4 class="text-light mb-4">Quick Links</h4>
+                <a class="btn btn-link" href="{% url 'contact' %}">About Us</a>
+                <a class="btn btn-link" href="{% url 'contact' %}">Contact Us</a>
+                <a class="btn btn-link" >Our Services</a>
+                <a class="btn btn-link" >Terms & Conditions</a>
+                <a class="btn btn-link"  href="{% url 'contact' %}">Support</a>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h4 class="text-light mb-4">Blogs & News</h4>
+                <a class="btn btn-link" href="">Latest Blogs</a>
+                <a class="btn btn-link" href="">Recent News</a>
+                <a class="btn btn-link" href="">Upcoming Events</a>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <h4 class="text-light mb-4">Newsletter</h4>
+                <form action="">
+                    <div class="input-group">
+                        <input type="text" class="form-control p-3 border-0" placeholder="Your Email Address">
+                        <button class="btn btn-primary">Sign Up</button>
+                    </div>
+                </form>
+                <h6 class="text-white mt-4 mb-3">Follow Us</h6>
+                <div class="d-flex pt-2">
+                    <a class="btn btn-square btn-outline-light me-1" href=""><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-square btn-outline-light me-1" href=""><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-square btn-outline-light me-1" href=""><i class="fab fa-youtube"></i></a>
+                    <a class="btn btn-square btn-outline-light me-0" href=""><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Footer End -->
+
+    <!-- Back to Top -->
+    <a href="{% url 'index' %}" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="static/lib/wow/wow.min.js"></script>
+    <script src="static/lib/easing/easing.min.js"></script>
+    <script src="static/lib/waypoints/waypoints.min.js"></script>
+    <script src="static/lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <script>
+        // Slider functionality
+        const sliderContainer = document.querySelector('.slider-container');
+        const sliderDots = document.querySelectorAll('.slider-dot');
+        let currentSlide = 0;
+
+        sliderDots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                updateSlider();
+            });
+        });
+
+        function updateSlider() {
+            sliderContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+            sliderDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // Auto advance slider
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % sliderDots.length;
+            updateSlider();
+        }, 5000);
+
+        // Initialize WOW.js if you're using it
+        new WOW().init();
+    </script>
+
+    <script>
+        // Carousel functionality
+        function initializeCarousel(carouselContainer) {
+            const container = carouselContainer.querySelector('.card-container');
+            const cards = container.querySelectorAll('.custom-card');
+            const prevBtn = carouselContainer.querySelector('.prev');
+            const nextBtn = carouselContainer.querySelector('.next');
+            let currentIndex = 0;
+
+            function updateCarousel() {
+                const cardWidth = cards[0].offsetWidth + 24; // including gap
+                container.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+            }
+
+            prevBtn.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateCarousel();
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                if (currentIndex < cards.length - 3) {
+                    currentIndex++;
+                    updateCarousel();
+                }
+            });
+        }
+
+        // Initialize all carousels
+        document.querySelectorAll('.carousel-section').forEach(initializeCarousel);
+
+        // Initialize WOW.js if you're using it
+        new WOW().init();
+    </script>
+    <!-- Template Javascript -->
+    <script src="static/js/main.js"></script>
+
+<!--Notification POP-UP CODE-->
+<script>
+    // Auto-hide notifications after 5 seconds
+    setTimeout(() => {
+        document.querySelectorAll(".notification").forEach(notification => {
+            notification.style.opacity = "0";
+            setTimeout(() => notification.remove(), 500);
+        });
+    }, 5000);
+  </script>
+
+</body>
+</html>

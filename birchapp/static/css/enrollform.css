@@ -1,0 +1,259 @@
+/* ===== Google Font Import - Poppins ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600&display=swap');
+/* Global Styles */
+/* Global Styles */
+:root {
+    /* Core Colors */
+    --cream-primary: #FFF5E6;
+    --cream-light: #FFFAF0;
+    --cream-dark: #F5E6D3;
+    --cream-hover: #FFE8CC;
+    
+    /* Golden Palette */
+    --golden-primary: #D4AF37;
+    --golden-light: #E5C158;
+    --golden-dark: #BF9F30;
+    --golden-hover: #C5A028;
+    
+    /* Brown Accents */
+    --brown-primary: #8B4513;
+    --brown-light: #A0522D;
+    --brown-dark: #654321;
+    --brown-hover: #9B6344;
+    
+    /* Text Colors */
+    --text-primary: #2C3E50;
+    --text-secondary: #34495E;
+    --text-light: #7F8C8D;
+    
+    /* Utility Colors */
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --border-color: #E8D5C4;
+    --spacing-unit: 1.5rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--cream-primary) 0%, var(--cream-light) 100%);
+    color: var(--text-primary);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    padding: var(--spacing-unit);
+    width: 100%;
+    background: rgba(255, 255, 255, 0.97);
+    background: #FFFFFF;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px var(--shadow-color);
+    overflow: hidden;
+}
+.form-header {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-unit);
+    margin-bottom: calc(var(--spacing-unit) * 2);
+    border-bottom: 2px solid var(--golden-primary);
+    background: linear-gradient(to right, var(--cream-dark), var(--cream-light));
+    border-radius: 15px 15px 0 0;
+}
+
+.logo-container {
+    width: 120px;
+    height: 120px;
+    margin-right: var(--spacing-unit);
+}
+
+.logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 3px solid var(--golden-primary);
+    padding: 5px;
+}
+
+.header-text {
+    flex: 1;
+}
+
+.header-text h1 {
+    color: var(--brown-dark);
+    text-shadow: 1px 1px 2px var(--shadow-color);
+    margin: 0;
+    font-size: 2.5em;
+}
+
+.header-text p {
+    color: var(--text-secondary);
+    font-size: 1.2em;
+    margin: calc(var(--spacing-unit) * 0.5) 0;
+}
+
+.input-field {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.input-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.input-field input,
+.input-field select{
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+.input-field input:focus,
+.input-field select:focus{
+    border-color: var(--golden-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(74, 52, 32, 0.1);
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    padding: 24px;
+    background-color: var(--light-bg);
+}
+
+/* Reset link style */
+#resetState,
+#resetCity {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--brown-primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 20px;
+    padding-right: 40px;
+}
+
+.submit-btn {
+    background: linear-gradient(to right, var(--brown-dark), var(--brown-light));
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    width: 100%;
+    max-width: 200px;
+    margin: 20px auto;
+    display: block;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(to right, var(--brown-primary), var(--brown-hover));
+    box-shadow: 0 5px 15px rgba(139, 69, 19, 0.2);
+}
+
+@media (max-width: 768px) {
+    .fields {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .logo {
+        width: 120px;
+        height: 120px;
+    }
+
+    .header-text h1 {
+        font-size: 2em;
+    }
+}
+
+
+/* Title Section Styling */
+.title {
+    display: block;
+    font-size: 1.5em;
+    font-weight: 600;
+    color: var(--golden-primary);
+    background: linear-gradient(to right, var(--cream-dark), transparent);
+    margin: 2rem 0 1.5rem 0;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    position: relative;
+    grid-column: 1 / -1;  /* Make title span full width in grid */
+    width: 100%;
+}
+
+.title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, var(--golden-primary), transparent);
+}
+
+
+.input-field textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: all 0.3s ease;
+    background-color: #fafafa;
+}
+
+/* Textarea Specific Styles */
+.input-field textarea {
+    min-height: 120px;
+    resize: none;
+}
+
+/* Focus States */
+.input-field textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Placeholder Styles */
+.input-field textarea::placeholder {
+    color: #9ca3af;
+}

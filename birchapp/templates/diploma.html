@@ -1,0 +1,365 @@
+{% extends "index.html" %} 
+
+{% load static %} 
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/courses.css' %}" />
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+/>
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+  rel="stylesheet"
+/>
+
+<div
+  class="container-fluid page-header py-6 my-6 mt-0 wow fadeIn"
+  data-wow-delay="0.1s"
+>
+  <div class="container text-center">
+    <h1 class="display-4 text-white animated slideInDown mb-4">Diploma</h1>
+    <nav aria-label="breadcrumb animated slideInDown">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item">
+          <a class="text-white" href="{% url 'courses' %}">Courses</a>
+        </li>
+        <li class="breadcrumb-item text-primary active" aria-current="page">
+          Diploma
+        </li>
+      </ol>
+    </nav>
+  </div>
+</div>
+<!-- Diploma Card 1 -->
+
+<!-- Right-Aligned Search Bar -->
+{% comment %}
+<form action="{% url 'search' %}" method="get">
+  <div class="d-flex justify-content-center mb-2">
+    <div class="search-container">
+      <input
+        type="text"
+        class="form-control"
+        id="course_title"
+        name="course_title"
+        placeholder="Search by keywords"
+      />
+      <button class="search-button" aria-label="Search">
+        <i class="fas fa-search"></i>
+      </button>
+    </div>
+  </div>
+</form>
+{% endcomment %}
+
+<div class="cards-container">
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Bakery and Confectionery</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i>20</li>
+        <li><i class="fas fa-clock"></i>1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Beauty Therapy & Hair care</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Bio-Gas Energy Technician</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">
+        Diploma in Care of the Elderly  (General Care And Specific Need of the
+        Elderly)
+      </h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Construction Supervision (Civil)</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 30000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">
+        Diploma in Customer Relationship Management Domestic Voice
+      </h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">
+        Diploma in Fire Prevention and Industrial Safety
+      </h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Footwear Design & Production</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Four Wheeler Mechanism</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Homeopathic Dispensing</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 30000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Medical Imaging and Technology</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 30000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Medical Laboratory Technology</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 30000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Naturopathy and Yogic Science</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Pharmaceutical Science</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">
+        Diploma in Physical Education, Sports and Health Education 
+      </h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 25000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Plumbing and Sanitation </h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Refrigeration And Airconditioning</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Solar Energy Technician</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Two Wheeler Mechanism</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <div class="icon-container">
+        <i class="fas fa-user-graduate"></i>
+      </div>
+      <h5 class="card-title">Diploma in Welding Technology</h5>
+      <ul>
+        <li><i class="fas fa-book-open"></i> Credit: 20</li>
+        <li><i class="fas fa-clock"></i> Duration: 1 Year</li>
+        <li><i class="fas fa-indian-rupee-sign"></i> Fees: 20000</li>
+      </ul>
+      <a href="{% url 'enrollform' %}" class="btn btn-enroll">Enroll</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,208 @@
+{% extends "index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="static/css/about.css">
+<script src="static/js/sidebar.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 my-4 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <!-- <img src="{% static "images/background img.jpg" %}" alt="Books" class="img-fluid mb-4"> -->
+        <h1 class="display-4 text-white animated slideInDown mb-4">Posters and Slides Guidelines</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'index' %}">Home</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page">Posters and Slides Guidelines</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<div class="heading2 f1r-page-heading with-breadcrumb">
+    <span class="t-h2">How to Publish</span>
+    <span class="is-hidden float-right is-right margin-top heading5 red header-update-message"></span>
+</div>
+
+<div class="container p-for-referees__content">
+    <div class="row">
+        <div class="sidebar">
+        <!-- Sidebar Left -->
+        <div class="col-md-3">
+            <div class="sidebar section-nav heading11 js-sticky-nav">
+                <ul class="section-nav-list">
+                    <li><a href="{% url 'submit_your_research' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'submit_your_research' %}is-selected{% endif %}">Submit your Research</a></li>
+                
+                    <li><a href="{% url 'my_submissions' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'my_submissions' %}is-selected{% endif %}">My Submissions</a></li>
+                
+                    <li><a href="{% url 'article_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines' %}is-selected{% endif %}">Article Guidelines</a></li>
+                
+                    <li><a href="{% url 'article_guidelines_new' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines_new' %}is-selected{% endif %}">Article Guidelines (New Versions)</a></li>
+                
+                    <li><a href="{% url 'data_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'data_guidelines' %}is-selected{% endif %}">Data Guidelines</a></li>
+                
+                    <li><a href="{% url 'poster_slides' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'poster_slides' %}is-selected{% endif %}">Posters and Slides Guidelines</a></li>
+                
+                    <li><a href="{% url 'document_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'document_guidelines' %}is-selected{% endif %}">Document Guidelines</a></li>
+                
+                    <li><a href="{% url 'article_processing_charges' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_processing_charges' %}is-selected{% endif %}">Article Processing Charges</a></li>
+                
+                    <li><a href="{% url 'peer_review' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'peer_review' %}is-selected{% endif %}">Peer Review</a></li>
+                
+                    <ul class="subsection-nav-list">
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="peer-review"><a href="#prp" class="{% if request.path == '/peer_review/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="etr" data-pageid="peer-review"><a href="#etr" class="{% if request.path == '/peer_review/#etr' %}is-selected{% endif %}">The Editorial Team’s Role</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="uprr" data-pageid="peer-review"><a href="#uprr" class="{% if request.path == '/peer_review/#uprr' %}is-selected{% endif %}">Understanding Peer Review Reports and Statuses</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="rartr" data-pageid="peer-review"><a href="#rartr" class="{% if request.path == '/peer_review/#rartr' %}is-selected{% endif %}">Revising and Responding to Reviewers</a></li>
+                    </ul>
+                
+                    <li><a href="{% url 'find_article_reviewers' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'find_article_reviewers' %}is-selected{% endif %}">Finding Article Reviewers</a></li>
+                
+                    <ul class="subsection-nav-list">
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="tips-for-finding-referees"><a href="#prp" class="{% if request.path == '/find_article_reviewers/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="refc" data-pageid="tips-for-finding-referees"><a href="#refc" class="{% if request.path == '/find_article_reviewers/#refc' %}is-selected{% endif %}">Reviewer Criteria</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="hatfr" data-pageid="tips-for-finding-referees"><a href="#hatfr" class="{% if request.path == '/find_article_reviewers/#hatfr' %}is-selected{% endif %}">Hints and Tips for Finding Reviewers</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="dadsr" data-pageid="tips-for-finding-referees"><a href="#dadsr" class="{% if request.path == '/find_article_reviewers/#dadsr' %}is-selected{% endif %}">Dos and Don’ts for Suggesting Reviewers</a></li>
+                    </ul>
+                </ul>
+            </div>
+        </div>
+    </div>
+        <!-- Main Content -->
+        <div class="col-md-6 content">
+            <div class="main-content">
+                <div class="page-content" >
+                    <h1 class="u-sr-only">Posters &amp; Slides Guidelines</h1>
+
+                    <!-- <div class="t-h3 u-weight--md p-for-referees__title">Posters &amp; Slides Guidelines</div> -->
+    <div class="heading5 padding-top-20">What Type of Content is Eligible for Publication in F1000Research?</div>
+    <div class="heading10 section-text">In addition to articles that you would expect to find in
+        traditional journals, F1000Research publishes scholarly posters and slides covering basic
+        scientific, translational and clinical research within the life sciences and medicine; other
+        formats may be considered in the future. Unlike articles, posters and slides are not peer reviewed
+        in F1000Research. F1000Research also publishes <a href="/for-authors/document-guidelines" class="in-text-link">documents</a>.</div>
+
+        <div class="heading10 section-text">F1000Research only offers the publication of scholarly posters and slides within gateways and collections (as of December 2019) and must have prior approval from the <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link">editorial office</a>. Posters and slides submitted to the platform without prior approval will be removed. If you would like to create a gateway or collection for the hosting of your community’s posters and slides then please <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link">contact us</a>.</div>
+
+        <div class="heading5 padding-top-20">General Guidelines</div>
+    <div class="heading10 section-text">We accept posters and slides in all languages; however we do
+        require that the metadata i.e. the title, the author’s names and affiliations, the
+        description and the keywords are written in English.</div>
+
+        <div class="heading10 section-text">We are happy to accept posters and slides that directly relate to
+            previous publications, as well as those that are unpublished elsewhere. If the work includes
+            figures or tables used in a previously published paper and the publisher holds the copyright,
+            authors need to ensure that they have permission from the journal to reuse those figures/tables.
+            This needs to be done before submitting the poster or slides.</div>
+        <div class="heading10 section-text">For any posters or slides that include information that
+            can potentially identify an individual, please ensure that you have obtained written, informed
+            consent from all patients or healthy participants (or their legal guardians for minors, or next of
+            kin if the participant is deceased), confirming that the results and any accompanying images can be
+            published. This includes large clinical datasets with direct or indirect identifiers (<a href="http://trialsjournal.biomedcentral.com/articles/10.1186/1745-6215-11-9" class="in-text-link" target="_blank">see this article</a> for information), specific details
+            about individuals, images and so on. </div>
+            
+
+            <div class="heading10 section-text">If your poster or slide contains any identifiable images
+                of individuals, you must include a statement confirming that you have permission to publish these
+                images. If your poster, slide or document contains any clinical images or identifiable data then
+                you must include an explicit consent statement under a separate heading of the
+                ‘Consent’ section (we suggest: “We confirm that we have obtained permission to
+                use [images/data] from the participants/patients/individuals included in this presentation”).
+                Please also state the conditions under which the permission was obtained.</div>
+            <div class="heading10 section-text">Alternatively, if no consent for publication was required (e.g. the
+                data has been anonymised), then this should be clearly stated and a note should be added confirming
+                that such alterations have not distorted scientific meaning.</div>
+            <div class="heading10 section-text">Signed consent forms should be made available to the F1000Research
+                editorial office if requested.</div>
+            <div class="heading10 section-text">We will not accept content of an advertorial nature. The purpose of
+                the submitted material must be for the dissemination of scholarly information. We also do not
+                accept posters of conference abstracts, or just the conference abstracts alone.</div>
+            <div class="heading5 padding-top-20">What File Formats are Accepted for Publication in F1000Research?</div>
+            <div class="heading10 section-text">Currently, we accept scholarly posters in PDF format and slides in
+                PPT/PPTX and PDF formats.</div>
+            <div class="heading5 padding-top-20">Under what License are Posters and Slides Published?</div>
+            <div class="heading10 section-text">Currently, posters and slides are published under a <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" class="in-text-link">CC-BY 4.0</a> license, which permits unrestricted use,
+                distribution, and reproduction in any medium, provided the original work is properly cited, and
+                leaves the copyright with the current copyright holder (usually the author or their institution).</div>
+            <div class="heading5 padding-top-20">Do Posters and Slides Receive a DOI?</div>
+            <div class="heading10 section-text">Yes, posters and slides published on F1000Research will
+                receive a <a href="http://www.doi.org" target="_blank" class="in-text-link">digital object
+                    identifier</a> (DOI). Once a file is submitted, it will be published immediately on the F1000Research
+                platform. After a quick editorial check that the content meets the scope of F1000Research,
+                it will be assigned a permanent DOI and can then be formally cited.</div>
+            <div class="heading5 padding-top-20">Can Posters and Slides be Removed from F1000Research?</div>
+            <div class="heading10 section-text">They can be removed from F1000Research before being
+                assigned a permanent DOI. However, once the content has been assigned a DOI then that content cannot be removed from the platform.</div>
+            <div class="heading5 padding-top-20">What are F1000Research’s Ethical Standards and
+                Policies for Posters and Slides?</div>
+                
+
+                <div class="heading10 section-text">Posters and slides are not peer reviewed or edited before being
+                    posted on F1000Research, so it is the authors’ responsibility to ensure that all
+                    research is conducted in accordance to <a href="/about/policies#ethpol" class="in-text-link">international
+                        ethical standards</a> for human and animal research. We strongly recommend that authors of
+                    posters and slides consult our <a href="/about/policies#postersandslides" class="in-text-link">policies</a>,
+                    which reflect general good scientific practice and publishing standards.</div>
+                <div class="heading10 section-text">Publication of a poster or slides in F1000Research does
+                    not imply endorsement of the methods and ethical standards. If a case of suspected research or
+                    publication misconduct is brought to our attention, we will follow the guidelines provided by the
+                    <a href="http://publicationethics.org/" class="in-text-link" target="_blank">Committee on
+                        Publication Ethics (COPE)</a>, of which F1000Research is a member.</div>
+
+                        <div class="heading5 padding-top-20">Does F1000Research have a Retraction Policy for Posters
+                            and Slides?</div>
+                        <div class="heading10 section-text">Yes, F1000Research reserves the right to retract content
+                            that is found to be fraudulent (e.g. containing data manipulation or misrepresentation) or in
+                            serious breach of one of F1000 Research Ltd’s <a href="/about/legal/termsandconditions" class="in-text-link">terms
+                                and conditions</a>. Evidence of plagiarism, falsification of data, or other scientific
+                            misconduct associated with published posters or slides is determined at the discretion of F1000Research;
+                            this may involve contacting the authors’ research institution, an ethics committee or other
+                            third parties.</div>
+        </div>
+    </div>
+</div>
+        <!-- Sidebar Right -->
+        <div class="col-md-2">
+            <div class="site-nav u-hide u-show--ib@md">
+                <div class="site-nav-heading heading5 align-right">
+                    About F1000Research
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'how_it_works' %}" class="sidebar-link" title="Open the How it Works page.">How it Works</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'reviewers' %}" class="sidebar-link" title="Open the Reviewer Guidelines page.">For Reviewers</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'editors' %}" class="sidebar-link" title="Open the advisors page.">Our Advisors</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'policies' %}" class="sidebar-link" title="Open the policies page.">Policies</a>
+                </div>
+                {% comment %} <div class="site-nav-option">
+                    <a href="/glossary" class="sidebar-link" title="Open the glossary page.">Glossary</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="/faqs" class="sidebar-link" title="Open the FAQs page.">FAQs</a>
+                </div> {% endcomment %}
+                <div class="site-nav-option">
+                    <a href="{% url 'contact' %}" class="sidebar-link" title="Open the contact page.">Contact</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

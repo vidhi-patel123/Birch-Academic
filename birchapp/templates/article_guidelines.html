@@ -1,0 +1,313 @@
+{% extends "index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="icon" href="static/images/birch logo.jpg" type="image/x-icon">
+<link rel="stylesheet" href="static/css/about.css">
+<script src="static/js/sidebar.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 my-4 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <!-- <img src="{% static "images/background img.jpg" %}" alt="Books" class="img-fluid mb-4"> -->
+        <h1 class="display-4 text-white animated slideInDown mb-4"> Article Guidelines</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'index' %}">Home</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page"> Article Guidelines</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<div class="heading2 f1r-page-heading with-breadcrumb">
+    <span class="t-h2">How to Publish</span>
+    <span class="is-hidden float-right is-right margin-top heading5 red header-update-message"></span>
+</div>
+
+<div class="container p-for-referees__content">
+    <div class="row">
+        <div class="sidebar">
+        <!-- Sidebar Left -->
+        <div class="col-md-3">
+            <div class="sidebar section-nav heading11 js-sticky-nav">
+                <ul class="section-nav-list">
+                    <li><a href="{% url 'submit_your_research' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'submit_your_research' %}is-selected{% endif %}">Submit your Research</a></li>
+                
+                    <li><a href="{% url 'my_submissions' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'my_submissions' %}is-selected{% endif %}">My Submissions</a></li>
+                
+                    <li><a href="{% url 'article_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines' %}is-selected{% endif %}">Article Guidelines</a></li>
+                
+                    <li><a href="{% url 'article_guidelines_new' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines_new' %}is-selected{% endif %}">Article Guidelines (New Versions)</a></li>
+                
+                    <li><a href="{% url 'data_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'data_guidelines' %}is-selected{% endif %}">Data Guidelines</a></li>
+                
+                    <li><a href="{% url 'poster_slides' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'poster_slides' %}is-selected{% endif %}">Posters and Slides Guidelines</a></li>
+                
+                    <li><a href="{% url 'document_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'document_guidelines' %}is-selected{% endif %}">Document Guidelines</a></li>
+                
+                    <li><a href="{% url 'article_processing_charges' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_processing_charges' %}is-selected{% endif %}">Article Processing Charges</a></li>
+                
+                    <li><a href="{% url 'peer_review' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'peer_review' %}is-selected{% endif %}">Peer Review</a></li>
+                
+                    <ul class="subsection-nav-list">
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="peer-review"><a href="#prp" class="{% if request.path == '/peer_review/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="etr" data-pageid="peer-review"><a href="#etr" class="{% if request.path == '/peer_review/#etr' %}is-selected{% endif %}">The Editorial Team’s Role</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="uprr" data-pageid="peer-review"><a href="#uprr" class="{% if request.path == '/peer_review/#uprr' %}is-selected{% endif %}">Understanding Peer Review Reports and Statuses</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="rartr" data-pageid="peer-review"><a href="#rartr" class="{% if request.path == '/peer_review/#rartr' %}is-selected{% endif %}">Revising and Responding to Reviewers</a></li>
+                    </ul>
+                
+                    <li><a href="{% url 'find_article_reviewers' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'find_article_reviewers' %}is-selected{% endif %}">Finding Article Reviewers</a></li>
+                
+                    <ul class="subsection-nav-list">
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="tips-for-finding-referees"><a href="#prp" class="{% if request.path == '/find_article_reviewers/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="refc" data-pageid="tips-for-finding-referees"><a href="#refc" class="{% if request.path == '/find_article_reviewers/#refc' %}is-selected{% endif %}">Reviewer Criteria</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="hatfr" data-pageid="tips-for-finding-referees"><a href="#hatfr" class="{% if request.path == '/find_article_reviewers/#hatfr' %}is-selected{% endif %}">Hints and Tips for Finding Reviewers</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="dadsr" data-pageid="tips-for-finding-referees"><a href="#dadsr" class="{% if request.path == '/find_article_reviewers/#dadsr' %}is-selected{% endif %}">Dos and Don’ts for Suggesting Reviewers</a></li>
+                    </ul>
+                </ul>
+            </div>
+        </div>
+    </div>
+        <!-- Main Content -->
+        <div class="col-md-6 content">
+            <div class="main-content">
+                <div class="page-content" >
+                    <div class="t-h3 u-weight--md p-for-referees__title">Article Guidelines</div>
+                    <div class="heading10 section-text u-mt--1">
+                        F1000Research publishes a number of different articles types. We aim to make it easy for authors and, where possible, offer some flexibility in terms of formats and structure. Specific requirements do apply to some article types, however; please choose from the article type-specific instructions listed below.
+                    </div>  
+                    <div class="heading10 section-text">
+                        Please review the details of F1000Research’s post-publication <a href="/about" class="in-text-link">peer-review model</a> and our <a href="/about/policies" class="in-text-link">policies</a> before you submit.                    </div>
+                    <div class="heading10 section-text margin-bottom-20">
+                        Manuscripts can be submitted as Word (DOC or DOCX) or rich text format (RTF) files. If you have any questions about suitable file formats, please <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link">email us</a>.
+                    </div>      
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Research Articles</div>
+                        <div class="heading10 section-text">
+                            Research Articles should present originality in findings and insights and offer theoretical, empirical, experimental and/or methodological advances to their respective fields of research. Null and negative findings and reanalyses of previous studies leading to new results, as well as confirmatory results, are also encouraged.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/research-articles" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Brief Reports</div>
+                        <div class="heading10 section-text">
+                            Brief Reports are small, often preliminary studies, that contain only essential references, and minimal tables and figures, placing full attention on empirical methods, results and data analysis, and the implications of those results. Brief Reports focus on issues of methodology and observation.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/brief-report" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Data Notes</div>
+                        <div class="heading10 section-text">
+                            Data Notes are brief descriptions of datasets that promote the potential reuse of
+                            research data and include details of why and how the data were created; they do not include any
+                            analyses or conclusions.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/data-notes" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Genome Notes</div>
+                        <div class="heading10 section-text">
+                            Genome Notes are brief descriptions of genome sequences that promote the potential reuse of sequences and include details of why and how the genomes were sequenced; they do not include any analyses or conclusions.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/genome-notes" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Policy Briefs</div>
+                        <div class="heading10 section-text">
+                            Policy Briefs provide a succinct overview and analysis of a policy or policy-related issue. The article should include a section on implications while actionable recommendations and policy options are encouraged.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/policy-briefs" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Case Studies</div>
+                        <div class="heading10 section-text">
+                            Case Studies are a process or record of research into the development of a person, group or situation over a period of time. They are an empirical inquiry that investigate research application through real-life context or imagined scenarios. A description of a legal case or a hypothetical case study used as a teaching exercise would also fit into this category.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/case-studies" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5" id="case-reports-section">Case Reports</div>
+                        <div class="heading10 section-text">
+                            A medical Case Report should be original and provide adequate detail of a single patient case. It
+                            does not need to describe an especially novel or unusual case as there is benefit from collecting
+                            details of many standard cases.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/case-reports" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Clinical Practice Articles</div>
+                        <div class="heading10 section-text">
+                            Clinical Practice Articles describe case series (i.e. group or series of case reports involving
+                            patients who were given similar treatment), but should not be based on a single case (single cases
+                            are published as <a href="#case-reports-section" class="in-text-link">Case Reports</a>).
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/clinical-practice-articles" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Software Tool Articles</div>
+                        <div class="heading10 section-text">
+                            A Software Tool Article should include the rationale for the development of the tool and details of
+                            the code used for its construction. The article should provide examples of suitable input data sets
+                            and include an example of the output that can be expected from the tool and how this output should
+                            be interpreted.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/software-tool-articles" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Method Articles</div>
+                        <div class="heading10 section-text">
+                            Method Articles describe new and well tested experimental, observational, theoretical or computational methods or procedures, either quantitative or qualitative. This includes new study methods, substantive modifications to existing methods or innovative applications of existing methods to new models.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/method-articles" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Study Protocols</div>
+                        <div class="heading10 section-text">
+                            Study Protocols describe in detail any study design, including (but not limited to) experimental design of basic and applied research, systematic reviews, or protocols defining research questions and empirical methods. Study pre-protocols (i.e. discussing provisional study designs) may also be submitted and will be clearly labelled as such when published. Study Protocols for pilot and feasibility studies are also considered.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/study-protocols" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Registered Reports</div>
+                        <div class="heading10 section-text">
+                            Registered Reports are a form of empirical article in which the methods and proposed analyses are
+                            published and reviewed prior to research being conducted. This format of article seeks to
+                            neutralise a variety of inappropriate research practices, including inadequate statistical power,
+                            and selective reporting of results.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/registered-reports" class="icon-link medium fade-link" title="More information">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Reviews</div>
+                        <div class="heading10 section-text">
+                            Reviews should provide a balanced and comprehensive overview of the latest discoveries in a
+                            particular field.
+                           
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/reviews" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Systematic Reviews</div>
+                        <div class="heading10 section-text">
+                            Systematic reviews should deal with a clearly formulated question and use systematic and explicit methods to identify, select, and critically assess the relevant research.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/systematic-review" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Living Systematic Reviews</div>
+                        <div class="heading10 section-text">
+                            Living Systematic Reviews (LSRs) are defined by <a href="https://www.cochrane.org/" class="in-text-link" target="_blank">Cochrane</a> as “a systematic review that is continually updated, incorporating relevant new evidence as it becomes available”. LSRs employ a methodology of constant surveillance of the literature to identify new evidence that becomes available following the publication of the baseline systematic review. LSRs are updated at regular intervals following recurring searches of the literature to incorporate the new evidence.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/living-systematic-reviews" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Opinion Articles</div>
+                        <div class="heading10 section-text">
+                            Opinion Articles give the authors’ perspective on a topical issue. Where appropriate, authors
+                            should provide a balanced view of different opinions in the field, and make it clear where they are
+                            expressing their own personal views and why.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/opinion-articles" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-author-guidelines__types">
+                        <div class="heading5">Correspondence</div>
+                        <div class="heading10 section-text">
+                            Correspondence articles are short, peer reviewed comments directly relating to one or more articles
+                            published in F1000Research or elsewhere. Correspondence articles must provide
+                            scholarly discussion, supported by evidence from the published literature.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/correspondence" class="icon-link medium fade-link" title="More information">Instructions for authors</a>
+                            </div>
+                        </div>
+                    </div>              
+                    <div class="p-author-guidelines__types">
+                        <div id="eds-section" class="heading5">Editorials</div>
+                        <div class="heading10 section-text">
+                            Editorials are short personal perspectives about topics relevant to F1000Research’s aims and its gateways. They are usually commissioned from authors closely associated with F1000Research, e.g. Gateway Advisors.
+                            <div class="u-mt--2">
+                                <a href="/for-authors/article-guidelines/editorials" class="icon-link medium fade-link" title="More information">Read More</a>
+                            </div>
+                        </div>
+                    </div>            
+        </div>
+    </div>
+</div>
+        <!-- Sidebar Right -->
+        <div class="col-md-2">
+            <div class="site-nav u-hide u-show--ib@md">
+                <div class="site-nav-heading heading5 align-right">
+                    About F1000Research
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'how_it_works' %}" class="sidebar-link" title="Open the How it Works page.">How it Works</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'reviewers' %}" class="sidebar-link" title="Open the Reviewer Guidelines page.">For Reviewers</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'editors' %}" class="sidebar-link" title="Open the advisors page.">Our Advisors</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'policies' %}" class="sidebar-link" title="Open the policies page.">Policies</a>
+                </div>
+                {% comment %} <div class="site-nav-option">
+                    <a href="/glossary" class="sidebar-link" title="Open the glossary page.">Glossary</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="/faqs" class="sidebar-link" title="Open the FAQs page.">FAQs</a>
+                </div> {% endcomment %}
+                <div class="site-nav-option">
+                    <a href="{% url 'contact' %}" class="sidebar-link" title="Open the contact page.">Contact</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+ 
