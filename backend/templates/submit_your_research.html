@@ -1,0 +1,255 @@
+{% extends "index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="static/css/about.css">
+<script src="static/js/sidebar.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 my-4 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <h4 class="display-4 text-white animated slideInDown mb-4">Submit Your Research</h4>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'index' %}">Home</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page">Submit Your Research</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<div class="heading2 f1r-page-heading with-breadcrumb">
+    <span class="t-h2">How to Publish</span>
+    <span class="is-hidden float-right is-right margin-top heading5 red header-update-message"></span>
+</div>
+
+<div class="container p-for-referees__content">
+    <div class="row">
+        <div class="sidebar">
+        <!-- Sidebar Left -->
+        <div class="col-md-3">
+            <div class="sidebar section-nav heading11 js-sticky-nav">
+                <ul class="section-nav-list">
+                    <li><a href="{% url 'submit_your_research' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'submit_your_research' %}is-selected{% endif %}">Submit your Research</a></li>
+                
+                    <li><a href="{% url 'my_submissions' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'my_submissions' %}is-selected{% endif %}">My Submissions</a></li>
+                
+                    <li><a href="{% url 'article_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines' %}is-selected{% endif %}">Article Guidelines</a></li>
+                
+                    <li><a href="{% url 'article_guidelines_new' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines_new' %}is-selected{% endif %}">Article Guidelines (New Versions)</a></li>
+                
+                    <li><a href="{% url 'data_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'data_guidelines' %}is-selected{% endif %}">Data Guidelines</a></li>
+                
+                    <li><a href="{% url 'poster_slides' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'poster_slides' %}is-selected{% endif %}">Posters and Slides Guidelines</a></li>
+                
+                    <li><a href="{% url 'document_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'document_guidelines' %}is-selected{% endif %}">Document Guidelines</a></li>
+                
+                    <li><a href="{% url 'article_processing_charges' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_processing_charges' %}is-selected{% endif %}">Article Processing Charges</a></li>
+                
+                    <li><a href="{% url 'peer_review' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'peer_review' %}is-selected{% endif %}">Peer Review</a></li>
+                
+                    <ul class="subsection-nav-list">
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="peer-review"><a href="#prp" class="{% if request.path == '/peer_review/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="etr" data-pageid="peer-review"><a href="#etr" class="{% if request.path == '/peer_review/#etr' %}is-selected{% endif %}">The Editorial Team’s Role</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="uprr" data-pageid="peer-review"><a href="#uprr" class="{% if request.path == '/peer_review/#uprr' %}is-selected{% endif %}">Understanding Peer Review Reports and Statuses</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="rartr" data-pageid="peer-review"><a href="#rartr" class="{% if request.path == '/peer_review/#rartr' %}is-selected{% endif %}">Revising and Responding to Reviewers</a></li>
+                    </ul>
+                
+                    <li><a href="{% url 'find_article_reviewers' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'find_article_reviewers' %}is-selected{% endif %}">Finding Article Reviewers</a></li>
+                
+                    <ul class="subsection-nav-list">
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="tips-for-finding-referees"><a href="#prp" class="{% if request.path == '/find_article_reviewers/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="refc" data-pageid="tips-for-finding-referees"><a href="#refc" class="{% if request.path == '/find_article_reviewers/#refc' %}is-selected{% endif %}">Reviewer Criteria</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="hatfr" data-pageid="tips-for-finding-referees"><a href="#hatfr" class="{% if request.path == '/find_article_reviewers/#hatfr' %}is-selected{% endif %}">Hints and Tips for Finding Reviewers</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="dadsr" data-pageid="tips-for-finding-referees"><a href="#dadsr" class="{% if request.path == '/find_article_reviewers/#dadsr' %}is-selected{% endif %}">Dos and Don’ts for Suggesting Reviewers</a></li>
+                    </ul>
+                </ul>
+                
+            </div>
+        </div>
+    </div>
+        <!-- Main Content -->
+        <div class="col-md-6 content">
+            <div class="main-content">
+                <div class="page-content">
+                    <h1 class="u-sr-only">Submit your Research</h1>
+                    <div class="heading10 section-text">
+                        Articles are published rapidly as soon as they are accepted, after passing a series of prepublication checks to assess originality, readability, author eligibility, and compliance with F1000Research’s policies and ethical guidelines. Peer review by invited experts takes place openly after publication. An article remains published regardless of the reviewers’ reports. Articles that pass peer review are indexed in Scopus, PubMed and <a href="/about#when-and-where" class="in-text-link">other bibliographic databases</a>. All published articles are included in Google Scholar, irrespective of peer review status.
+                    </div><br/>        
+                    <div class="heading10 section-text">
+                        Authors are encouraged to respond openly to the peer review reports, which are published with the article, and can publish revised versions of their article at no further cost, if they wish. <a href="/about" class="in-text-link">Read more</a> about F1000Research’s peer review model.
+                    </div><br/>        
+                    <div class="heading10 section-text">
+                        See the <a href="/for-authors/article-guidelines" class="in-text-link">Article Guidelines</a> for information about submitting different article types. Track your submissions via <a href="/my/submissions" class="in-text-link">My Research</a>.
+                    </div>
+                    <div class="heading10 section-text">
+                        <em>F1000Research only offers the publication of scholarly posters and slides within gateways and collections (as of December 2019). If you would like to create a collection or gateway for the hosting of your community's posters and slides then please <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link"><em>contact us</em></a>.</em>
+                    </div>
+                    <div class="submit-grey-box _mdl-layout">
+                        <div class="submit-grey-box__item">
+                            <button title="" class="mdl-button mdl-js-button mdl-button--filled mdl-button--colored mdl-js-ripple-effect mdl-button--multi-line js-new-submission-button" data-f1r-ga-helper="Submit Article" data-test-id="submit_article" data-upgraded=",MaterialButton,MaterialRipple">Submit a New Article<span class="mdl-button__ripple-container"><span class="mdl-ripple"></span></span></button>
+                        </div>
+                        <div class="submit-grey-box__item">
+                            <div class="link-box">
+                                <a href="/my/submissions?st=p" class="icon-link medium" title="If you have published with us already, you can publish a revised version of your article" id="start-new-version-submission-button" data-test-id="submit_new_version">
+                                    <i class="fa-solid fa-angles-right"></i> Submit a new version
+                                </a><br>
+                                <a href="/my/submissions?st=o" class="icon-link medium" title="via My Research >> My Submissions" id="complete-draft-button" data-test-id="complete_draft">
+                                    <i class="fa-solid fa-angles-right"></i> Complete a draft
+                                </a>
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-text heading4">
+                        Before you submit an article, please ensure that:
+                    </div>
+                    <div>
+                        <ol class="numbered-list heading10">
+                            <li>
+                                <span class="bold">The work is original.</span> The manuscript (or substantial parts of it) must not have been published previously, or be under consideration or review by another journal. Manuscripts that were previously posted on a preprint server such as ArXiv or BioRxiv are welcome.
+                            </li>
+                            <li>
+                                At least one author is a qualified researcher (according to F1000Research’s <a href="/about/policies#publicationcriteria" class="in-text-link">authorship criteria</a>) and has made a key contribution to the article.
+                            </li>
+                            <li>
+                                The reported study meets all applicable <span class="bold">research and publication standards</span>. We strongly recommend that you consult our <a href="/about/policies" class="in-text-link">editorial policies</a> for more detail on reporting guidelines and ethical requirements.
+                            </li>
+                            <li>
+                                All <span class="bold">methodological details and relevant data are made available</span> to allow others to replicate the study, and that the manuscript adheres to <span class="bold">appropriate reporting guidelines</span> and community standards. For more detail, please see our <a href="/about/policies" class="in-text-link">policies</a> and <a href="/for-authors/data-guidelines" class="in-text-link">Data preparation guidelines</a>.
+                            </li>
+                            <li>
+                                All authors have understood F1000Research’s <a href="/about/policies" class="in-text-link">policies</a> for article publication and its <a href="/about" class="in-text-link">publishing model</a>.
+                            </li>
+                            <li>
+                                Your manuscript includes full <span class="bold">author and affiliation</span> information, and a conflict of interest statement.
+                            </li>
+                            <li>
+                                You agree to pay any <a href="/for-authors/article-processing-charges" class="in-text-link">processing charges</a> applicable to this submission. Following submission, we will ask you for the name and email address of the payer, the name of their institution and the country in which they are based. If based in an <a href="http://europa.eu/about-eu/countries/index_en.htm" target="_blank" class="in-text-link">EU member country</a>, we will also require a VAT registration number.
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="o-media o-media--sm o-media--center section-text heading2 margin-top-20">
+                        <img class="icon" src="{% static 'images/ORCID_iD.png' %}" alt="Image">
+                        <span class="o-media__body">ORCID</span>
+                    </div>
+
+                    <div class="padding-top padding-bottom">
+                        <img src="/static/images/ORCID-member.png" role="presentation" alt="">
+                    </div>
+
+                    <div class="section-text heading10">
+                        F1000 is a member organization of ORCID and supports the use of ORCID iDs where possible. For this reason, it is mandatory that the submitting author completes their submission using an ORCID iD. The process of getting an ORCID iD is quick, easy and incurs no cost. This can be set up during the article submission process, or via your details section on the My pages at any time. Additionally, co-authors are given the opportunity to connect their ORCID iDs via a link we send on the publication of the article.
+                </div>
+
+                <div class="margin-top-20 section-text heading4">
+                    What is ORCID?
+                </div>
+
+                <div class="section-text heading10">
+                    ORCID (Open Researcher and Contributor ID) is an identifier for individuals to use with their name as they engage in research, scholarship, and innovation activities. It provides a persistent identifier for humans, similar to that created for content-related entities on digital networks by digital object identifiers (DOIs).
+                </div>
+
+                <div class="margin-top-20 section-text heading4">
+                    Why is ORCID good for you?
+                </div>
+
+                <div>
+                    <ol class="numbered-list heading10">
+                        <li>
+                            ORCID allows identification beyond names. Globally, names can be very common, they can change, they can be transliterated into other alphabets and so reliably linking researchers with their research and organizations can be difficult - this is solved through a unique ORCID iD.
+                        </li>
+                        <li>
+                            An ORCID iD also allows you to keep a constantly updated digital curriculum vitae. Individuals decide to register, which research activities to connect to their ID, which organizations to allow access, what information to make publicly available, what to share with trusted parties, and what to keep private. Individuals can control their profiles and can change these settings and permissions at any time.
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="section-text heading4">
+                    What happens after you connect your iD to F1000Research
+                </div>
+
+                <div class="section-text heading10">
+                    Once you have connected your ORCID iD to F1000Research and given the necessary permissions, all work that is published with you named as an author, whether an article or a peer review report, will automatically be added to your ORCID account, removing the need for you to do this each time. In addition, wherever your name appears as an author or reviewer, we will link out to your ORCID account via an ORCID badge and your iD number, ensuring maximum exposure of all your research activities to other users of the platform (or those you choose to make public).
+            </div>
+
+            <div class="margin-top-20 section-text heading4">How we integrate with ORCID</div>
+
+            <div class="section-text heading10">
+                F1000Research complies with ORCID’s integration and engagement program, Collect &amp; Connect:
+              </div>
+
+              <div>
+                <ul class="bullet-list heading10">
+                  <li>we collect and store authenticated ORCID iDs for authors and reviewers</li>
+                  <li>we publicly display the iDs with the iD icon for those authors and reviewers, linked to their ORCID account</li>
+                  <li>we connect to the user's ORCID record and update it with new published works</li>
+                </ul>
+                
+                <div class="u-mt--2 u-right">
+                    <a href="https://members.orcid.org/cc-publishers" target="_blank" class="icon-link fade-link" title="More information">More information <i class="fa-solid fa-caret-right orange"></i></a>
+                  </div>
+                
+              </div>
+
+              <div class="o-flex o-flex--wrap o-flex--cross-center u-mt--2">
+                <div class="o-flex__item u-1/2 u-1/4@sm">
+                  <img src="/static/images/ORCID-authenticate.png" alt="ORCID Authenticate" class="u-pr--1 u-pb--1">
+                </div>
+                <div class="o-flex__item u-1/2 u-1/4@sm">
+                  <img src="/static/images/ORCID-display.png" alt="ORCID Display" class="u-pr--1 u-pb--1">
+                </div>
+                <div class="o-flex__item u-1/2 u-1/4@sm">
+                  <img src="/static/images/ORCID-connect.png" alt="ORCID Connect" class="u-pr--1 u-pb--1">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+        <!-- Sidebar Right -->
+        <div class="col-md-2">
+            <div class="site-nav u-hide u-show--ib@md">
+                <div class="site-nav-heading heading5 align-right">
+                    About F1000Research
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'how_it_works' %}" class="sidebar-link" title="Open the How it Works page.">How it Works</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'reviewers' %}" class="sidebar-link" title="Open the Reviewer Guidelines page.">For Reviewers</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'editors' %}" class="sidebar-link" title="Open the advisors page.">Our Advisors</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'policies' %}" class="sidebar-link" title="Open the policies page.">Policies</a>
+                </div>
+                {% comment %} <div class="site-nav-option">
+                    <a href="/glossary" class="sidebar-link" title="Open the glossary page.">Glossary</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="/faqs" class="sidebar-link" title="Open the FAQs page.">FAQs</a>
+                </div> {% endcomment %}
+                <div class="site-nav-option">
+                    <a href="{% url 'contact' %}" class="sidebar-link" title="Open the contact page.">Contact</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

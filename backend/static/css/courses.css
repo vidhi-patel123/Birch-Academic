@@ -1,0 +1,197 @@
+.cards-container {
+    display: flex;
+    justify-content: center; /* Centers the cards */
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Modern gradient background for the page header */
+.page-header {
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+.page-header > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Individual card styling */
+.card {
+    background: white;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    position: relative;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #d2b48c, #f5deb3, #e6c07b); /* Dark cream to light cream */
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover::before {
+    transform: scaleX(1);
+}
+
+/* Card body styling */
+.card-body {
+    padding: 1.5rem;
+}
+
+/* Updated Icon container styling */
+.icon-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.icon-container i {
+    font-size: 3rem;
+    color: #d2b48c; /* Dark cream */
+    background: linear-gradient(135deg, #f5deb3, #d2b48c); /* Light cream to dark cream */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    padding: 1rem;
+    border-radius: 50%;
+    box-shadow: 0 5px 15px rgba(210, 180, 140, 0.3); /* Soft cream shadow */
+    transition: all 0.3s ease;
+}
+
+
+.card:hover .icon-container i {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 8px 20px rgba(0, 114, 255, 0.2);
+}
+
+
+/* Card title styling */
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 1rem;
+    text-align: center;
+    min-height: 2.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* List styling */
+.card-body ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+.card-body li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    color: #4a5568;
+    font-size: 0.9rem;
+}
+
+.card-body li i {
+    margin-right: 0.5rem;
+    color: #a67b5b; /* Dark cream */
+    width: 20px;
+    text-align: center;
+}
+/* Button styling */
+.btn-enroll {
+    background: linear-gradient(90deg, #d2b48c, #a67b5b); /* Light cream to dark cream */
+    border: none;
+    border-radius: 25px;
+    padding: 0.5rem 2rem;
+    width: 100%;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: white; /* Ensures text remains readable */
+}
+
+.btn-enroll:hover {
+    background: linear-gradient(90deg, #a67b5b, #d2b48c); /* Reverse gradient on hover */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(166, 123, 91, 0.3); /* Soft warm shadow */
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .cards-container {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        padding: 1rem;
+    }
+    
+    .card-title {
+        font-size: 1rem;
+    }
+}
+
+/* Breadcrumb styling */
+.breadcrumb {
+    background: transparent;
+    margin: 0;
+    padding: 1rem 0;
+}
+.breadcrumb-item a {
+    color: #d2b48c; /* Light cream */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+    color: #a67b5b; /* Dark cream on hover */
+}
+
+.breadcrumb-item.active {
+    color: #a67b5b; /* Consistent dark cream for active state */
+}
+
+/* Add animation for card appearance */
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: cardAppear 0.5s ease forwards;
+}

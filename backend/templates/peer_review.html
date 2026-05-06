@@ -1,0 +1,283 @@
+{% extends "index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="static/css/about.css">
+<script src="static/js/sidebar.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 my-4 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <!-- <img src="{% static "images/background img.jpg" %}" alt="Books" class="img-fluid mb-4"> -->
+        <h1 class="display-4 text-white animated slideInDown mb-4">Peer Review</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'index' %}">Home</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page">Peer Review</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+<div class="heading2 f1r-page-heading with-breadcrumb">
+    <span class="t-h2">How to Publish</span>
+    <span class="is-hidden float-right is-right margin-top heading5 red header-update-message"></span>
+</div>
+
+<div class="container p-for-referees__content">
+    <div class="row">
+        <div class="sidebar">
+        <!-- Sidebar Left -->
+        <div class="col-md-3">
+            <div class="sidebar section-nav heading11 js-sticky-nav">
+                <ul class="section-nav-list">
+                    <li><a href="{% url 'submit_your_research' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'submit_your_research' %}is-selected{% endif %}">Submit your Research</a></li>
+                
+                    <li><a href="{% url 'my_submissions' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'my_submissions' %}is-selected{% endif %}">My Submissions</a></li>
+                
+                    <li><a href="{% url 'article_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines' %}is-selected{% endif %}">Article Guidelines</a></li>
+                
+                    <li><a href="{% url 'article_guidelines_new' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines_new' %}is-selected{% endif %}">Article Guidelines (New Versions)</a></li>
+                
+                    <li><a href="{% url 'data_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'data_guidelines' %}is-selected{% endif %}">Data Guidelines</a></li>
+                
+                    <li><a href="{% url 'poster_slides' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'poster_slides' %}is-selected{% endif %}">Posters and Slides Guidelines</a></li>
+                
+                    <li><a href="{% url 'document_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'document_guidelines' %}is-selected{% endif %}">Document Guidelines</a></li>
+                
+                    <li><a href="{% url 'article_processing_charges' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_processing_charges' %}is-selected{% endif %}">Article Processing Charges</a></li>
+                
+                    <li><a href="{% url 'peer_review' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'peer_review' %}is-selected{% endif %}">Peer Review</a></li>
+                
+                    <ul class="subsection-nav-list">
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="peer-review"><a href="#prp" class="{% if request.path == '/peer_review/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="etr" data-pageid="peer-review"><a href="#etr" class="{% if request.path == '/peer_review/#etr' %}is-selected{% endif %}">The Editorial Team’s Role</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="uprr" data-pageid="peer-review"><a href="#uprr" class="{% if request.path == '/peer_review/#uprr' %}is-selected{% endif %}">Understanding Peer Review Reports and Statuses</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="rartr" data-pageid="peer-review"><a href="#rartr" class="{% if request.path == '/peer_review/#rartr' %}is-selected{% endif %}">Revising and Responding to Reviewers</a></li>
+                    </ul>
+                
+                    <li><a href="{% url 'find_article_reviewers' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'find_article_reviewers' %}is-selected{% endif %}">Finding Article Reviewers</a></li>
+                
+                    <ul class="subsection-nav-list">
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="tips-for-finding-referees"><a href="#prp" class="{% if request.path == '/find_article_reviewers/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="refc" data-pageid="tips-for-finding-referees"><a href="#refc" class="{% if request.path == '/find_article_reviewers/#refc' %}is-selected{% endif %}">Reviewer Criteria</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="hatfr" data-pageid="tips-for-finding-referees"><a href="#hatfr" class="{% if request.path == '/find_article_reviewers/#hatfr' %}is-selected{% endif %}">Hints and Tips for Finding Reviewers</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="dadsr" data-pageid="tips-for-finding-referees"><a href="#dadsr" class="{% if request.path == '/find_article_reviewers/#dadsr' %}is-selected{% endif %}">Dos and Don’ts for Suggesting Reviewers</a></li>
+                    </ul>
+                </ul>
+            </div>
+        </div>
+    </div>
+        <!-- Main Content -->
+        <div class="col-md-6 content">
+            <div class="main-content">
+                <div class="page-content" >
+                    <div class="t-h3 u-weight--md p-for-referees__title">Peer Review</div>
+
+                    <div class="heading4 section-text u-mt--2" id="prp">The Peer Review Process</div>
+                    <div class="heading10 section-text u-mt--2">
+                        Peer review of articles on F1000Research takes place after publication; once the article is published, expert reviewers are formally invited to review under our open and transparent peer review model. To improve the consistency of definitions and terminology in peer review, F1000Research uses the <a href="https://www.niso.org/publications/z39106-2023-peerreview" class="in-text-link" target="_blank">NISO standard terminology for peer review</a> to summarise our peer review process as:</div>
+                    <ul class="bullet-list heading10">
+                        <li class="standard-padding">Identity transparency: All identities visible</li>
+                        <li class="standard-padding">Reviewer interacts with: Editor, other reviewers, authors</li>
+                        <li class="standard-padding">Review information published: Review reports, submitted manuscript, reviewer identities</li>
+                        <li class="standard-padding">Post publication commenting: Open</li>
+                    </ul>
+                    <div class="heading10 section-text">
+                        More information is available on Peer review process for articles section of the <a href="/about" class="in-text-link">How it Works</a> page.</div>
+                    <div class="heading10 section-text">
+                        The peer review process for F1000Research is led by the authors, which means you are responsible for identifying appropriate experts from relevant fields. Before an article can be published, authors must suggest at least 5 reviewers who meet our reviewer criteria. These criteria and a guide to finding reviewers for your article can be found <a href="/for-authors/tips-for-finding-referees" class="in-text-link">Finding Article Reviewers page</a>.
+                    </div>
+                    <div class="heading10 section-text">
+                        To ensure balance and to facilitate the peer review process the editorial team may also suggest suitable reviewers where required.
+                    </div>
+                    <div class="heading10 section-text">
+                        If your study includes complex statistical analysis or new statistical methods, please ensure that at least one of your initial reviewer suggestions has a proven track record as a statistics expert, and be aware that we may ask you to suggest additional statistics experts as the peer review process progresses.
+                    </div>
+                    <div class="heading10 section-text">
+                        <strong>Authors should not approach reviewers about the peer review process independently, as this has the potential to influence and invalidate their review.</strong>
+                    </div>
+                  
+                    <div class="heading4 section-text u-mt--3" id="etr">The Editorial Team’s Role</div>
+                    <div class="heading10 section-text">
+                        The editorial team are here to support authors during the peer review process, and are responsible for a number of tasks:
+                    </div>
+                    <ul class="bullet-list heading10">
+                        <li class="standard-padding">ensuring the reviewer criteria are met;</li>
+                        <li class="standard-padding">acting as the intermediary between authors and reviewers;</li>
+                        <li class="standard-padding">contacting the reviewers;</li>
+                        <li class="standard-padding">ensuring all aspects of an article are reviewed;</li>
+                        <li class="standard-padding">checking the peer review reports before they are published.</li>
+                    </ul>
+                  
+                    <div class="heading4 section-text u-mt--3" id="uprr">Understanding Peer Review Reports and Statuses</div>
+                    <div class="heading10 section-text">
+                        On F1000Research peer review reports are published alongside your article with the names and affiliations of the reviewers. This allows for a transparent discussion of the strength and weaknesses of an article and lets you know exactly what issues, if any, the reviewers have identified. Each peer review report also contains answers to the reviewer questions tailored to each article type published on F1000Research. See our <a href="/for-referees/guidelines" class="in-text-link">Reviewer Guidelines</a> for more information on what to expect from reviews.
+                    </div>
+                    <div class="section-text u-mt u-center">
+                        <div class="u-hide@md u-block-center">
+                            <img src="static/images/Peer_Review_Guideline_Infographic_MOBILE.svg" alt="Peer Review Guideline Infographic" style="max-width: 100%;">
+                        </div>
+                        <div class="u-hide u-show@md u-left u-mb">
+                            <img src="static/images/Peer_Review_Guideline_Infographic.svg" alt="Peer Review Guideline Infographic">
+                        </div>
+                    </div>
+                    <div class="heading10 section-text">
+                        Peer reviewers will award your article one of 3 Approval statuses:
+                    </div>
+                    <ul class="bullet-list heading10">
+                        <li class="standard-padding"><strong>Approved:</strong> No or only minor changes are required. For original research, this means that the aims and research methods are adequate; results are presented accurately, and the conclusions are justified and supported by the presented data or supporting material. Reviewers may suggest small changes to improve the article or correct minor errors, but these changes will not affect the peer review status.</li>
+                        <li class="standard-padding"><strong>Approved with Reservations:</strong> The reviewer believes the article has academic merit, but has asked for a number of small changes to the article, or specific, sometimes more significant revisions. Reviewers should have made clear that the changes requested are necessary for an Approved status to be awarded.</li>
+                        <li class="standard-padding"><strong>Not Approved:</strong> The article in its current form has issues that seriously undermine the findings and conclusions. Crucial substantial revisions will be required for the paper to pass peer review. It is important to note that that a Not Approved status is not a rejection. It is possible to improve an article’s status from Not Approved to Approved upon publication of a new version.</li>
+                    </ul>
+                    <div class="heading10 section-text">
+                        An article is considered to have been sufficiently reviewed when it has received two peer review reports. If an article has not passed peer review at this stage authors will be strongly encouraged to revise their new paper and respond to their reviewers by publishing a new version. An article is considered to have passed peer review when at least two ‘Approved’ statuses, <strong>or</strong> one ‘Approved’ and two ‘Approved with Reservations’ have been awarded by reviewers.
+                    </div>
+                    <div class="heading10 section-text">
+                        Some articles will have more than two peer review reports. This is generally because more than two reviewers accepted the initial invitation to review the paper, or the paper required special expertise provided by a third reviewer.
+                    </div>
+                  
+                    <div class="heading4 section-text u-mt--3" id="rartr">Revising and Responding to Reviewers</div>
+                    <div class="heading10 section-text">
+                        We encourage authors to revise and respond to their reviewers after receiving two peer review reports. This includes revising your article to address questions or minor errors identified in reviews awarding Approved statuses.
+                    </div>
+                    <div class="heading10 section-text">
+                        When a new version is published the original reviewers are re-invited to review. Reviewers can then publish an updated report, taking the revisions into account. Reviewers are especially encouraged to re-review if they had originally given an ‘Approved with Reservations’ or ‘Not Approved’ status, as they are asked to assess whether the work has been sufficiently improved to achieve a better approval status.
+                    </div>
+                    <div class="heading10 section-text">
+                        Authors should also <strong>provide a direct point-by-point response</strong> to each reviewer when they submit the revised article version - the response should explain how each of the reviewers’ comments have been addressed in the revisions. This greatly assists the original reviewers when it comes to re-reviewing the article. It also signals to other potential reviewers that feedback is being taken into consideration, making it more likely that further reviewers will agree to review the article.
+                    </div>
+                    <div class="heading10 section-text">
+                        At this point reviewers may update the peer review status awarded to an article or if there are unresolved issues authors will be encouraged to revise again. All versions of the article, and all peer review reports, will remain published so that anyone may see the history of the article.
+                    </div>
+                    <div class="heading10 section-text">
+                        For more information about how to submit revised article versions, please see our <a href="/for-authors/article-guidelines-new-versions" class="in-text-link">Article Guidelines (New Versions)</a> page.
+                    </div>
+                    <!-- <div class="section-text u-mt u-center">
+                        <div class="u-hide@md u-block-center" style="max-width: 275px;">
+                                <div class="c-flow-chart c-flow-chart--mobile c-flow-chart--publishing">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 1034" class="c-flow-chart__svg" width="230" height="1034">
+                        <g>
+                            <path class="c-flow-chart__primary" d="M40.92,908.45c-2.06-1.72-4.08-3.53-6-5.4l1.4-1.43c1.88,1.83,3.86,3.61,5.88,5.3ZM30.7,898.71c-1.82-2-3.58-4-5.25-6.13L27,891.34c1.63,2.06,3.37,4.08,5.15,6Zm-8.88-11c-1.55-2.2-3-4.47-4.41-6.77l1.72-1c1.35,2.25,2.8,4.49,4.33,6.64Zm-7.38-12c-1.25-2.38-2.42-4.83-3.49-7.28l1.83-.8c1.05,2.41,2.2,4.81,3.43,7.14ZM8.69,862.8c-.93-2.52-1.77-5.1-2.51-7.68l1.92-.55c.72,2.53,1.55,5.07,2.47,7.53Zm-4-13.54c-.6-2.62-1.1-5.29-1.49-7.94l2-.3c.38,2.61.88,5.23,1.46,7.8Zm-2.22-14c-.24-2.67-.39-5.38-.44-8.06l2,0c.05,2.64.19,5.3.44,7.91Zm1.61-14-2-.07c.1-2.69.3-5.4.59-8.05l2,.22C4.36,816,4.17,818.63,4.07,821.27Zm1.4-13.79-2-.33c.45-2.64,1-5.3,1.63-7.9l2,.48C6.44,802.28,5.9,804.89,5.47,807.48ZM8.64,794l-1.91-.59c.78-2.55,1.67-5.12,2.65-7.62l1.86.73C10.28,789,9.41,791.49,8.64,794Zm4.92-13-1.82-.83c1.11-2.44,2.33-4.87,3.62-7.22l1.75,1C15.84,776.27,14.65,778.65,13.56,781.05Zm6.56-12.21-1.7-1.06c1.42-2.27,2.94-4.52,4.53-6.68l1.61,1.18C23,764.41,21.51,766.61,20.12,768.84Zm8.09-11.25-1.54-1.27c1.69-2.07,3.5-4.1,5.35-6l1.45,1.38C31.65,753.57,29.88,755.56,28.21,757.59Zm9.48-10.11L36.32,746c2-1.83,4-3.61,6.09-5.3l1.26,1.56C41.62,743.93,39.61,745.68,37.69,747.48Z"></path>
+                        </g>
+                        <g>
+                            <polygon class="c-flow-chart__primary" points="44.9 901.5 50.4 914.33 36.53 912.68 44.9 901.5"></polygon>
+                        </g>
+                        <path class="c-flow-chart__secondary" d="M108.9,884a60,60,0,1,0,60,60A60,60,0,0,0,108.9,884ZM128,954.68v8.81a3.51,3.51,0,0,1-3.51,3.5H94.4a3.5,3.5,0,0,1-3.5-3.5V934.17l12.32-12.32h17.54l-5.5,5.49h-9.84v9h-9v24.11a1,1,0,0,0,.55.9l-.14.15h19.88v0h4.8c.57,0,1-.46,1-1.34v-8.95l5.5-5.49Zm-18,2.45h-9.1V948l21.22-21.23,9.1,9.1ZM136.1,931l-2.91,2.91-9.09-9.1,2.9-2.9a3.07,3.07,0,0,1,4.3,0l4.8,4.8A3.06,3.06,0,0,1,136.1,931Z"></path>
+                        <polygon class="c-flow-chart__secondary" points="103.88 949.29 103.88 951.06 106.91 951.06 106.91 954.09 108.68 954.09 112.35 950.43 107.55 945.63 103.88 949.29"></polygon>
+                        <polygon class="c-flow-chart__arrow" points="108.9 868.5 116.4 855.96 110.44 855.96 110.44 827.5 107.35 827.5 107.35 855.96 101.4 855.96 108.9 868.5"></polygon>
+                        <path class="c-flow-chart__secondary" d="M108.9,650a60,60,0,1,0,60,60A60,60,0,0,0,108.9,650Zm-20,42a2,2,0,0,1,2-2h26a2,2,0,0,1,2,2v18a2,2,0,0,1-2,2h-20l-8,8Zm40,38-8-8h-22a2,2,0,0,1-2-2v-4h26V698h4a2,2,0,0,1,2,2Z"></path>
+                        <g>
+                            <path class="c-flow-chart__primary" d="M170.06,916.67,168.94,915c1.38-.92,2.75-1.9,4.09-2.9l1.2,1.6C172.86,914.73,171.46,915.73,170.06,916.67ZM179,910l-1.29-1.54c2-1.69,4-3.47,5.89-5.3l1.39,1.43C183.05,906.42,181,908.23,179,910Zm10.22-9.74-1.47-1.36c1.78-1.93,3.51-4,5.15-6l1.56,1.24C192.78,896.18,191,898.25,189.2,900.22Zm8.87-11-1.63-1.16c1.52-2.15,3-4.38,4.33-6.64l1.71,1C201.11,884.77,199.62,887,198.07,889.24Zm7.38-12-1.77-.94c1.23-2.32,2.39-4.73,3.43-7.14l1.84.8C207.88,872.38,206.7,874.82,205.45,877.2Zm5.75-12.9-1.87-.7c.91-2.46,1.74-5,2.47-7.53l1.92.55C213,859.2,212.13,861.79,211.2,864.3Zm4-13.54-1.95-.45c.58-2.56,1.07-5.18,1.46-7.79l2,.3C216.31,845.47,215.81,848.14,215.22,850.76Zm2.21-14-2-.19c.24-2.61.39-5.27.44-7.91l2,0C217.83,831.43,217.68,834.14,217.43,836.81Zm-1.61-14c-.09-2.63-.29-5.29-.57-7.9l2-.22c.3,2.66.5,5.37.59,8.05ZM214.43,809c-.44-2.59-1-5.2-1.6-7.75l1.94-.48c.64,2.6,1.19,5.26,1.63,7.9Zm-3.18-13.48c-.77-2.51-1.64-5-2.6-7.48l1.87-.73c1,2.5,1.86,5.06,2.64,7.62Zm-4.91-13c-1.09-2.4-2.29-4.78-3.56-7.08l1.76-1c1.29,2.35,2.51,4.78,3.62,7.22Zm-6.56-12.21c-1.4-2.23-2.89-4.43-4.45-6.56L197,762.6c1.58,2.16,3.1,4.41,4.52,6.68Zm-8.09-11.25c-1.68-2-3.45-4-5.26-5.93l1.45-1.38c1.84,1.94,3.65,4,5.35,6ZM182.21,749c-1.92-1.8-3.94-3.55-6-5.2l1.26-1.56c2.08,1.68,4.13,3.46,6.09,5.3Z"></path>
+                        </g>
+                        <g>
+                            <polygon class="c-flow-chart__primary" points="172.53 748.83 167.03 736 180.9 737.65 172.53 748.83"></polygon>
+                        </g>
+                        <polygon class="c-flow-chart__arrow" points="108.9 630.5 116.4 617.96 110.44 617.96 110.44 548.5 107.35 548.5 107.35 617.96 101.4 617.96 108.9 630.5"></polygon>
+                        <path class="c-flow-chart__primary" d="M144.9,373a60,60,0,1,0-72,0,60,60,0,1,0,72,0ZM90.56,305.17a2,2,0,0,1,2-2h3.83v43H92.56a2,2,0,0,1-2-2ZM108.9,358a15,15,0,1,1-15,15A15,15,0,0,1,108.9,358Zm-9.5,82H89.9V421h9.5Zm14.25,0h-9.5V402h9.5Zm14.25,0h-9.5V413.88h9.5Zm.66-95.83a2,2,0,0,1-2,2H97.89v-43H114v22.16l4.39-2.81,4.27,2.81V303.17h3.92a2,2,0,0,1,2,2Z"></path>
+                        <polygon class="c-flow-chart__primary" points="107.4 380.5 110.4 380.5 110.4 374.5 116.4 374.5 116.4 371.5 110.4 371.5 110.4 365.5 107.4 365.5 107.4 371.5 101.4 371.5 101.4 374.5 107.4 374.5 107.4 380.5"></polygon>
+                        <polygon class="c-flow-chart__arrow" points="108.9 249.5 116.4 236.96 110.44 236.96 110.44 167.5 107.35 167.5 107.35 236.96 101.4 236.96 108.9 249.5"></polygon>
+                        <path class="c-flow-chart__secondary" d="M108.9,0a60,60,0,1,0,60,60A60,60,0,0,0,108.9,0Zm-.24,80.47H90.28A3.42,3.42,0,0,1,86.9,77V48.14L98.82,36h20.56a3.43,3.43,0,0,1,3.39,3.45V56.89l-5.32-4.55V42.73c0-.87-.44-1.32-1-1.32H100.94v8.9H92.21V74.05a1,1,0,0,0,.53.89l-.14.14h16.07Zm14-9.59V84h-11V70.88h-9l14.47-14.83,14.57,14.83Z"></path>
+                                        <text class="c-flow-chart__label" x="108" y="146.5">SUBMISSION</text>
+                            <text class="c-flow-chart__label" x="108" y="506.5">PUBLICATION &amp;<tspan x="108" dy="1.5em">DATA DEPOSITION</tspan></text>
+                            <text class="c-flow-chart__label" x="108" y="796.5">OPEN PEER REVIEW &amp;<tspan x="108" dy="1.5em">USER COMMENTING</tspan></text>
+                            <text class="c-flow-chart__label" x="108" y="1031.5">ARTICLE REVISION</text>
+                                </svg>
+                  </div>
+                        </div> -->
+                        <div class="u-hide u-show@md u-left u-mb">
+                            <div class="o-layout">
+                                <!-- SVG Diagram -->
+                                <div class="o-layout__item c-flow-chart--small">
+                                    <div class="c-flow-chart c-flow-chart--desktop c-flow-chart--publishing">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 827 217.36" class="c-flow-chart__svg" preserveAspectRatio="xMidYMid meet">
+                                            <circle class="c-flow-chart__filler" cx="60" cy="109" r="50"></circle>
+                                            <circle class="c-flow-chart__filler" cx="290" cy="70" r="50"></circle>
+                                            <circle class="c-flow-chart__filler" cx="290" cy="160" r="50"></circle>
+                                            <circle class="c-flow-chart__filler" cx="500" cy="109" r="50"></circle>
+                                            <circle class="c-flow-chart__filler" cx="760" cy="109" r="50"></circle>
+                                            <path class="c-flow-chart__primary" d="M636.75,217.36l0-2c2.64-.05,5.3-.2,7.91-.44l.19,2C642.14,217.16,639.43,217.31,636.75,217.36Zm-6-.06c-2.68-.09-5.39-.29-8.05-.58l.22-2c2.61.29,5.27.48,7.9.58Zm20.12-1.11-.3-2c2.61-.39,5.23-.88,7.79-1.46l.45,1.95C656.14,215.29,653.47,215.79,650.82,216.19Zm-34.17-.31c-2.64-.44-5.3-1-7.9-1.63l.48-1.94c2.55.63,5.16,1.17,7.75,1.6Zm48-2.68-.55-1.92c2.53-.73,5.07-1.56,7.53-2.47l.7,1.88C669.79,211.61,667.2,212.46,664.62,213.2Zm-61.71-.55c-2.56-.79-5.12-1.68-7.62-2.65l.73-1.87c2.45,1,5,1.83,7.48,2.6Zm75-4.22-.8-1.84c2.41-1,4.82-2.2,7.14-3.43l.94,1.77C682.82,206.18,680.38,207.36,677.92,208.43Zm-88.2-.79c-2.44-1.11-4.87-2.33-7.22-3.62l1-1.75c2.3,1.26,4.68,2.46,7.08,3.55ZM690.47,202l-1-1.71c2.26-1.35,4.49-2.81,6.64-4.33l1.16,1.63C695,199.1,692.77,200.59,690.47,202Zm-113.19-1c-2.27-1.41-4.52-2.94-6.68-4.52l1.18-1.62c2.13,1.56,4.33,3.06,6.56,4.45Zm124.8-7-1.24-1.56c2.06-1.64,4.09-3.37,6-5.15l1.36,1.47C706.25,190.49,704.18,192.26,702.08,193.92Zm-136.26-1.21c-2.07-1.7-4.1-3.51-6-5.35l1.38-1.45c1.9,1.82,3.9,3.58,5.93,5.26Zm146.73-8.26-1.43-1.39c1.83-1.89,3.61-3.87,5.3-5.88l1.54,1.28C716.23,180.52,714.42,182.53,712.55,184.45Zm-157-1.39c-1.84-2-3.62-4-5.3-6.09l1.56-1.26c1.65,2,3.4,4.06,5.2,6Z"></path>
+                                            <polygon class="c-flow-chart__primary" points="711 174.48 723.83 168.98 722.18 182.84 711 174.48"></polygon>
+                                            <polygon class="c-flow-chart__secondary" points="761.99 114.27 761.99 116.04 765.02 116.04 765.02 119.07 766.79 119.07 770.45 115.41 765.65 110.61 761.99 114.27"></polygon>
+                                            <path class="c-flow-chart__secondary" d="M767,49a60,60,0,1,0,60,60A60,60,0,0,0,767,49Zm19.1,70.68v8.81a3.51,3.51,0,0,1-3.5,3.51H752.5a3.51,3.51,0,0,1-3.5-3.51V99.15l12.33-12.32h17.53l-5.49,5.49h-9.84v9h-9v24.11a1,1,0,0,0,.55.9l-.15.15h19.88v0h4.81c.56,0,1-.46,1-1.34v-9l5.5-5.49Zm-18.05,2.45H759V113l21.23-21.23,9.09,9.1ZM794.2,96l-2.91,2.91-9.09-9.1,2.9-2.9a3.07,3.07,0,0,1,4.3,0l4.8,4.8A3.06,3.06,0,0,1,794.2,96Z"></path>
+                                            <polygon class="c-flow-chart__arrow" points="678 109.48 665.46 101.98 665.46 107.93 596 107.93 596 111.03 665.46 111.03 665.46 116.98 678 109.48"></polygon>
+                                            <path class="c-flow-chart__secondary" d="M507,49a60,60,0,1,0,60,60A60,60,0,0,0,507,49ZM487,91a2,2,0,0,1,2-2h26a2,2,0,0,1,2,2v18a2,2,0,0,1-2,2H495l-8,8Zm40,38-8-8H497a2,2,0,0,1-2-2v-4h26V97h4a2,2,0,0,1,2,2Z"></path>
+                                            <path class="c-flow-chart__primary" d="M723,48.94c-.92-1.37-1.9-2.75-2.9-4.1l1.6-1.19c1,1.37,2,2.77,3,4.17ZM551.78,41.65l-1.56-1.26c1.69-2.08,3.47-4.13,5.3-6.09L557,35.67C555.18,37.59,553.43,39.6,551.78,41.65Zm164.64-1.47c-1.69-2-3.47-4-5.3-5.88l1.43-1.39c1.87,1.92,3.68,3.93,5.41,6ZM561.16,31.45,559.78,30c1.94-1.85,4-3.65,6-5.35l1.27,1.54C565.06,27.86,563.07,29.63,561.16,31.45Zm145.7-1.3c-1.93-1.78-4-3.52-6-5.15l1.24-1.57c2.1,1.67,4.17,3.43,6.14,5.25ZM571.78,22.54l-1.18-1.61c2.16-1.58,4.41-3.11,6.68-4.53l1.06,1.7C576.11,19.49,573.91,21,571.78,22.54Zm124.3-1.1c-2.15-1.52-4.38-3-6.64-4.33l1-1.72c2.3,1.38,4.57,2.86,6.77,4.41ZM583.47,15.09l-1-1.75c2.35-1.29,4.78-2.51,7.22-3.62l.83,1.82C588.15,12.63,585.77,13.83,583.47,15.09Zm100.79-.9c-2.33-1.23-4.73-2.38-7.14-3.43l.8-1.83c2.45,1.07,4.9,2.24,7.28,3.49ZM596,9.22l-.73-1.86c2.5-1,5.07-1.87,7.62-2.65l.59,1.92C601,7.39,598.47,8.27,596,9.22Zm75.58-.67c-2.46-.91-5-1.74-7.53-2.47l.55-1.92c2.58.74,5.16,1.58,7.68,2.51Zm-62.37-3.5-.48-1.95c2.6-.63,5.26-1.18,7.9-1.62l.33,2C614.39,3.88,611.78,4.42,609.23,5.05Zm49.08-.44c-2.56-.58-5.18-1.07-7.79-1.46l.3-2c2.65.4,5.32.9,7.94,1.49Zm-35.44-2-.22-2C625.3.35,628,.15,630.7.05l.07,2C628.13,2.15,625.47,2.34,622.87,2.63Zm21.75-.19c-2.61-.24-5.27-.39-7.91-.44l0-2c2.68.05,5.39.2,8.06.45Z"></path>
+                                            <polygon class="c-flow-chart__primary" points="556.83 45.34 544 50.84 545.65 36.98 556.83 45.34"></polygon>
+                                            <polygon class="c-flow-chart__arrow" points="436 109.48 423.46 101.98 423.46 107.93 354 107.93 354 111.03 423.46 111.03 423.46 116.98 436 109.48"></polygon>
+                                            <polygon class="c-flow-chart__primary" points="292.5 116.48 295.5 116.48 295.5 110.48 301.5 110.48 301.5 107.48 295.5 107.48 295.5 101.48 292.5 101.48 292.5 107.48 286.5 107.48 286.5 110.48 292.5 110.48 292.5 116.48"></polygon>
+                                            <path class="c-flow-chart__primary" d="M330,109a60,60,0,1,0-72,0,60,60,0,1,0,72,0ZM275.67,41.15a2,2,0,0,1,2-2h3.83v43h-3.83a2,2,0,0,1-2-2ZM294,94a15,15,0,1,1-15,15A15,15,0,0,1,294,94Zm-9.5,82H275V157h9.5Zm14.25,0h-9.5V138h9.5ZM313,176h-9.5V149.86H313Zm.67-95.83a2,2,0,0,1-2,2H283v-43h16.08V61.31l4.4-2.81,4.27,2.81V39.15h3.92a2,2,0,0,1,2,2Z"></path>
+                                            <polygon class="c-flow-chart__arrow" points="218 109.48 205.46 101.98 205.46 107.93 136 107.93 136 111.03 205.46 111.03 205.46 116.98 218 109.48"></polygon>
+                                            <path class="c-flow-chart__secondary" d="M60,49a60,60,0,1,0,60,60A60,60,0,0,0,60,49Zm-.23,80.47H41.39A3.43,3.43,0,0,1,38,126V97.12L49.92,85H70.49a3.42,3.42,0,0,1,3.38,3.45v17.44l-5.31-4.54V91.72c0-.88-.44-1.33-1-1.33H52v8.9H43.31V123a1,1,0,0,0,.53.89l-.13.14H59.77Zm14-9.59V133h-11V119.86h-9L68.34,105l14.57,14.83Z"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                                <!-- Text Labels -->
+                                <!-- <div class="o-layout__item u-mb"> -->
+                                    <div class="o-grid">
+                                        <div class="o-grid__item u-1/4">
+                                            <p class="c-flow-chart__text">Article Submission</p>
+                                        </div>
+                                        <div class="o-grid__item u-1/4">
+                                            <p class="c-flow-chart__text">Publication &
+                                                Data Deposition</p>
+                                        </div>
+                                        <div class="o-grid__item u-1/4">
+                                            <p class="c-flow-chart__text">  Open Peer Review
+                                                & User Commenting</p>
+                                        </div>
+                                        <div class="o-grid__item u-1/4">
+                                            <p class="c-flow-chart__text">Article Revision</p>
+                                        </div>
+                                    </div>
+                                <!-- </div> -->
+                            </div>
+                        </div>
+                    </div>            
+        </div>
+    </div>
+</div>
+        <!-- Sidebar Right -->
+        <div class="col-md-2">
+            <div class="site-nav u-hide u-show--ib@md">
+                <div class="site-nav-heading heading5 align-right">
+                    About F1000Research
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'how_it_works' %}" class="sidebar-link" title="Open the How it Works page.">How it Works</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'reviewers' %}" class="sidebar-link" title="Open the Reviewer Guidelines page.">For Reviewers</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'editors' %}" class="sidebar-link" title="Open the advisors page.">Our Advisors</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'policies' %}" class="sidebar-link" title="Open the policies page.">Policies</a>
+                </div>
+                {% comment %} <div class="site-nav-option">
+                    <a href="/glossary" class="sidebar-link" title="Open the glossary page.">Glossary</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="/faqs" class="sidebar-link" title="Open the FAQs page.">FAQs</a>
+                </div> {% endcomment %}
+                <div class="site-nav-option">
+                    <a href="{% url 'contact' %}" class="sidebar-link" title="Open the contact page.">Contact</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+

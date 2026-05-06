@@ -1,0 +1,669 @@
+{% extends 'index.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="static/css/about.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 my-4 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <!-- <img src="{% static "images/background img.jpg" %}" alt="Books" class="img-fluid mb-4"> -->
+        <h1 class="display-4 text-white animated slideInDown mb-4">For Reviewers</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'index' %}">Home</a></li>
+                <li class="breadcrumb-item text-primary"><a href="{% url 'reviewers' %}">For Reviewers</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page"> Guidelines</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<div class="container p-for-referees__content">
+    <div class="row">
+        <div class="sidebar">
+        <!-- Sidebar Left -->
+        <div class="col-md-3">
+            <div class="sidebar section-nav heading11 js-sticky-nav">
+                <ul class="section-nav-list">
+                    <li>
+                        <a href="/for-referees/guidelines" class="sidebar-navigation-link is-selected">
+                            Reviewer Guidelines
+                        </a>
+                        <ul class="subsection-nav-list parent-is-selected">
+                            <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prm">
+                                <a href="#prm">Peer review model</a>
+                            </li>
+                            <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="sae">
+                                <a href="#sae">Scope &amp; article eligibility</a>
+                            </li>
+                            <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="rel">
+                                <a href="#rel">Reviewer eligibility</a>
+                            </li>
+                            <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="con">
+                                <a href="#con">Peer reviewer code of conduct</a>
+                            </li>
+                            <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="gfr">
+                                <a href="#gfr">Guidelines for reviewing</a>
+                            </li>
+                            <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="hts">
+                                <a href="#hts">How to submit</a>
+                            </li>
+                            <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp">
+                                <a href="#prp">The peer-review process</a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="{% url 'peer_reviewing_tips' %}" class="sidebar-navigation-link">
+                            Peer Reviewing Tips
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'incentives' %}" class="sidebar-navigation-link">
+                            Benefits for Reviewers
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+        <!-- Main Content -->
+        <div class="col-md-8 content">
+            <div class="main-content">
+                <div class="page-content" >
+                    <h1 class="u-sr-only">Reviewer Guidelines</h1>
+        <div class="heading4 section-text u-mt--2" id="prm">
+            F1000Research’s peer review model
+        </div>
+        <div class="heading10 section-text">
+            Peer review of articles on F1000Research takes place after publication; once the article is published, expert reviewers are formally invited to review under our open and transparent peer review model. To improve the consistency of definitions and terminology in peer review, F1000Research uses the <a href="https://www.niso.org/publications/z39106-2023-peerreview" class="in-text-link" target="_blank">NISO standard terminology for peer review</a> to summarise our peer review process as:</div>
+        <ul class="bullet-list heading10">
+            <li class="standard-padding">Identity transparency: All identities visible</li>
+            <li class="standard-padding">Reviewer interacts with: Editor, other reviewers, authors</li>
+            <li class="standard-padding">Review information published: Review reports, submitted manuscript, reviewer identities</li>
+            <li class="standard-padding">Post publication commenting: Open</li>
+        </ul>
+        <div class="heading10 section-text">
+            More information is available on Peer review process for articles section of the <a href="/about" class="in-text-link">How it Works</a> page.</div>
+        <div class="heading10 section-text">
+            Peer review reports are published alongside the reviewers’ full names and affiliations, and remain attached to the article, including if it is indexed with sites such as PubMed and Scopus. Your report will be published, citable, and have a DOI. Peer review directly determines whether an article will be indexed, via the approval status that reviewers select when reviewing the article.
+        </div>
+        <div class="heading10 section-text">
+            We are very appreciative of the work our reviewers do for us, and believe it is important for them to be rewarded for the time and effort they spend assessing papers, as peer review is an invaluable contribution to the scientific community. We provide Benefits for Reviewers as a thank you for their work.
+        </div>
+        <div class="heading10 section-text">
+            If you’ve been invited to review an article and would like more information on our model, please visit our <a href="/about" class="in-text-link">How it Works</a> page. Alternatively, please use the menu to the left for more detailed information on the peer review process.
+        </div>
+        <div class="section-text u-mt u-center">
+            
+            <div class="u-hide u-show@md u-left u-mb">
+                <div class="o-layout">
+                    <div class="o-layout__item c-flow-chart--small">
+                             <div class="c-flow-chart c-flow-chart--desktop c-flow-chart--publishing">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 827 217.36" class="c-flow-chart__svg" preserveAspectRatio="xMidYMid meet">
+    <circle class="c-flow-chart__filler" cx="60" cy="109" r="50"></circle>
+    <circle class="c-flow-chart__filler" cx="290" cy="70" r="50"></circle>
+    <circle class="c-flow-chart__filler" cx="290" cy="160" r="50"></circle>
+    <circle class="c-flow-chart__filler" cx="500" cy="109" r="50"></circle>
+    <circle class="c-flow-chart__filler" cx="760" cy="109" r="50"></circle>
+    <path class="c-flow-chart__primary" d="M636.75,217.36l0-2c2.64-.05,5.3-.2,7.91-.44l.19,2C642.14,217.16,639.43,217.31,636.75,217.36Zm-6-.06c-2.68-.09-5.39-.29-8.05-.58l.22-2c2.61.29,5.27.48,7.9.58Zm20.12-1.11-.3-2c2.61-.39,5.23-.88,7.79-1.46l.45,1.95C656.14,215.29,653.47,215.79,650.82,216.19Zm-34.17-.31c-2.64-.44-5.3-1-7.9-1.63l.48-1.94c2.55.63,5.16,1.17,7.75,1.6Zm48-2.68-.55-1.92c2.53-.73,5.07-1.56,7.53-2.47l.7,1.88C669.79,211.61,667.2,212.46,664.62,213.2Zm-61.71-.55c-2.56-.79-5.12-1.68-7.62-2.65l.73-1.87c2.45,1,5,1.83,7.48,2.6Zm75-4.22-.8-1.84c2.41-1,4.82-2.2,7.14-3.43l.94,1.77C682.82,206.18,680.38,207.36,677.92,208.43Zm-88.2-.79c-2.44-1.11-4.87-2.33-7.22-3.62l1-1.75c2.3,1.26,4.68,2.46,7.08,3.55ZM690.47,202l-1-1.71c2.26-1.35,4.49-2.81,6.64-4.33l1.16,1.63C695,199.1,692.77,200.59,690.47,202Zm-113.19-1c-2.27-1.41-4.52-2.94-6.68-4.52l1.18-1.62c2.13,1.56,4.33,3.06,6.56,4.45Zm124.8-7-1.24-1.56c2.06-1.64,4.09-3.37,6-5.15l1.36,1.47C706.25,190.49,704.18,192.26,702.08,193.92Zm-136.26-1.21c-2.07-1.7-4.1-3.51-6-5.35l1.38-1.45c1.9,1.82,3.9,3.58,5.93,5.26Zm146.73-8.26-1.43-1.39c1.83-1.89,3.61-3.87,5.3-5.88l1.54,1.28C716.23,180.52,714.42,182.53,712.55,184.45Zm-157-1.39c-1.84-2-3.62-4-5.3-6.09l1.56-1.26c1.65,2,3.4,4.06,5.2,6Z"></path>
+    <polygon class="c-flow-chart__primary" points="711 174.48 723.83 168.98 722.18 182.84 711 174.48"></polygon>
+    <polygon class="c-flow-chart__secondary" points="761.99 114.27 761.99 116.04 765.02 116.04 765.02 119.07 766.79 119.07 770.45 115.41 765.65 110.61 761.99 114.27"></polygon>
+    <path class="c-flow-chart__secondary" d="M767,49a60,60,0,1,0,60,60A60,60,0,0,0,767,49Zm19.1,70.68v8.81a3.51,3.51,0,0,1-3.5,3.51H752.5a3.51,3.51,0,0,1-3.5-3.51V99.15l12.33-12.32h17.53l-5.49,5.49h-9.84v9h-9v24.11a1,1,0,0,0,.55.9l-.15.15h19.88v0h4.81c.56,0,1-.46,1-1.34v-9l5.5-5.49Zm-18.05,2.45H759V113l21.23-21.23,9.09,9.1ZM794.2,96l-2.91,2.91-9.09-9.1,2.9-2.9a3.07,3.07,0,0,1,4.3,0l4.8,4.8A3.06,3.06,0,0,1,794.2,96Z"></path>
+    <polygon class="c-flow-chart__arrow" points="678 109.48 665.46 101.98 665.46 107.93 596 107.93 596 111.03 665.46 111.03 665.46 116.98 678 109.48"></polygon>
+    <path class="c-flow-chart__secondary" d="M507,49a60,60,0,1,0,60,60A60,60,0,0,0,507,49ZM487,91a2,2,0,0,1,2-2h26a2,2,0,0,1,2,2v18a2,2,0,0,1-2,2H495l-8,8Zm40,38-8-8H497a2,2,0,0,1-2-2v-4h26V97h4a2,2,0,0,1,2,2Z"></path>
+    <path class="c-flow-chart__primary" d="M723,48.94c-.92-1.37-1.9-2.75-2.9-4.1l1.6-1.19c1,1.37,2,2.77,3,4.17ZM551.78,41.65l-1.56-1.26c1.69-2.08,3.47-4.13,5.3-6.09L557,35.67C555.18,37.59,553.43,39.6,551.78,41.65Zm164.64-1.47c-1.69-2-3.47-4-5.3-5.88l1.43-1.39c1.87,1.92,3.68,3.93,5.41,6ZM561.16,31.45,559.78,30c1.94-1.85,4-3.65,6-5.35l1.27,1.54C565.06,27.86,563.07,29.63,561.16,31.45Zm145.7-1.3c-1.93-1.78-4-3.52-6-5.15l1.24-1.57c2.1,1.67,4.17,3.43,6.14,5.25ZM571.78,22.54l-1.18-1.61c2.16-1.58,4.41-3.11,6.68-4.53l1.06,1.7C576.11,19.49,573.91,21,571.78,22.54Zm124.3-1.1c-2.15-1.52-4.38-3-6.64-4.33l1-1.72c2.3,1.38,4.57,2.86,6.77,4.41ZM583.47,15.09l-1-1.75c2.35-1.29,4.78-2.51,7.22-3.62l.83,1.82C588.15,12.63,585.77,13.83,583.47,15.09Zm100.79-.9c-2.33-1.23-4.73-2.38-7.14-3.43l.8-1.83c2.45,1.07,4.9,2.24,7.28,3.49ZM596,9.22l-.73-1.86c2.5-1,5.07-1.87,7.62-2.65l.59,1.92C601,7.39,598.47,8.27,596,9.22Zm75.58-.67c-2.46-.91-5-1.74-7.53-2.47l.55-1.92c2.58.74,5.16,1.58,7.68,2.51Zm-62.37-3.5-.48-1.95c2.6-.63,5.26-1.18,7.9-1.62l.33,2C614.39,3.88,611.78,4.42,609.23,5.05Zm49.08-.44c-2.56-.58-5.18-1.07-7.79-1.46l.3-2c2.65.4,5.32.9,7.94,1.49Zm-35.44-2-.22-2C625.3.35,628,.15,630.7.05l.07,2C628.13,2.15,625.47,2.34,622.87,2.63Zm21.75-.19c-2.61-.24-5.27-.39-7.91-.44l0-2c2.68.05,5.39.2,8.06.45Z"></path>
+    <polygon class="c-flow-chart__primary" points="556.83 45.34 544 50.84 545.65 36.98 556.83 45.34"></polygon>
+    <polygon class="c-flow-chart__arrow" points="436 109.48 423.46 101.98 423.46 107.93 354 107.93 354 111.03 423.46 111.03 423.46 116.98 436 109.48"></polygon>
+    <polygon class="c-flow-chart__primary" points="292.5 116.48 295.5 116.48 295.5 110.48 301.5 110.48 301.5 107.48 295.5 107.48 295.5 101.48 292.5 101.48 292.5 107.48 286.5 107.48 286.5 110.48 292.5 110.48 292.5 116.48"></polygon>
+    <path class="c-flow-chart__primary" d="M330,109a60,60,0,1,0-72,0,60,60,0,1,0,72,0ZM275.67,41.15a2,2,0,0,1,2-2h3.83v43h-3.83a2,2,0,0,1-2-2ZM294,94a15,15,0,1,1-15,15A15,15,0,0,1,294,94Zm-9.5,82H275V157h9.5Zm14.25,0h-9.5V138h9.5ZM313,176h-9.5V149.86H313Zm.67-95.83a2,2,0,0,1-2,2H283v-43h16.08V61.31l4.4-2.81,4.27,2.81V39.15h3.92a2,2,0,0,1,2,2Z"></path>
+    <polygon class="c-flow-chart__arrow" points="218 109.48 205.46 101.98 205.46 107.93 136 107.93 136 111.03 205.46 111.03 205.46 116.98 218 109.48"></polygon>
+    <path class="c-flow-chart__secondary" d="M60,49a60,60,0,1,0,60,60A60,60,0,0,0,60,49Zm-.23,80.47H41.39A3.43,3.43,0,0,1,38,126V97.12L49.92,85H70.49a3.42,3.42,0,0,1,3.38,3.45v17.44l-5.31-4.54V91.72c0-.88-.44-1.33-1-1.33H52v8.9H43.31V123a1,1,0,0,0,.53.89l-.13.14H59.77Zm14-9.59V133h-11V119.86h-9L68.34,105l14.57,14.83Z"></path>
+</svg>
+</div>
+</div>
+
+<div class="o-layout__item u-mb">
+    <div class="o-grid">
+        <div class="o-grid__item u-1/5">
+            <p class="c-flow-chart__text">Article Submission</p>
+        </div>
+        <div class="o-grid__item u-1/5">
+            <p class="c-flow-chart__text">Publication &
+                Data Deposition</p>
+        </div>
+        <div class="o-grid__item u-1/5">
+            <p class="c-flow-chart__text">  Open Peer Review
+                & User Commenting</p>
+        </div>
+        <div class="o-grid__item u-1/5">
+            <p class="c-flow-chart__text">Article Revision</p>
+        </div>
+    </div>
+</div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="heading4 section-text u-mt--3" id="sae">
+            Scope and article eligibility
+        </div>
+        <div class="heading10 section-text">
+            F1000Research publishes research articles within the exact sciences, life sciences, medicine, social sciences, and humanities, without editorial bias, including papers reporting single findings, replications studies, and null results or negative findings. Reviewers are asked to assess the scientific validity of the article, rather than the novelty or interest levels. All articles and peer review reports are Open Access and published under a CC-BY license. F1000Research also has an Open Data policy: articles discussing original results must make available the underlying source data alongside, and the details of any software used to process them.
+        </div>
+        <div class="heading10 section-text">
+            Our formal invited open peer-review process occurs <strong>after</strong> the article is published. Before publication, articles undergo checks by the in-house editorial team to ensure they meet our basic criteria. Our pre-publication checks include:
+        </div>
+        <ul class="bullet-list heading10">
+            <li class="standard-padding"><a href="/about/policies#publicationcriteria" class="in-text-link">Eligibility to publish</a> - authors must be active researchers (scientists, scholars or clinicians) and the research must have been carried out at a recognised institution.</li>
+            <li class="standard-padding">Article types - articles are checked whether they meet the criteria and format of <a href="/for-authors/article-guidelines" class="in-text-link">specific article types</a>.</li>
+            <li class="standard-padding">Readability - as we do not copy edit articles, the standard of language and readability must be sufficient for readers to be able to follow the article.</li>
+            <li class="standard-padding">Plagiarism - articles are checked for plagiarism before publication.</li>
+            <li class="standard-padding">Methods section - we check that details of methods and resources are provided, so the work can be assessed (we will ask you as an expert reviewer to comment whether more information would be required for others to reproduce the work).</li>
+            <li class="standard-padding">Policies - we check that articles publishing research involving humans or animals adhere to our <a href="/about/policies#ethpol" class="in-text-link">ethical policies</a>.</li>
+            <li class="standard-padding">Data - we check that the <a href="/for-authors/data-guidelines" class="in-text-link">source data</a> underlying the results are made openly available (we will ask you as an expert reviewer to comment whether the source data are appropriate for others to reproduce the work).</li>
+        </ul>
+
+        <div class="heading4 section-text u-mt--3" id="rel">
+            Reviewer eligibility
+        </div>
+        <div class="heading10 section-text">
+            Reviewers are chosen using our <a href="/for-authors/tips-for-finding-referees" class="in-text-link">reviewer criteria</a>, ensuring that the people invited are experts in their field of research. If a paper includes statistical analysis or new statistical methods, reviewers are also selected based on their knowledge of these fields.
+        </div>
+        <div class="heading10 section-text">
+            If you have a potential <a href="https://f1000research.s3.amazonaws.com/resources/F1000Research-Reviewer-Competing-Interests.pdf" target="_blank" class="in-text-link">competing interest</a> please contact us before you begin to write the review, so that we can confirm you are eligible. When you submit your report, we also ask that you declare any competing interests so that they can be displayed alongside your review when published.
+        </div>
+
+        <div class="heading4 section-text u-mt--3" id="con">
+            Peer reviewer code of conduct
+        </div>
+        <div class="heading10 section-text">
+            The peer review process is a vital component of scholarly publishing. To help ensure that peer review at F1000Research is constructive and beneficial to authors, readers and other reviewers, we ask that reviewers:
+        </div>
+        <ul class="bullet-list heading10">
+            <li class="standard-padding"><strong>Read the article fully - </strong>please read the full text of the article and view all associated figures, tables and data;</li>
+            <li class="standard-padding"><strong>Be thorough - </strong>a peer review report should discuss the article in full as well as individual points, and should demonstrate your understanding of the article;</li>
+            <li class="standard-padding"><strong>Be specific - </strong>your comments should contain as much detail as possible, with references where appropriate, so the authors are able to fully address the issue;</li>
+            <li class="standard-padding"><strong>Be constructive in your criticism - </strong>do not hesitate to include any concerns or criticisms you may have in your review, however, please do so in a constructive and respectful manner;</li>
+            <li class="standard-padding"><strong>Avoid derogatory comments or tone - </strong>review as you wish to be reviewed and ensure that your comments focus on the scientific content of the article in question rather than the authors themselves.</li>
+            <li class="standard-padding"><strong>Be objective and impartial - </strong>please focus your review on the academic content of the article itself. Avoid being influenced by your own personal opinions of either the article or the authors or the opinions they might express.</li>
+        </ul>
+        <div class="heading10 section-text">
+            We would also recommend that reviewers familiarise themselves with the Committee On Publication Ethics’ (COPE) <a href="https://publicationethics.org/files/Peer review guidelines.pdf" target="_blank" class="in-text-link">ethical guidelines for peer reviewers</a>.  If the editorial team are concerned that a review does not meet the standards above, we will contact the reviewer before publication of their peer review report.
+        </div>
+
+        <div class="heading4 section-text u-mt--3" id="gfr">
+            Guidelines for reviewing
+        </div>
+        <div class="heading10 section-text">
+            When you agree to review an article published by F1000Research you will receive an email with a link to the article, a proposed deadline, and information on <a href="#hts" class="in-text-link">how to submit your report</a>. You should also <a href="/register" class="in-text-link">register</a> an account with us at this stage. If you already have an account with us the request will also appear in your My pages.
+        </div>
+        <div class="heading10 u-mt--3 bold">
+            Approval status
+        </div>
+        <div class="heading10 section-text">
+            We ask reviewers to choose an approval status, which both helps directly determine whether an article is indexed with sites such as PubMed and Scopus, and provides readers with an at-a-glance view of your thoughts on the article. The rating should be based on whether the reported findings or analyses are correct and valid, not on the novelty or importance of an article.
+        </div>
+        <div class="heading10 section-text">
+            The approval statuses to choose from are:
+            <ul class="bullet-list heading10">
+                <li class="standard-padding"><strong>Approved: </strong>No or only minor changes are required. This means that the aims and research methods are adequate; results are presented accurately; and the conclusions are justified and supported by the data or supporting material.</li>
+                <li class="standard-padding"><strong>Approved with Reservations:</strong> The reviewer believes the paper has academic merit, but has asked for a number of small changes to the article, or specific, sometimes more significant revisions.</li>
+                <li class="standard-padding"><strong>Not Approved: </strong>The article has fundamental flaws that seriously undermine the findings and conclusions. It requires crucial substantial revisions for it to become academically valid.</li>
+            </ul>
+        </div>
+        <div class="heading10 u-mt--3 bold">
+            Writing the review
+        </div>
+        <div class="heading10 section-text">
+            We also ask reviewers for a report which reflects their assessment of the article, including any constructive criticisms they may have and suggestions for improvement.
+        </div>
+        <div class="heading10 section-text">
+            All peer review reports on F1000Research are published alongside the reviewer’s full name and affiliation. For the benefit of the authors, readers, and other reviewers we ask that reports meet the following standards:
+        </div>
+        <ul>
+            <li class="standard-padding">Reviews should be understandable and well-written - the editorial team will be in touch if we need further clarification or detail.</li>
+            <li class="standard-padding">Reviews should be detailed offering a summary of the article under review as well as an assessment of its quality.</li>
+            <li class="standard-padding">Reviews should <strong>not</strong> be based on novelty but on the quality of the article under review. Each article type has its own guidelines for review to help with this assessment.</li>
+            <li class="standard-padding">Reviews should be structured, constructive, and offer clear points for authors to address. Our editorial team <a href="https://blog.f1000.com/2019/10/04/structure-structure-structure/?_ga=910148448.1722511396" target="_blank" class="in-text-link">blog</a> provides advice on how you can structure a review.</li>
+            <li class="standard-padding">Requests for citations of other articles should be justified and reviewers should explicitly state their reasoning when asking authors to cite their own work.</li>
+        </ul>
+        <div class="heading10 section-text">
+            <strong>Please note that if reviews do not meet the standards above the editorial team may contact you for further confirmation of clarification.</strong>
+        </div>
+        <div class="heading10 section-text">
+            For specific tips on how to write a peer review report for F1000Research, or for examples of peer review reports we’ve published, please visit <a href="/for-referees/peer-reviewing-tips" class="in-text-link">Examples and tips for writing peer review reports</a>. Reviewers should alert the peer review team (<a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link">research@f1000.com</a>) if they wish to make an allegation of publication or research misconduct, e.g. plagiarism or image manipulation, about an article they are reviewing.
+        </div>
+        <div class="heading10 section-text">
+            Reviewers who have any potential conflict of interest that would not disqualify them from reviewing should indicate this when submitting their review - competing interest declarations will be published alongside their review.
+        </div>
+
+        <div class="heading10 u-mt--3 bold" id="rar">
+            Guidelines for reviewing specific article types
+        </div>
+        <div class="heading10 section-text u-mb--2">
+            F1000Research asks reviewers a set of questions tailored to each article type, as different article types may require a different focus. Click on the article types below to see the questions.
+        </div>
+        <!-- HERE IS THE ACCORDION STYLE QUESTIONS -->
+        
+        <div class="accordion" id="accordionExample">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading1">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        Research Article
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="heading1" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Is the work clearly and accurately presented and does it cite the current literature?</li>
+                            <li class="heading10 u-mb--1">Is the study design appropriate and does the work have academic merit?</li>
+                            <li class="heading10 u-mb--1">Are sufficient details of methods and analysis provided to allow replication by others?</li>
+                            <li class="heading10 u-mb--1">If applicable, is the statistical analysis and its interpretation appropriate?</li>
+                            <li class="heading10 u-mb--1">Are all the source data underlying the results available to ensure full reproducibility?</li>
+                            <li class="heading10">Are the conclusions drawn adequately supported by the results?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        Brief Report
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="heading2" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Is the work clearly and accurately presented and does it cite the current literature?</li>
+                            <li class="heading10 u-mb--1">Is the study design appropriate and does the work have academic merit?</li>
+                            <li class="heading10 u-mb--1">Are sufficient details of methods and analysis provided to allow replication by others?</li>
+                            <li class="heading10 u-mb--1">If applicable, is the statistical analysis and its interpretation appropriate?</li>
+                            <li class="heading10 u-mb--1">Are all the source data underlying the results available to ensure full reproducibility?</li>
+                            <li class="heading10">Are the conclusions drawn adequately supported by the results?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading3">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                        Genome Notes
+                    </button>
+                </h2>
+                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="heading3" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Are the rationale for sequencing the genome and the species significance clearly described?</li>
+                            <li class="heading10 u-mb--1">Are the protocols appropriate and is the work technically sound?</li>
+                            <li class="heading10 u-mb--1">Are sufficient details of the sequencing and extraction, software used, and materials provided to allow replication by others?</li>
+                            <li class="heading10">Are the datasets clearly presented in a usable and accessible format, and the assembly and annotation available in an appropriate subject-specific repository?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading4">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                        Policy Brief
+                    </button>
+                </h2>
+                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="heading4" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Does the paper provide a comprehensive overview of the policy and the context of its implementation in a way which is accessible to a general reader?</li>
+                            <li class="heading10 u-mb--1">Is the discussion on the implications clearly and accurately presented and does it cite the current literature?</li>
+                            <li class="heading10">Are the recommendations made clear, balanced, and justified on the basis of the presented arguments?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading5">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                        Case Studies
+                    </button>
+                </h2>
+                <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="heading5" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Is the background of the case’s history and progression described in sufficient detail?</li>
+                            <li class="heading10 u-mb--1">Is the work clearly and accurately presented and does it cite the current literature?</li>
+                            <li class="heading10 u-mb--1">If applicable, is the statistical analysis and its interpretation appropriate?</li>
+                            <li class="heading10 u-mb--1">Are all the source data underlying the results available to ensure full reproducibility?</li>
+                            <li class="heading10 u-mb--1">Are the conclusions drawn adequately supported by the results?</li>
+                            <li class="heading10">Is the case presented with sufficient detail to be useful for teaching or other practitioners?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading6">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                        Systematic Review
+                    </button>
+                </h2>
+                <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="heading6" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Are the rationale for, and objectives of, the Systematic Review clearly stated?</li>
+                            <li class="heading10 u-mb--1">Are sufficient details of the methods and analysis provided to allow replication by others?</li>
+                            <li class="heading10 u-mb--1">Is the statistical analysis and its interpretation appropriate?</li>
+                            <li class="heading10">Are the conclusions drawn adequately supported by the results presented in the review?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading7">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeven" aria-expanded="false" aria-controls="collapseSeven">
+                        Software Tool Article
+                    </button>
+                </h2>
+                <div id="collapseSeven" class="accordion-collapse collapse" aria-labelledby="heading7" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Is the rationale for developing the new software tool clearly explained?</li>
+                            <li class="heading10 u-mb--1">Is the description of the software tool technically sound?</li>
+                            <li class="heading10 u-mb--1">Are sufficient details of the code, methods and analysis (if applicable) provided to allow replication of the software development and its use by others?</li>
+                            <li class="heading10">Is sufficient information provided to allow interpretation of the expected output datasets and any results generated using the tool?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading8">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEight" aria-expanded="false" aria-controls="collapseEight">
+                        Data Descriptor
+                    </button>
+                </h2>
+                <div id="collapseEight" class="accordion-collapse collapse" aria-labelledby="heading8" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Are the data clearly presented and is the rationale for the data collection explained?</li>
+                            <li class="heading10 u-mb--1">Are sufficient details of the methods of data collection and analysis provided to allow replication by others?</li>
+                            <li class="heading10 u-mb--1">Is sufficient information provided to allow interpretation of the data and any results generated using the data?</li>
+                            <li class="heading10">Is the data available in a usable and accessible format, and are any associated metadata and documentation provided?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>   
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading9">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseNine" aria-expanded="false" aria-controls="collapseNine">
+                        Data Note
+                    </button>
+                </h2>
+                <div id="collapseNine" class="accordion-collapse collapse" aria-labelledby="heading9" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Is the rationale for creating the dataset(s) clearly described?</li>
+                            <li class="heading10 u-mb--1">Are the protocols appropriate and is the work technically sound?</li>
+                            <li class="heading10 u-mb--1">Are sufficient details of methods and materials provided to allow replication by others?</li>
+                            <li class="heading10">Are the datasets clearly presented in a useable and accessible format?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Study Protocol -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading10">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTen" aria-expanded="false" aria-controls="collapseTen">
+                        Study Protocol
+                    </button>
+                </h2>
+                <div id="collapseTen" class="accordion-collapse collapse" aria-labelledby="heading10" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Is the rationale for, and objectives of, the study clearly described?</li>
+                            <li class="heading10 u-mb--1">Is the study design appropriate for the research question?</li>
+                            <li class="heading10 u-mb--1">Are sufficient details of the methods provided to allow replication by others?</li>
+                            <li class="heading10">Are the datasets clearly presented in a useable and accessible format?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Case Report -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading11">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseEleven" aria-expanded="false" aria-controls="collapseEleven">
+                        Case Report
+                    </button>
+                </h2>
+                <div id="collapseEleven" class="accordion-collapse collapse" aria-labelledby="heading11" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Is the background of the case’s history and progression described in sufficient detail?</li>
+                            <li class="heading10 u-mb--1">Are enough details provided of any physical examination and diagnostic tests, treatment given and outcomes?</li>
+                            <li class="heading10 u-mb--1">Is sufficient discussion included of the importance of the findings and their relevance to future understanding of disease processes, diagnosis or treatment?</li>
+                            <li class="heading10">Is the case presented with sufficient detail to be useful for other practitioners?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Clinical Practice Article -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading12">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwelve" aria-expanded="false" aria-controls="collapseTwelve">
+                        Clinical Practice Article
+                    </button>
+                </h2>
+                <div id="collapseTwelve" class="accordion-collapse collapse" aria-labelledby="heading12" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Is the background of the cases’ history and progression described in sufficient detail?</li>
+                            <li class="heading10 u-mb--1">Are enough details provided of any physical examination and diagnostic tests, treatment given and outcomes?</li>
+                            <li class="heading10 u-mb--1">Is sufficient discussion included of the importance of the findings and their relevance to future understanding of disease processes, diagnosis or treatment?</li>
+                            <li class="heading10">Is the conclusion balanced and justified on the basis of the findings?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Correspondence -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading13">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThirteen" aria-expanded="false" aria-controls="collapseThirteen">
+                        Correspondence
+                    </button>
+                </h2>
+                <div id="collapseThirteen" class="accordion-collapse collapse" aria-labelledby="heading13" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Is the rationale for commenting on the previous publication clearly described?</li>
+                            <li class="heading10 u-mb--1">Are any opinions stated well-argued, clear and cogent?</li>
+                            <li class="heading10 u-mb--1">Are arguments sufficiently supported by evidence from the published literature or by new data and results?</li>
+                            <li class="heading10">Is the conclusion balanced and justified on the basis of the presented arguments?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Review -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading14">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFourteen" aria-expanded="false" aria-controls="collapseFourteen">
+                        Review
+                    </button>
+                </h2>
+                <div id="collapseFourteen" class="accordion-collapse collapse" aria-labelledby="heading14" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Is the topic of the review discussed comprehensively in the context of the current literature?</li>
+                            <li class="heading10 u-mb--1">Are all factual statements correct and adequately supported by citations?</li>
+                            <li class="heading10 u-mb--1">Is the review written in accessible language?</li>
+                            <li class="heading10">Are the conclusions drawn appropriate in the context of the current research literature?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Opinion Article -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading15">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFifteen" aria-expanded="false" aria-controls="collapseFifteen">
+                        Opinion Article
+                    </button>
+                </h2>
+                <div id="collapseFifteen" class="accordion-collapse collapse" aria-labelledby="heading15" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Is the topic of the opinion article discussed accurately in the context of the current literature?</li>
+                            <li class="heading10 u-mb--1">Are all factual statements correct and adequately supported by citations?</li>
+                            <li class="heading10 u-mb--1">Are arguments sufficiently supported by evidence from the published literature?</li>
+                            <li class="heading10">Are the conclusions drawn balanced and justified on the basis of the presented arguments?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Registered Report -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading16">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSixteen" aria-expanded="false" aria-controls="collapseSixteen">
+                        Registered Report
+                    </button>
+                </h2>
+                <div id="collapseSixteen" class="accordion-collapse collapse" aria-labelledby="heading16" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <div class="heading10 bold u-ml--2">Stage 1</div>
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Is the rationale for, and objectives of, the study clearly described?</li>
+                            <li class="heading10 u-mb--1">Is the study design appropriate for the research question (including statistical power analysis, where appropriate)?</li>
+                            <li class="heading10 u-mb--1">Are sufficient details of the methods provided to allow replication by others?</li>
+                            <li class="heading10 u-mb--1">Have the authors pre-specified sufficient outcome-neutral tests for ensuring that the results obtained can test the stated hypotheses, including positive controls and quality checks?</li>
+                            <li class="heading10">Are the datasets clearly presented in a useable and accessible format?</li>
+                        </ul>
+        
+                        <div class="heading10 bold u-mt--1 u-ml--2">Stage 2</div>
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Are the data able to test the authors’ proposed hypotheses by satisfying the approved outcome-neutral conditions (such as quality checks, positive controls)?</li>
+                            <li class="heading10 u-mb--1">Are the introduction, rationale and stated hypotheses the same as the approved Stage 1 submission? (required)</li>
+                            <li class="heading10 u-mb--1">Did the authors adhere precisely to the registered experimental procedures? If not, has an explanation been provided regarding any change?</li>
+                            <li class="heading10 u-mb--1">Are any unregistered post hoc analyses added by the authors justified, methodologically sound and informative?</li>
+                            <li class="heading10 u-mb--1">Is the work clearly and accurately presented and does it cite the current literature?</li>
+                            <li class="heading10 u-mb--1">Is the study design appropriate and does the work have academic merit?</li>
+                            <li class="heading10 u-mb--1">Are sufficient details of the methods and analysis provided to allow replication by others?</li>
+                            <li class="heading10 u-mb--1">If applicable, is the statistical analysis and its interpretation appropriate?</li>
+                            <li class="heading10 u-mb--1">Are all the source data underlying the results available to ensure full reproducibility?</li>
+                            <li class="heading10">Are the conclusions drawn adequately supported by the results?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Book Chapter -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading17">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSeventeen" aria-expanded="false" aria-controls="collapseSeventeen">
+                        Book Chapter
+                    </button>
+                </h2>
+                <div id="collapseSeventeen" class="accordion-collapse collapse" aria-labelledby="heading17" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <ul class="u-pl--2 u-pr--5">
+                            <li class="heading10 u-mb--1">Is the work clearly and accurately presented?</li>
+                            <li class="heading10 u-mb--1">Are all factual statements correct and adequately supported by citations to the current literature?</li>
+                            <li class="heading10 u-mb--1">Are any opinions stated well-argued, clear, and cogent?</li>
+                            <li class="heading10 u-mb--1">If applicable, are any methods and analyses appropriate and sufficiently detailed, to allow replication by others?</li>
+                            <li class="heading10 u-mb--1">If applicable, are the source data underlying the results available to ensure full reproducibility?</li>
+                            <li class="heading10 u-mb--1">Are the conclusions drawn appropriate and justified on the basis of the presented work?</li>
+                            <li class="heading10">Is the work an appropriate addition to this book project, and does it align with the scope and/or objectives?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="heading4 section-text u-mt--3" id="hts">
+            How to submit your peer review report
+        </div>
+        <div class="heading10 section-text">
+            Once you have agreed to review you must <a href="/register" class="in-text-link">create an account</a> with F1000Research if you have not done so already. Next, use the link in your acceptance email to visit your <a href="/my/referee" class="in-text-link">Peer Reviewing</a> page which has a record of any article you have been invited to review. To submit a peer review report, simply go to the ‘Invited Reports’ tab and click “Yes, I agree to be a reviewer for this article” confirm this action and then click “Write your report”. You can then write your report (and save a draft copy if desired), and then preview and submit it. Please note once you’ve submitted a report through the online form it can only be edited by the editorial team.
+        </div>
+
+        <div class="heading4 section-text u-mt--3" id="prp">
+            The peer-review process
+        </div>
+        <div class="heading10 bold u-mt--2">
+            Peer review progression
+        </div>
+        <div class="heading10 section-text">
+            The peer review status of the article changes as the reports are published. The progress of peer review is clearly marked on each article and is part of the citation.
+        </div>
+        <div class="heading10 section-text">
+            Immediately on publication, and while  reviewers are assessing the work, the article is labelled as “Awaiting peer review”. This forms part of the title and is shown in the Open Peer Review summary box within the article HTML and PDF. When a peer review report is received the editorial team will ensure it meets the above guidelines and code of conduct. Reviewers may be contacted at this stage to clarify any issues. Once these checks are complete, reports are published alongside the article and the approval rating is displayed. As additional reports are received, the peer review status is updated. All articles remain fully published and available on F1000Research regardless of their peer review status.
+        </div>
+        <div class="heading10 section-text">
+            Once an article receives two ‘Approved’ <strong>or</strong> two ‘Approved with Reservations’ status and one ‘Approved’ status, it will be indexed in PubMed and other bibliographic databases. All versions of the article, along with any associated data sets and peer review reports, will be deposited in PubMed Central.
+        </div>
+        <div class="heading10 bold u-mt--3">
+            Article revisions
+        </div>
+        <div class="heading10 section-text">
+            At any time in the peer review process, the authors may choose to revise their article in response to the reviewer comments – when this happens, a new version is published and the original reviewers are re-invited to review. Reviewers can then publish an updated report, taking the revisions into account.
+        </div>
+        <div class="heading10 section-text">
+            All versions of the article, and all peer review reports, will remain published so that anyone may see the history of the article. As F1000Research does not have a traditional editorial board we rely on peer reviewers to assess new versions of articles. Updating your review to give feedback on the revised version is very important, as it allows the authors and readers to see whether your concerns have been addressed satisfactorily. The peer review outcome of an article is directly determined by the peer reviewers, and therefore it is important to indicate if you believe your concerns have been addressed with an updated peer review report.
+        </div>
+
+        <div class="heading4 section-text u-mt--3" id="vol">
+            Volunteer to be a reviewer
+        </div>
+        <div class="heading10 section-text">
+            We would love to hear from you. Please contact our <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link">editorial office</a> and let us know you are interested in reviewing. When contacting us, please attach a copy of your CV and complete <a href="https://f1000research.s3.amazonaws.com/resources/Volunteer_form.docx" class="in-text-link" target="_blank">this form</a>, so that we can be sure you meet our <a href="/for-authors/tips-for-finding-referees" class="in-text-link">Reviewer Criteria</a>. Don’t hesitate to let us know if there is an article you would like to be considered for, however please bear in mind that we cannot guarantee you will be invited to review a particular manuscript.
+        </div>
+    </div>
+</div>
+
+
+            </div>
+        </div>
+
+        <!-- Sidebar Right -->
+        <div class="col-md-2">
+            <div class="site-nav u-hide u-show--ib@md">
+                <div class="site-nav-heading heading5 align-right">
+                    About F1000Research
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'how_it_works' %}" class="sidebar-link" title="Open the How it Works page.">How it Works</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'reviewers' %}" class="sidebar-link" title="Open the Reviewer Guidelines page.">For Reviewers</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'editors' %}" class="sidebar-link" title="Open the advisors page.">Our Editiors</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'policies' %}" class="sidebar-link" title="Open the policies page.">Policies</a>
+                </div>
+                {% comment %} <div class="site-nav-option">
+                    <a href="/glossary" class="sidebar-link" title="Open the glossary page.">Glossary</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="/faqs" class="sidebar-link" title="Open the FAQs page.">FAQs</a>
+                </div> {% endcomment %}
+                <div class="site-nav-option">
+                    <a href="{% url 'contact' %}" class="sidebar-link" title="Open the contact page.">Contact</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+ 
+
+

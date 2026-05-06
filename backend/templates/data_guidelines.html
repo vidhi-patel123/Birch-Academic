@@ -1,0 +1,1016 @@
+{% extends "index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="static/css/about.css">
+<script src="static/js/sidebar.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 my-4 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <!-- <img src="{% static "images/background img.jpg" %}" alt="Books" class="img-fluid mb-4"> -->
+        <h1 class="display-4 text-white animated slideInDown mb-4">Data Guidelines</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'index' %}">Home</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page">Data Guidelines</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="heading2 f1r-page-heading with-breadcrumb">
+    <span class="t-h2">How to Publish</span>
+    <span class="is-hidden float-right is-right margin-top heading5 red header-update-message"></span>
+</div>
+
+<!-- Page Header End -->
+<div class="container p-for-referees__content">
+    <div class="row">
+        <div class="sidebar">
+        <!-- Sidebar Left -->
+        <div class="col-md-3">
+            <div class="sidebar section-nav heading11 js-sticky-nav">
+                <ul class="section-nav-list">
+                    <li><a href="{% url 'submit_your_research' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'submit_your_research' %}is-selected{% endif %}">Submit your Research</a></li>
+                
+                    <li><a href="{% url 'my_submissions' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'my_submissions' %}is-selected{% endif %}">My Submissions</a></li>
+                
+                    <li><a href="{% url 'article_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines' %}is-selected{% endif %}">Article Guidelines</a></li>
+                
+                    <li><a href="{% url 'article_guidelines_new' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines_new' %}is-selected{% endif %}">Article Guidelines (New Versions)</a></li>
+                
+                    <li><a href="{% url 'data_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'data_guidelines' %}is-selected{% endif %}">Data Guidelines</a></li>
+                
+                    <li><a href="{% url 'poster_slides' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'poster_slides' %}is-selected{% endif %}">Posters and Slides Guidelines</a></li>
+                
+                    <li><a href="{% url 'document_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'document_guidelines' %}is-selected{% endif %}">Document Guidelines</a></li>
+                
+                    <li><a href="{% url 'article_processing_charges' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_processing_charges' %}is-selected{% endif %}">Article Processing Charges</a></li>
+                
+                    <li><a href="{% url 'peer_review' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'peer_review' %}is-selected{% endif %}">Peer Review</a></li>
+                
+                    <ul class="subsection-nav-list">
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="peer-review"><a href="#prp" class="{% if request.path == '/peer_review/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="etr" data-pageid="peer-review"><a href="#etr" class="{% if request.path == '/peer_review/#etr' %}is-selected{% endif %}">The Editorial Team’s Role</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="uprr" data-pageid="peer-review"><a href="#uprr" class="{% if request.path == '/peer_review/#uprr' %}is-selected{% endif %}">Understanding Peer Review Reports and Statuses</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="rartr" data-pageid="peer-review"><a href="#rartr" class="{% if request.path == '/peer_review/#rartr' %}is-selected{% endif %}">Revising and Responding to Reviewers</a></li>
+                    </ul>
+                
+                    <li><a href="{% url 'find_article_reviewers' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'find_article_reviewers' %}is-selected{% endif %}">Finding Article Reviewers</a></li>
+                
+                    <ul class="subsection-nav-list">
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="tips-for-finding-referees"><a href="#prp" class="{% if request.path == '/find_article_reviewers/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="refc" data-pageid="tips-for-finding-referees"><a href="#refc" class="{% if request.path == '/find_article_reviewers/#refc' %}is-selected{% endif %}">Reviewer Criteria</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="hatfr" data-pageid="tips-for-finding-referees"><a href="#hatfr" class="{% if request.path == '/find_article_reviewers/#hatfr' %}is-selected{% endif %}">Hints and Tips for Finding Reviewers</a></li>
+                
+                        <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="dadsr" data-pageid="tips-for-finding-referees"><a href="#dadsr" class="{% if request.path == '/find_article_reviewers/#dadsr' %}is-selected{% endif %}">Dos and Don’ts for Suggesting Reviewers</a></li>
+                    </ul>
+                </ul>
+            </div>
+        </div>
+    </div>
+        <!-- Main Content -->
+        <div class="col-md-6 content">
+            <div class="main-content">
+                <div class="page-content" >
+                    <h1 class="u-sr-only">Open Data, Software and Code Guidelines</h1>
+
+                    <div class=" u-ml--2">
+                        <ul class="heading10">
+                            <li><a href="#whatisrequired" class="in-text-link js-table-scroll-to" data-sectionid="whatisrequired">What is required when submitting an article</a></li>
+                            <li><a href="#furtherguidance" class="in-text-link js-table-scroll-to" data-sectionid="furtherguidance">Further guidance</a></li>
+                            <li><a href="#limitedexceptions" class="in-text-link js-table-scroll-to" data-sectionid="limitedexceptions">Limited exceptions to these guidelines</a></li>
+                            <li><a href="#fairdata" class="in-text-link js-table-scroll-to" data-sectionid="fairdata">The FAIR Data Principles</a></li>
+                            <li><a href="#approvedrepositories" class="in-text-link js-table-scroll-to" data-sectionid="approvedrepositories">F1000Research-approved repositories</a></li>
+                
+                        </ul>
+                    </div>
+                    
+                    <div class="clearfix"></div>
+
+                    <div class="heading10 section-text">
+                        These guidelines relate to the F1000Research policy on data availability, which requires all authors to share the underlying data which relates to their article. The policy text can be <a href="/about/policies#dataavail" class="in-text-link">read here</a>.
+                    </div>
+
+                    <div class="heading10 section-text">
+                        If you cannot share your data, for example for ethical reasons, a limited number of exceptions to these guidelines are provided below.
+                    </div>
+                    
+                    <div class="heading10 section-text">
+                        For more information on each of the requirements, please see <a href="#furtherguidance" class="in-text-link">Further Guidance</a>.
+                    </div>
+                    
+                    <div class="heading4 section-subheading" name="whatisrequired" id="whatisrequired">What is required when submitting an article</div>
+
+                    <ol>
+                        <li><a href="#appropriaterepository" class="in-text-link js-table-scroll-to" data-sectionid="appropriaterepository">Your dataset(s) must be deposited in an appropriate data repository.</a></li>
+                        <li><a href="#openlylicensed" class="in-text-link js-table-scroll-to" data-sectionid="openlylicensed">Your dataset(s) must have a license applied which allows reuse by others (CC0 or CC-BY).</a></li>
+                        <li><a href="#persistentidentifier" class="in-text-link js-table-scroll-to" data-sectionid="persistentidentifier">Your dataset(s) must have a persistent identifier (e.g. a DOI) allocated by a data repository.</a></li>
+                        <li><a href="#dataavailabilitystatement" class="in-text-link js-table-scroll-to" data-sectionid="dataavailabilitystatement">You must provide a data availability statement as a section at the end of your article, including elements 1-3.</a></li>
+                        <li><a href="#datacitation" class="in-text-link js-table-scroll-to" data-sectionid="datacitation">You must include a data citation and add a reference to data to your reference list.</a></li>
+                        <li><a href="#sensitiveinformation" class="in-text-link js-table-scroll-to" data-sectionid="sensitiveinformation">Your dataset(s) should not contain any sensitive information, for example in relation to human research participants.</a></li>
+                        <li><a href="#softwarecode" class="in-text-link js-table-scroll-to" data-sectionid="softwarecode">You should share any related software and code.</a></li>
+                        <li><a href="#standardsandfair" class="in-text-link js-table-scroll-to" data-sectionid="standardsandfair">Your dataset(s) must be useful and reusable by others, adhere to any relevant data sharing standards in your discipline and align with the FAIR Data Principles.</a></li>
+                        <li><a href="#linkarticle" class="in-text-link js-table-scroll-to" data-sectionid="linkarticle">Your dataset(s) should link back to your article, if possible.</a></li>
+                    </ol>
+
+                    <div class="heading10 section-text">
+                        If you fail to adhere to these guidelines when submitting, the publication of your article may be delayed, and your article may ultimately be rejected.
+                    </div>
+                    
+                    <div class="heading4 section-subheading" name="furtherguidance" id="furtherguidance">Further guidance</div>
+
+    <div class="heading6 section-subheading" name="appropriaterepository" id="appropriaterepository">1. Your dataset(s) must be deposited in an appropriate data repository</div>
+    <div class="heading10 section-text">
+        Before submission, you should deposit your data in an appropriate data repository and ensure that the dataset is published openly on the web. The data should be stored in an <a href="https://opendatahandbook.org/guide/en/appendices/file-formats/#open-file-formats" class="in-text-link" target="_blank">Open file format</a>. The repository you choose must supply you with a persistent identifier (for example a DOI or accession code) and allow you to apply an open license, which must be <a href="https://creativecommons.org/share-your-work/public-domain/cc0/" class="in-text-link" target="_blank">CC0</a>, <a href="https://creativecommons.org/licenses/by/4.0/" class="in-text-link" target="_blank">CC-BY 4.0</a> or equivalent. Please include descriptive legends and where applicable, coding schemas alongside your datasets.
+    </div>
+
+    <div class="heading10 section-text">
+      Most repositories do not charge a fee for deposit; however, a fee may apply if the repository provides data checking or curation services; or if you are storing very large datasets (for example over 100GB).
+  </div>
+  <div class="heading6 section-text">
+      <em>Discipline-specific repositories</em>
+  </div>
+
+  <div class="heading10 section-text">
+    F1000Research strongly encourages the use of community-recognized and discipline-specific repositories where they are available.
+</div>
+<div class="heading10 section-text">
+    For some data types (crystallographic data, expression and sequence data, metabolomics data and proteomics data), depositing data into <strong>specific</strong> data repositories <strong>is mandatory</strong>. A list of <a href="#approvedrepositories" class="in-text-link js-table-scroll-to" data-sectionid="approvedrepositories">appropriate data repositories</a> for disciplinary data is available below.
+</div>
+<div class="heading6 section-text">
+    <em>Generalist repositories
+</em></div><em>
+
+  <div class="heading10 section-text">
+    If there is no appropriate discipline-specific repository available, please deposit your data in a <a href="#approvedrepositories" class="in-text-link js-table-scroll-to" data-sectionid="approvedrepositories">generalist data repository</a>, an institutional data repository (for example provided by your university), or a national data repository.
+</div>
+<div class="heading6 section-text">
+    <em>Controlled access repositories
+</em></div><em>
+<div class="heading10 section-text">
+    If you cannot share your data openly, for example to protect the privacy of your research participants, you may choose to use a repository which restricts or controls who can access your data and for what purposes.
+</div>
+
+
+<div class="heading6 section-subheading" name="openlylicensed" id="openlylicensed">2. Your dataset(s) must be openly licensed</div>
+<div class="heading10 section-text">
+    To allow the maximum possible reuse, your dataset(s) should be published with a <a href="https://creativecommons.org/share-your-work/public-domain/cc0/" class="in-text-link" target="_blank">CC0 Public Domain Dedication</a>, which does not retain any rights to the data. Alternatively, a <a href="https://creativecommons.org/licenses/by/4.0/" class="in-text-link" target="_blank">CC-BY 4.0 Creative Commons Attribution Only license</a>, which requires others to attribute you when using the data, is acceptable. Your chosen repository should allow you to apply a CC0 Public Domain Dedication, CC-BY 4.0 license or equivalent to your data.
+</div>
+<div class="heading10 section-text">
+    For software and source code, we strongly advise you to use an <a href="https://opensource.org/licenses" class="in-text-link" target="_blank">OSI-approved license</a>.
+</div>
+
+<div class="heading6 section-subheading" name="persistentidentifier" id="persistentidentifier">3. Your dataset(s) must have a persistent identifier</div>
+<div class="heading10 section-text">
+    Persistent identifiers allow datasets to be uniquely identified on the web. Commonly used persistent identifiers include DOIs and accession numbers, but other persistent identifiers such as PURLs, ARKs, Handles or URNs are also acceptable. Your chosen data repository should provide you with a persistent identifier for each dataset that you deposit.
+</div>
+<div class="heading10 section-text">
+    We also recommend that you use an appropriate Research Resource Identifier (RRID) to unambiguously identify any antibodies, model organisms, cell lines, plasmids, or other tools (software, databases, services) which you used in your research. RRIDs can be found on the <a href="https://scicrunch.org/resources" class="in-text-link" target="_blank">Resource Identification Portal</a> and should be included in your Methods section.
+</div>
+
+<div class="heading6 section-subheading" name="dataavailabilitystatement" id="dataavailabilitystatement">4. You must provide a data availability statement</div>
+    <div class="heading10 section-text">
+        You must include a data availability statement to the end of your article, before the reference list, describing each dataset and including a link to the relevant repository and the dataset’s persistent identifier.
+    </div>
+    <div class="heading10 section-text">
+        When drafting the statement, please include:
+    </div>
+    <div class="heading10 section-text">
+        <ul class="bullet-list no-padding heading10">
+            <li class="no-padding">The name of the repository used;</li>
+            <li class="no-padding">A brief description of the contents of each dataset;</li>
+            <li class="no-padding">A statement that the dataset has a CC0 Public Domain Dedication or CC-BY 4.0 license applied.</li>
+        </ul>
+    </div>
+    <div class="heading10 section-text">
+        If your data must be restricted for legal, ethical, or other reasons, please see below for further information on what should be included in your <a href="#limitedexceptions" class="in-text-link js-table-scroll-to" data-sectionid="limitedexceptions">data availability statement</a>.
+    </div>
+
+    
+    <div class="heading10 section-text">
+      <strong>Examples:</strong>
+  </div>
+  <table cellspacing="0" cellpadding="0" class="f1r-table margin-top">
+      <thead>
+          <tr>
+              <td width="20%" class="top-left">Data Type</td>
+              <td width="40%">Data Availability Statement Example</td>
+              <td width="40%">Data Citation Example</td>
+          </tr>
+      </thead>
+      <tbody>
+          <tr>
+              <td>Data deposited into a generalist repository</td>
+              <td>
+                  Figshare: Dietary knowledge assessment among the patients with type 2 diabetes in Madinah: A cross-sectional study. <a href="https://doi.org/10.6084/m9.figshare.22122656.v1" class="in-text-link u-breakword" target="_blank">https://doi.org/10.6084/m9.figshare.22122656.v1</a>.<br><br>
+                  The project contains the following underlying data:
+                  <ul class="bullet-list no-padding heading10">
+                      <li class="no-padding">Data.xlsx. (Anonymised answers to questionnaire, correct answers – 1, incorrect answers - 0).</li>
+                  </ul>
+                  <br>Data are available under the terms of the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" class="in-text-link">Creative Commons Attribution 4.0 International license</a> (CC-BY 4.0).
+              </td>
+              <td>
+                  Alharbi M: Dietary knowledge assessment among the patients with type 2 diabetes in Madinah: A cross-sectional study. [Dataset]. <em>figshare</em>. 2023. <a href="https://doi.org/10.6084/m9.figshare.22122656.v1" target="_blank" class="in-text-link u-breakword">https://doi.org/10.6084/m9.figshare.22122656.v1</a><br><br>
+                  <em>Example taken from: Alharbi M, Alharbi M, Surrati A et al. Dietary knowledge assessment among the patients with type 2 diabetes in Madinah: A cross-sectional study  [version 2; peer review: 2 approved]. F1000Research 2024, <strong>12</strong>:416 (<a href="https://doi.org/10.12688/f1000research.131518.2" class="in-text-link u-breakword" target="_blank">https://doi.org/10.12688/f1000research.131518.2</a>)</em>
+              </td>
+          </tr>
+          <tr>
+              <td>Data deposited into a repository with accession codes</td>
+              <td>
+                  The underlying data has been deposited in the ProteomeXchange Consortium via the PRIDE partner repository, accession number PXD027611: <a href="https://identifiers.org/pride.project:PXD027611" class="in-text-link u-breakword" target="_blank">https://identifiers.org/pride.project:PXD027611</a>.
+              </td>
+              <td>
+                  Wright, J and Choudhary, J. Identifying and characterizing Thrap3, Bclaf1 and Erh direct interactions using cross-linking mass spectrometry. PRIDE. 2021. <a href="https://identifiers.org/pride.project:PXD027611" class="in-text-link u-breakword" target="_blank">https://identifiers.org/pride.project:PXD027611</a>.<br><br>
+                  <em>Example taken from: Shcherbakova L, Pardo M, Roumeliotis T and Choudhary J. Identifying and characterising Thrap3, Bclaf1 and Erh interactions using cross-linking mass spectrometry. Wellcome Open Res 2021, 6:260 (<a href="https://doi.org/10.12688/wellcomeopenres.17160.1" class="in-text-link u-breakword" target="_blank">https://doi.org/10.12688/wellcomeopenres.17160.1</a>)</em>
+              </td>
+          </tr>
+          <tr>
+              <td>Data with access restrictions</td>
+              <td>
+                  LSHTM Data Compass: Treatment of child wasting: Child Health Research Initiative (CHNRI) prioritisation exercise dataset, <a href="https://doi.org/10.17037/DATA.00001882" class="in-text-link u-breakword" target="_blank">https://doi.org/10.17037/DATA.00001882</a>.<br>
+                  This project contains the following underlying data:
+                  <ul class="bullet-list no-padding heading10">
+                      <li class="no-padding">Underlying data file 1: dataset (NWL-CHNRI-dataset) (restricted access)</li>
+                      <li class="no-padding">Underlying data file 2: dataset description (NWL-CHNRI-dataset-codebook) (unrestricted access)</li>
+                  </ul>
+                  Due to the fact that open posting of data on a repository was not included in the study information sheet at the time the survey was done, data access will be granted once users have consented to the data sharing agreement and provided written plans and justification for what is proposed with the data. Data access may be obtained by submitting a request to the No Wated Lives, Action Against Hunger authors via the LSHTM Data Compass repository.<br>
+                  Requests will be reviewed by Action Against Hunger/ No Wasted Lives (the lead agency for this study) and key collaborators as named on the repository.
+              </td>
+              <td>
+                  Kerac M, Angood C, Mayberry A, et al.: Treatment of child wasting: Child Health Research Initiative (CHNRI) prioritisation exercise dataset. LSHTM Data Compass. 2020. <a href="http://www.doi.org/10.17037/DATA.00001882" class="in-text-link u-breakword" target="_blank">http://www.doi.org/10.17037/DATA.00001882</a><br><br>
+                  <em>Example taken from: Angood C, Kerac M, Black R et al. Treatment of child wasting: results of a child health and nutrition research initiative (CHNRI) prioritisation exercise. F1000Research 2021, 10:126 (<a href="https://doi.org/10.12688/f1000research.46544.1" class="in-text-link u-breakword" target="_blank">https://doi.org/10.12688/f1000research.46544.1</a>)</em>
+
+              </td>
+          </tr>
+          <tr>
+              <td>Articles without data</td>
+              <td>No data associated with this article</td>
+              <td><em>None required</em></td>
+          </tr>
+          <tr>
+              <td>Articles where the data consists of bibliographic references</td>
+              <td>The data for this article consists of bibliographic references, which are included in the References section.</td>
+              <td>Standard bibliographic references</td>
+          </tr>
+      </tbody><tbody>
+  </tbody></table>
+
+  <div class="heading6 section-subheading" name="datacitation" id="datacitation">5. You must include a data citation and add a reference to data to your reference list</div>
+    <div class="heading10 section-text">
+        Your dataset should be cited in the body of your article, and you should add the dataset to your reference list as you would any other bibliographic citation.
+    </div>
+    <div class="heading10 section-text">
+        You may use your preferred referencing style but should include, at a minimum:
+    </div>
+    <div class="heading10 section-text">
+        Dataset creator; Publication year; Dataset title; Name of repository where the data is located; Persistent Identifier (e.g. DOI).
+    </div> 
+    <div class="heading10 section-text">
+        Please add [Dataset] to the reference to denote its type.
+    </div>
+
+    <div class="heading6 section-subheading" name="sensitiveinformation" id="sensitiveinformation">6. Your dataset(s) must not contain any sensitive information</div>
+    <div class="heading10 section-text">
+        It is your responsibility to share data ethically and, where relevant, protect the privacy of your research participants. You should ensure that your datasets have been de-identified in accordance with the <a href="https://www.hhs.gov/hipaa/for-professionals/privacy/special-topics/de-identification/index.html" class="in-text-link" target="_blank">Safe Harbor method</a> before submission.
+    </div>
+    <div class="heading10 section-text">
+        Data sensitivity is not only connected to human research participants, so please check your datasets for other sensitive elements, for example the locations of endangered species or protected archaeological sites.
+    </div>
+
+
+    <div class="heading6 section-subheading" name="softwarecode" id="softwarecode">7. You should share any related software and code</div>
+    <div class="heading10 section-text">
+        All articles should include details of any software and code that are required to view the datasets described or to replicate the analysis.
+    </div>
+
+    <div class="heading10 section-text">
+      <em>For software</em>
+  </div>
+  <div class="heading10 section-text">
+      For all software used, please state the version, details of where the software can be accessed, and any variable parameters that could impact the outcome of the results. If you have coded software in-house, the source code should be written in (or be compatible with) an Open Source programming language, and should be archived under an open license and shared. For code stored in GitHub, you should <a href="https://guides.github.com/activities/citable-code/" class="in-text-link" target="_blank">create a ‘public registration’</a> for your project to obtain a DOI.
+  </div>
+
+  <div class="heading10 section-text">
+    Information about software should be included in a software availability statement, which you can add to the end of your article, before the references list.
+</div>
+<div class="heading10 section-text">
+    When drafting the statement, please include:
+</div>
+<div class="heading10 section-text">
+    <ul class="bullet-list no-padding heading10">
+        <li class="no-padding">Software available from: URL for the website where software can be downloaded from, if applicable.</li>
+        <li class="no-padding">Source code available from: URL for versioning control system (for example GitHub).</li>
+        <li class="no-padding">Archived source code at time of publication: DOI and citation for project in Zenodo (please select the appropriate DOI for the version which underlies your article).</li>
+        <li class="no-padding">License: Must be an open license and preferably an <a href="https://opensource.org/licenses" class="in-text-link" target="_blank">OSI-approved license</a>.</li>
+</ul></div>
+
+<div class="heading10 section-text">
+  Where third-party proprietary software has been used, a non-proprietary, Open Source alternative software should be suggested by the author to allow for the replication of the analysis or research by all readers. We recognize that there may be cases where this may not be feasible. Please see the <a href="#limitedexceptions" class="in-text-link js-table-scroll-to" data-sectionid="limitedexceptions">limited exceptions to these guidelines</a> for more information.
+</div>
+<div class="heading10 section-text">
+  If there are ethical or privacy considerations as to why the source code may not be made available, please contact the <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link">editorial team</a>.
+</div>
+
+
+<div class="heading10 section-text">
+  <em>For analysis code</em>
+</div>
+<div class="heading10 section-text">
+  If you have created custom analysis code, this should be archived under an open license and shared. For analysis code stored in GitHub, you should <a href="https://guides.github.com/activities/citable-code/" class="in-text-link" target="_blank">create a ‘public registration’</a> for your project to obtain a DOI. We recommend using an <a href="https://opensource.org/licenses" class="in-text-link" target="_blank">OSI-approved license</a>, but CC-BY 4.0 is also acceptable.
+</div>
+<div class="heading10 section-text">
+  Information about your archived analysis code should be included in your data availability statement, which you can add to the end of your article, before the references list.
+</div>
+<div class="heading10 section-text">
+  When drafting the statement, please include, under the heading “Extended Data”:
+</div>
+
+<div class="heading10 section-text">
+  <ul class="bullet-list no-padding heading10">
+      <li class="no-padding">Analysis code available from: URL for versioning control system (for example GitHub)</li>
+      <li class="no-padding">Archived analysis code as at time of publication: DOI and citation, e.g. from Zenodo (please select the appropriate DOI for the version which underlies your article).</li>
+      <li class="no-padding">License: Must be an open license and preferably an <a href="https://opensource.org/licenses" class="in-text-link" target="_blank">OSI-approved license</a> or CC-BY 4.0.</li>
+  </ul>
+</div>
+<div class="heading10 section-text">
+  Code and software should be cited in the body of your article, be added to your reference list as you would any other bibliographic citation.
+</div>
+<div class="heading10 section-text">
+  You may use your preferred referencing style but should include, at a minimum:
+</div>
+<div class="heading10 section-text">
+  Creator(s); Publication year; Title; Publication venue; Publication date; Persistent Identifier (e.g. DOI); Version.
+</div>
+<div class="heading10 section-text">
+  Please add either [Software] or [Code] as part of the reference to denote its type
+</div>
+
+<div class="heading6 section-subheading" name="standardsandfair" id="standardsandfair">8. Your dataset(s) must be useful and reusable by others, adhere to any relevant data sharing standards in your discipline and align with the FAIR Data Principles</div>
+    <div class="heading10 section-text">
+        <strong>The FAIR Data Principles:</strong> F1000Research endorses the <a href="https://www.nature.com/articles/sdata201618" class="in-text-link" target="_blank">FAIR Data Principles</a> as a framework to promote the broadest reuse of research data. Datasets which are “FAIR” are Findable, Accessible, Interoperable and Reusable. More information on the FAIR Data Principles and how you can align your data sharing methods with them is available here.
+    </div>
+    <div class="heading10 section-text">
+        <strong>Relevant data sharing standards:</strong> Data standards help you to align with commonly used data sharing practices in your field, for example how your data should be structured, formatted and annotated. Please check <a href="https://fairsharing.org/" class="in-text-link" target="_blank">FAIRSharing.org</a> for details of data standards specific to the topic of your research.
+    </div>
+
+
+    <div class="heading6 section-subheading" name="linkarticle" id="linkarticle">9. Your dataset(s) should link back to your article</div>
+    <div class="heading10 section-text">
+        Some data repositories provide functionality which allows you to add links to any published articles associated with your dataset. If possible, we recommend that you update your metadata record in the data repository to include a link to your published article. You can link to the article using your article DOI, which will be emailed to you when your article is published.
+    </div>
+
+
+    <div class="heading4 section-subheading" name="limitedexceptions" id="limitedexceptions">Limited exceptions to these guidelines</div>
+    <div class="heading10 section-text">
+        <em>Ethical or security considerations</em>
+    </div>
+    <div class="heading10 section-text">
+        If data access is restricted for ethical or security reasons, please use your data availability statement to include a description of the restrictions on the data and all necessary information required for a reader or reviewer to apply for access to the data and the conditions under which access will be granted.
+    </div>
+    <div class="heading10 section-text">
+        <em>Data protection and participant privacy</em>
+    </div>
+    <div class="heading10 section-text">
+        Where human data cannot be sufficiently de-identified to protect participant privacy, we recommend depositing the data into a controlled access repository, if your ethical approval and participant consent permits you to do so.
+    </div>
+    <div class="heading10 section-text">
+        If you cannot share the data in a repository, please include in your data availability statement: an explanation of the data protection concern; what, if anything, the relevant Institutional Review Board (IRB) or equivalent said about data sharing; and, where applicable, all necessary information required for a reader or reviewer to apply for access to the data and the conditions under which access will be granted.
+    </div>
+    <div class="heading10 section-text">
+        <em>Large data</em>
+    </div>
+    <div class="heading10 section-text">
+        Where data is too large to be feasibly hosted by a F1000Research-approved repository, please include all necessary information required for a reader or reviewer to access the data with a description of the access process as part of your data availability statement.
+    </div>
+    <div class="heading10 section-text">
+        <em>Data under license or provided by a third party</em>
+    </div>
+    <div class="heading10 section-text">
+        In cases where data has been obtained from a third party and restrictions apply to the availability of the data, the data availability statement must include all necessary information required for a reader or reviewer to access the data by the same means as the authors; and details of any publicly available data that is representative of the analysed dataset, which can be used to apply the methodology described in the article.
+    </div>
+    <div class="heading10 section-text">
+        <em>Proprietary software</em>
+    </div>
+    <div class="heading10 section-text">
+        Where third party proprietary software has been used, an open source alternative must be provided in the article to allow for the replication of the analysis or research by all readers. Exceptions may be made if the chosen proprietary software performs specific functions and there is no open source alternative that can carry out these functions in the same manner.
+    </div>
+    <div class="heading10 section-text">
+        If this applies to your article, your data availability statement should include a clear description of the third party proprietary software used, including the name and version number, and what it was used for in the research. The article must also include a detailed Methods section that allows for replication; for example, the mathematics underpinning any of the simulations or calculations run using the proprietary software. You must also share any output data or analysis code generated during the research, openly and ideally in an open file format, and these must also be described in the data availability statement.
+    </div>
+    <div class="heading10 section-text">
+        If you are unable to share your data, software or code for any reason not included here, or have additional questions about data sharing, please let our <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link">editorial team</a> know and we will be happy to advise.
+    </div>
+
+    <div class="heading4 section-subheading" name="fairdata" id="fairdata">The FAIR Data Principles</div>
+    <div class="heading10 section-text">
+        F1000Research endorses the <a href="https://www.nature.com/articles/sdata201618" class="in-text-link" target="_blank">FAIR Data Principles</a> as a framework to promote the broadest reuse of research data.
+    </div>
+    <div class="heading10 section-text">
+        Additional, practical guidance can be found on the <a href="https://www.go-fair.org/fair-principles/" class="in-text-link" target="_blank">GoFAIR website</a>.
+    </div>
+    <div class="heading10 section-text">
+        For research software, please consult the <a href="https://zenodo.org/record/6623556#.Yv9osXbMI2z" class="in-text-link" target="_blank">FAIR4RS Principles</a>.
+    </div>
+    <div class="heading10 section-text">
+        <em><span class="u-underlined">F</span>indable</em>
+    </div>
+    <div class="heading10 section-text">
+        Findable data should be easy for both humans and machines to find.
+    </div>
+    <div class="heading10 section-text">
+        Findable data requires that:
+    </div>
+    <div class="heading10 section-text">
+        <ul class="u-clean-list heading10">
+            <li>F1. (Meta)data are assigned a globally unique and persistent identifier.</li>
+            <li>F2. Data are described with rich metadata (defined by R1 below).</li>
+            <li>F3. Metadata clearly and explicitly include the identifier of the data they describe.</li>
+            <li>F4. (Meta)data are registered or indexed in a searchable resource.</li>
+        </ul>
+    </div>
+    <div class="heading10 section-text">
+        The best way to achieve Findable data is by:
+    </div>
+    <div class="heading10 section-text">
+        <ul class="bullet-list no-padding heading10">
+            <li class="no-padding">Depositing your dataset into a recognized data repository which assigns globally unique persistent identifiers (such as DOIs).</li>
+            <li class="no-padding">Add as much contextual information (metadata) as possible when depositing your dataset into the repository.</li>
+        </ul>
+    </div>
+    <div class="heading10 section-text">
+        <em><span class="u-underlined">A</span>ccessible</em>
+    </div>
+    <div class="heading10 section-text">
+        Accessible data refers to data that can be accessed once found; this may involve authentication of the user and authorization of access.
+    </div>
+    <div class="heading10 section-text">
+        Accessible data requires that:
+    </div>
+    <div class="heading10 section-text">
+        <ul class="u-clean-list heading10">
+            <li>A1. (Meta)data are retrievable by their identifier using a standardized communications protocol
+                <ul class="u-clean-list heading10">
+                    <li>A1.1 The protocol is open, free, and universally implementable</li>
+                    <li>A1.2 The protocol allows for an authentication and authorization procedure, where necessary</li>
+                </ul>
+            </li>
+            <li>A2. Metadata are accessible, even when the data are no longer available</li>
+        </ul>
+    </div>
+    <div class="heading10 section-text">
+        The best way to achieve Accessible data is by:
+    </div>
+    <div class="heading10 section-text">
+        <ul class="bullet-list no-padding heading10">
+            <li class="no-padding">Depositing your dataset into a recognized data repository which uses standard communications protocols like http://.
+            </li><li class="no-padding">Ensuring that the data repository you choose gives continued access to metadata even when datasets are removed.</li>
+        </ul>
+    </div>
+
+    <div class="heading10 section-text">
+      <em><span class="u-underlined">I</span>nteroperable</em>
+  </div>
+  <div class="heading10 section-text">
+      Interoperable data refers to data that can be compared and combined with data from different sources, by both humans and machines.
+  </div>
+  <div class="heading10 section-text">
+      Interoperable data requires that:
+      <ul class="u-clean-list heading10">
+          <li>I1. (Meta)data use a formal, accessible, shared, and broadly applicable language for knowledge representation.</li>
+          <li>I2. (Meta)data use vocabularies that follow FAIR principles</li>
+          <li>I3. (Meta)data include qualified references to other (meta)data</li>
+      </ul>
+  </div>
+  <div class="heading10 section-text">
+  </div>
+  <div class="heading10 section-text">
+      The best way to achieve Interoperable data is by:
+  </div>
+  <div class="heading10 section-text">
+      <ul class="bullet-list no-padding heading10">
+          <li class="no-padding">Checking FAIRsharing.org for the standards that apply to your data type and using them.</li>
+          <li class="no-padding">Ensuring that the data repository you choose allows you to include links or references to other related data.</li>
+          <li class="no-padding">Using open, non-proprietary file formats for your data.</li>
+      </ul>
+  </div>
+
+  <div class="heading10 section-text">
+    <em><span class="u-underlined">R</span>eusable</em>
+</div>
+<div class="heading10 section-text">
+    Sharing data which can be reused by others is the main goal of the FAIR Principles.
+</div>
+<div class="heading10 section-text">
+    Reusable data requires that:
+</div>
+<div class="heading10 section-text">
+    <ul class="u-clean-list heading10">
+        <li>R1. (Meta)data are richly described with a plurality of accurate and relevant attributes
+            <ul class="u-clean-list heading10">
+                <li>R1.1. (Meta)data are released with a clear and accessible data usage license</li>
+                <li>R1.2. (Meta)data are associated with detailed provenance</li>
+                <li>R1.3. (Meta)data meet domain-relevant community standards</li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+<div class="heading10 section-text">
+  The best way to achieve Reusable data is by:
+</div>
+<div class="heading10 section-text">
+  <ul class="bullet-list no-padding heading10">
+      <li class="no-padding">Adding as much contextual information (metadata) as possible when depositing your dataset into a repository.</li>
+      <li class="no-padding">Applying an open license to your data, preferably CC0 or CC-BY 4.0.</li>
+      <li class="no-padding">Checking FAIRsharing.org for the standards that apply to your data type and using them.</li>
+  </ul>
+</div>
+
+<div class="heading4 section-subheading" name="approvedrepositories" id="approvedrepositories">F1000Research-approved repositories</div>
+    <div class="heading10 section-text">
+        Below is a list of repositories that have already been approved for hosting data alongside an F1000Research article.
+    </div>
+    <div class="heading10 section-text">
+        If you are an author who wishes to use a repository not already on this list, including institutional data repositories, please <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link">contact us</a>.
+    </div>
+    <div class="heading10 section-text">
+        If you manage a repository and would like to be included on the list, please complete our <a href="https://f1000research.s3.amazonaws.com/linked/202346.Repository_Evaluation_Form.docx" class="in-text-link" target="_blank">Repository Evaluation form</a> and <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link">return it to us</a>.
+    </div>
+    <div class="heading10 section-text">
+        In addition to your research data, you should ensure that your research materials and supporting documents are also deposited into an appropriate repository.
+    </div>
+    <div class="heading10 section-text">
+        Some types of data benefit from visualization within the article. F1000Research welcomes the submission of articles featuring <a href="https://blog.f1000.com/2017/07/19/so-long-static-we-now-support-interactive-ploty-figures-in-our-articles/?_ga=910148448.1722511396" class="in-text-link" target="_blank">Plot.ly interactive figures</a> and <a href="https://blog.f1000.com/2017/04/20/reanaly-seas-making-reproducibility-easier-with-code-ocean-widgets/?_ga=910148448.1722511396" class="in-text-link" target="_blank">Code Ocean compute capsules</a>. Videos and images can be displayed through a widget provided by Figshare. If you think your dataset would benefit from visualization, please contact us.
+    </div>
+
+    
+    <div class="heading10 section-text margin-top-20" name="generaldata" id="generaldata"><span class="bold">Datasets for which there is no discipline-specific repository; research materials and supporting documents</span></div>
+    <table cellspacing="0" cellpadding="0" class="f1r-table margin-top">
+        <thead>
+            <tr>
+                <td width="30%" class="top-left">Data Type</td>
+                <td width="35%">Where to submit*</td>
+                <td width="35%">What to include in the data availability section of your article</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="left">Any</td>
+                <td><a href="http://figshare.com/" class="in-text-link" target="_blank">Figshare</a><sup>$</sup></td>
+                <td>Title, DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Any, but especially deposits with mixed data and code</td>
+                <td><a href="https://zenodo.org/" class="in-text-link" target="_blank">Zenodo</a></td>
+                <td>Title, DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Any</td>
+                <td><a href="https://datadryad.org/stash" class="in-text-link" target="_blank">Dryad</a></td>
+                <td>Title, DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Any, but especially data in SAV and POR formats</td>
+                <td><a href="https://dataverse.harvard.edu/" class="in-text-link" target="_blank">Dataverse</a></td>
+                <td>Title, DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Any, but especially deposits with mixed data, materials and documents</td>
+                <td><a href="https://osf.io/" class="in-text-link" target="_blank">Open Science Framework</a><sup>†</sup></td>
+                <td>Title, DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Deposits of mixed data and code</td>
+                <td><a href="https://codeocean.com/" class="in-text-link" target="_blank">Code Ocean</a></td>
+                <td>Title, DOI, embed code for interactive reanalysis tool</td>
+            </tr>
+            <tr>
+                <td class="left">Any biological data, but especially data linked to studies in other databases</td>
+                <td><a href="https://www.ebi.ac.uk/biostudies/" class="in-text-link" target="_blank">BioStudies</a></td>
+                <td>Title, accession number</td>
+            </tr>
+            <tr>
+                <td class="left">Research materials</td>
+                <td>
+                    Any appropriate public repository, such as
+                    <a href="http://www.addgene.org/" class="in-text-link" target="_blank">Addgene</a>,
+                    <a href="http://www.atcc.org/" class="in-text-link" target="_blank">American Type Culture Collection</a>,
+                    <a href="https://abrc.osu.edu/" class="in-text-link" target="_blank">Arabidopsis Biological Resource Center</a>,
+                    <a href="http://flystocks.bio.indiana.edu/" class="in-text-link" target="_blank">Bloomington Drosophila Stock Center</a>,
+                    <a href="https://cgc.umn.edu/" class="in-text-link" target="_blank">Caenorhabditis Genetics Center</a>,
+                    <a href="https://www.dsmz.de/deposit.html" class="in-text-link" target="_blank">DSMZ</a>,
+                    <a href="http://www.eucomm.org/" class="in-text-link" target="_blank">European Conditional Mouse Mutagenesis Program</a>,
+                    <a href="https://www.infrafrontier.eu/" class="in-text-link" target="_blank">European Mouse Mutant Archive</a>,
+                    <a href="http://www.komp.org/" class="in-text-link" target="_blank">Knockout Mouse Project</a>,
+                    <a href="http://www.jax.org/" class="in-text-link" target="_blank">Jackson Laboratory</a>,
+                    <a href="http://www.mmrrc.org/" class="in-text-link" target="_blank">Mutant Mouse Regional Resource Centers</a> and
+                    <a href="https://web.brc.riken.jp/en/" class="in-text-link" target="_blank">RIKEN Bioresource Centre</a>
+                </td>
+                <td>Accession number(s) or unique identifier(s)</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="heading10 section-text small-text">
+        * Please note that many repositories have a limit on the size (usually 2 or 5 GB) of single file uploads and charge for larger data files.<br>
+        $ If you think your data are suitable for visualization within your article through the Figshare viewer, please <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="small-text-link">contact us</a>.<br>
+        † Deposits must be made public and your project must be registered to ensure that a record will remain persistent and unchangeable.
+    </div>
+
+    <div class="heading10 section-text margin-top-20"><span class="bold">Software &amp; source code</span></div>
+    <table cellspacing="0" cellpadding="0" class="f1r-table margin-top">
+        <thead>
+            <tr>
+                <td width="30%" class="top-left">Data Type</td>
+                <td width="35%">Where to submit</td>
+                <td width="35%">What to include in the data availability section of your article</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="left">Latest source code</td>
+                <td>
+                    <a href="https://github.com/" class="in-text-link" target="_blank">GitHub</a> or
+                    <a href="https://bitbucket.org/" class="in-text-link" target="_blank">BitBucket</a>
+                </td>
+                <td>URL</td>
+            </tr>
+            <tr>
+                <td class="left">Archived source code</td>
+                <td><a href="https://zenodo.org/account/settings/github/" class="in-text-link" target="_blank">Zenodo</a></td>
+                <td>Title, DOI and license* used</td>
+            </tr>
+            <tr>
+                <td class="left">Deposits of mixed data and code</td>
+                <td><a href="https://codeocean.com/" class="in-text-link" target="_blank">Code Ocean</a></td>
+                <td>Title, DOI, embed code for interactive reanalysis tool</td>
+            </tr>
+            <tr>
+                <td class="left">Software</td>
+                <td>Authors may host software where they wish, though it is strongly recommended to use a stable URL</td>
+                <td>URL</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="heading10 section-text small-text">
+        * An open license must be assigned and we strongly advise authors to use an <a href="http://opensource.org/licenses" target="_blank" class="in-text-link tiny">OSI-approved license</a>.
+    </div>
+
+
+    <div class="heading10 section-text margin-top-20"><span class="bold">3D-printable models</span></div>
+    <table cellspacing="0" cellpadding="0" class="f1r-table margin-top">
+        <thead>
+            <tr>
+                <td width="30%" class="top-left">Data Type</td>
+                <td width="35%">Where to submit</td>
+                <td width="35%">What to include in the data availability section of your article</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="left">All 3D-printable models (including molecular, cellular, medical/anatomical and labware models)</td>
+                <td><a href="http://3dprint.nih.gov/" class="in-text-link" target="_blank">NIH 3D Print Exchange</a></td>
+                <td>Title, model ID, URL</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="heading10 section-text margin-top-20"><span class="bold">Health data (allowing restricted access to protect anonymity of participants)</span></div>
+    <table cellspacing="0" cellpadding="0" class="f1r-table margin-top">
+        <thead>
+            <tr>
+                <td width="30%" class="top-left">Data Type</td>
+                <td width="35%">Where to submit</td>
+                <td width="35%">What to include in the data availability section of your article</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="left">Addiction and HIV data</td>
+                <td><a href="http://www.icpsr.umich.edu/icpsrweb/NAHDAP/index.jsp" class="in-text-link" target="_blank">National Addiction &amp; HIV Data Archive Program</a></td>
+                <td>Title, DOI, Route of access</td>
+            </tr>
+            <tr>
+                <td class="left">Cancer imaging</td>
+                <td><a href="http://www.cancerimagingarchive.net/" class="in-text-link" target="_blank">Cancer Imaging Archive</a></td>
+                <td>Title, DOI, Route of access</td>
+            </tr>
+            <tr>
+                <td class="left">Cancer-related clinical trial data</td>
+                <td><a href="https://data.projectdatasphere.org/projectdatasphere/html/home" class="in-text-link" target="_blank">Project Datasphere</a></td>
+                <td>Title, DOI, Route of access</td>
+            </tr>
+            <tr>
+                <td class="left">Clinical trial data</td>
+                <td><a href="https://vivli.org/" class="in-text-link" target="_blank">Vivli</a></td>
+                <td>Title, DOI, Route of access</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="heading10 section-text margin-top-20">
+        <span class="bold">Humanities and social science data</span>
+    </div>
+    <table cellspacing="0" cellpadding="0" class="f1r-table margin-top">
+        <thead>
+            <tr>
+                <td width="30%" class="top-left">Data Type</td>
+                <td width="35%">Where to submit</td>
+                <td width="35%">What to include in the data availability section of your article</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="left">Any</td>
+                <td><a href="https://easy.dans.knaw.nl/ui/home" class="in-text-link" target="_blank">DANS-EASY*</a></td>
+                <td>Title, DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Any, but reserved for <a href="http://www.icpsr.umich.edu/icpsrweb/membership/administration/institutions" class="in-text-link" target="_blank">ISCPR member institutions</a></td>
+                <td><a href="https://www.openicpsr.org/" class="in-text-link" target="_blank">Open ICPSR</a></td>
+                <td>Title, DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Any</td>
+                <td><a href="http://www.data-archive.ac.uk/" class="in-text-link" target="_blank">UK Data Archive*</a></td>
+                <td>Title, DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Social and economic data</td>
+                <td><a href="https://www.ukdataservice.ac.uk/" class="in-text-link" target="_blank">UK Data Service</a></td>
+                <td>Title, DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Qualitative social science data</td>
+                <td><a href="https://qdr.syr.edu/" class="in-text-link" target="_blank">The Qualitative Data Repository</a></td>
+                <td>Title, DOI</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="heading10 section-text small-text">
+        * Deposits must be open access.
+    </div>
+
+    <div class="heading10 section-text">
+        <strong>Transcript data</strong>
+    </div>
+    <div class="heading10 section-text">
+        Qualitative data resulting from recordings of interviews or focus group discussions should be anonymised by redaction and uploaded to a general data repository (see above). If it is not possible to anonymise the data sufficiently by redaction, a restricted route of data access should be provided by the authors and a comprehensive statement must be added to the Data Availability section of the article (see <a href="#limitedexceptions" class="in-text-link js-table-scroll-to" data-sectionid="limitedexceptions">above</a> for data that cannot be shared). If the transcript data cannot be shared under any circumstances, please contact the editorial team, who will be able to advise you.
+    </div>
+
+
+    <div class="heading10 section-text margin-top-20"><span class="bold">Environmental and ecological data</span></div>
+    <table cellspacing="0" cellpadding="0" class="f1r-table margin-top">
+        <thead>
+            <tr>
+                <td width="30%" class="top-left">Data Type</td>
+                <td width="35%">Where to submit</td>
+                <td width="35%">What to include in the data availability section of your article</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="left">Complex environmental and ecological data</td>
+                <td><a href="https://knb.ecoinformatics.org/" class="in-text-link" target="_blank">The Knowledge Network for Biocomplexity</a>*</td>
+                <td>Title, DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Environmental data collected by NERC-funded researchers</td>
+                <td><a href="http://www.nerc.ac.uk/research/sites/data/" class="in-text-link" target="_blank">NERC data centres</a></td>
+                <td>Data centre name, title and DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Geospatial</td>
+                <td><a href="http://www.pangaea.de/" class="in-text-link" target="_blank">PANGAEA</a></td>
+                <td>Title, DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Geochemical</td>
+                <td><a href="http://www.earthchem.org/" class="in-text-link" target="_blank">EarthChem</a></td>
+                <td>Title, DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Climate data</td>
+                <td><a href="https://www.dkrz.de/up/systems/wdcc" class="in-text-link" target="_blank">World Data Center for Climate (WDCC)</a></td>
+                <td>Title, DOI</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="heading10 section-text small-text">
+        * Data entries must be made public.
+    </div>
+
+    <div class="heading10 section-text margin-top-20"><span class="bold">Chemical and macromolecular structures</span></div>
+    <table cellspacing="0" cellpadding="0" class="f1r-table margin-top">
+        <thead>
+            <tr>
+                <td width="30%" class="top-left">Data Type</td>
+                <td width="35%">Where to submit</td>
+                <td width="35%">What to include in the data availability section of your article</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="left">X-ray Crystallographic Information Files (CIFs), structure factors and checkCIF reports*</td>
+                <td><a href="https://www.ccdc.cam.ac.uk/deposit" class="in-text-link" target="_blank">Cambridge Crystallographic Data Centre</a></td>
+                <td>Compound name, CCDC deposition number</td>
+            </tr>
+            <tr>
+                <td class="left">3D protein structures</td>
+                <td><a href="http://www.rcsb.org/pdb/home/home.do" class="in-text-link" target="_blank">Protein Data Bank</a></td>
+                <td>PDB number</td>
+            </tr>
+            <tr>
+                <td class="left">Crystallography*</td>
+                <td><a href="http://www.crystallography.net/" class="in-text-link" target="_blank">Crystallography Open Database</a></td>
+                <td>COD ID</td>
+            </tr>
+            <tr>
+                <td class="left">X-ray images</td>
+                <td><a href="http://www.cxidb.org/" class="in-text-link" target="_blank">Coherent X-ray Imaging Data Bank</a></td>
+                <td>Title, DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Electron Microscopy</td>
+                <td><a href="http://www.emdataresource.org/" class="in-text-link" target="_blank">Electron Microscopy Data Resource (EMDB)</a></td>
+                <td>Accession number(s)</td>
+            </tr>
+            <tr>
+                <td class="left">NMR Spectroscopy</td>
+                <td><a href="http://www.bmrb.wisc.edu/" class="in-text-link" target="_blank">Biological Magnetic Resonance Data Bank (BMRB)</a></td>
+                <td>Accession number(s)</td>
+            </tr>
+            <tr>
+                <td class="left">Chemical structures, annotations and associated bioassay test results</td>
+                <td><a href="https://pubchem.ncbi.nlm.nih.gov/" class="in-text-link" target="_blank">PubChem</a></td>
+                <td>CID(s)</td>
+            </tr>
+            <tr>
+                <td class="left">Chemical structures, spectra and syntheses</td>
+                <td><a href="http://www.chemspider.com/" class="in-text-link" target="_blank">ChemSpider</a></td>
+                <td>ChemSpider ID</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="heading10 section-text small-text">
+        * X-ray crystallography validation reports should be submitted (as a PDF) directly to F1000Research via the submission system.
+    </div>
+
+    <div class="heading10 section-text margin-top-20"><span class="bold">Neuroimaging data</span></div>
+    <table cellspacing="0" cellpadding="0" class="f1r-table margin-top">
+        <thead>
+            <tr>
+                <td width="30%" class="top-left">Data Type</td>
+                <td width="35%">Where to submit</td>
+                <td width="35%">What to include in the data availability section of your article</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="left">Raw fMRI datasets</td>
+                <td><a href="https://openfmri.org/" class="in-text-link" target="_blank">OpenfMRI</a></td>
+                <td>Title and accession number(s) </td>
+            </tr>
+            <tr>
+                <td class="left">MRI and PET unthresholded statistical maps</td>
+                <td><a href="http://neurovault.org/" class="in-text-link" target="_blank">NeuroVault</a>*</td>
+                <td>Title and URL (which includes a unique data ID)</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="heading10 section-text small-text">
+        * Please note that authors will still be expected to deposit their raw neuroimaging data in an appropriate repository. Also, once submitted, administrative powers will be transferred to F1000Research. This is necessary to ensure stability of the dataset; this transfer does not affect the CC0 license assigned to all NeuroVault submissions.
+    </div>
+
+    <div class="heading10 section-text margin-top-20"><span class="bold">Sequence and omics data</span></div>
+    <table cellspacing="0" cellpadding="0" class="f1r-table margin-top">
+        <thead>
+            <tr>
+                <td width="30%" class="top-left">Data Type</td>
+                <td width="35%">Where to submit</td>
+                <td width="35%">What to include in the data availability section of your article</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="left">Expression and sequence data (including Nucleotide/protein sequence, microarray, SNP/SNV, GWAS, phenotype or sequence-based reagent data)
+                    <br><br>Systems and chemical biology data (including chemical entities, chemical reactions, computational models, metabolic profiles, or molecular interactions)
+                </td>
+                <td>
+                    Any appropriate <a href="https://www.insdc.org/" class="in-text-link" target="_blank">INSDC member repository</a>, e.g. <a href="https://www.ddbj.nig.ac.jp/index-e.html" class="in-text-link" target="_blank">DDBJ</a>, <a href="https://www.ebi.ac.uk/ena/browser/home" class="in-text-link" target="_blank">ENA</a> or <a href="https://submit.ncbi.nlm.nih.gov/" class="in-text-link" target="_blank">NCBI</a> repositories.*
+                    <br><br>
+                    The <a href="https://ngdc.cncb.ac.cn/gsa/" class="in-text-link" target="_blank">GSA</a>, which is working towards INSDC membership, is also acceptable.
+                    <br><br>
+                    Researchers in China may alternatively use the <a href="https://db.cngb.org/cnsa/" class="in-text-link" target="_blank">CNGB Sequence Archive</a>.
+                </td>
+                <td>Accession number(s).<br>For SNP/SNV data please provide HGVS name(s), local ID(s) and rs/ss number(s)</td>
+            </tr>
+            <tr>
+                <td class="left">Metabolomic data</td>
+                <td>
+                    <a href="http://www.metabolomicsworkbench.org/" class="in-text-link" target="_blank">Metabolomics Workbench</a><sup>$</sup>
+                </td>
+                <td>Project DOI, Study ID</td>
+            </tr>
+            <tr>
+                <td class="left">Proteomic data</td>
+                <td>
+                    Any appropriate <a href="http://www.proteomexchange.org/" class="in-text-link" target="_blank">ProteomeXchange</a> member repository
+                </td>
+                <td>Accession number(s)</td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="heading10 section-text small-text">
+        * Some higher-level repositories, such as BioProject and BioStudies, provide access to data deposited in various archival databases. In these cases, please cite the accession numbers that are assigned to the data submissions by the archival databases in addition to the higher-level identifier.<br>$ Or any appropriate INSDC member repository, see above.
+    </div>
+
+    <div class="heading10 section-text margin-top-20"><span class="bold">Physics</span></div>
+    <table cellspacing="0" cellpadding="0" class="f1r-table margin-top">
+        <thead>
+            <tr>
+                <td width="30%" class="top-left">Data Type</td>
+                <td width="35%">Where to submit</td>
+                <td width="35%">What to include in the data availability section of your article</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="left">High Energy Physics</td>
+                <td><a href="https://www.hepdata.net/" class="in-text-link" target="_blank">HEPData</a></td>
+                <td>Title, DOI</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="heading10 section-text margin-top-20"><span class="bold">Materials Science</span></div>
+    <table cellspacing="0" cellpadding="0" class="f1r-table margin-top">
+        <thead>
+            <tr>
+                <td width="30%" class="top-left">Data Type</td>
+                <td width="35%">Where to submit</td>
+                <td width="35%">What to include in the data availability section of your article</td>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="left"><i>Ab initio</i> electronic structures</td>
+                <td><a href="https://nomad-lab.eu/services/repo-arch" class="in-text-link" target="_blank">NOMAD Repository</a></td>
+                <td>Title, DOI</td>
+            </tr>
+            <tr>
+                <td class="left">Computational, but especially calculations with full provenance</td>
+                <td><a href="https://www.materialscloud.org/" class="in-text-link" target="_blank">Materials Cloud</a></td>
+                <td>Title, DOI</td>
+            </tr>
+        </tbody>
+    </table>
+</em></em>
+            </div>            
+        </div>
+    </div>
+  </div>
+        <!-- Sidebar Right -->
+        <div class="col-md-2">
+            <div class="site-nav u-hide u-show--ib@md">
+                <div class="site-nav-heading heading5 align-right">
+                    About F1000Research
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'how_it_works' %}" class="sidebar-link" title="Open the How it Works page.">How it Works</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'reviewers' %}" class="sidebar-link" title="Open the Reviewer Guidelines page.">For Reviewers</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'editors' %}" class="sidebar-link" title="Open the advisors page.">Our Advisors</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="{% url 'policies' %}" class="sidebar-link" title="Open the policies page.">Policies</a>
+                </div>
+                {% comment %} <div class="site-nav-option">
+                    <a href="/glossary" class="sidebar-link" title="Open the glossary page.">Glossary</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="/faqs" class="sidebar-link" title="Open the FAQs page.">FAQs</a>
+                </div> {% endcomment %}
+                <div class="site-nav-option">
+                    <a href="{% url 'contact' %}" class="sidebar-link" title="Open the contact page.">Contact</a>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+{% endblock %}
+

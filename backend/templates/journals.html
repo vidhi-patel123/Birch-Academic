@@ -1,0 +1,412 @@
+{% extends "index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="static/css/books.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+   $(document).ready(function(){
+    $('.volume-link').click(function(event){
+        event.preventDefault();
+        
+        // Get the data attributes from the clicked link
+        var volume = $(this).data('volume');
+        var issue = $(this).data('issue');
+        var title = $(this).data('title');
+        var authors = $(this).data('authors');
+        
+        // Update the right section with the selected details
+        $('#lblVolume').text(volume + ' ' + issue);
+        $('#dlDocuments tbody').html(`
+            <tr>
+                <td align="left" colspan="2">
+                    <span id="dlDocuments_ctl00_lblID" style="display: none">93</span>
+                    ${title} by ${authors}
+                </td>
+            </tr>
+            <tr>
+                <td style="font-size: 14px; color: #0079b2; vertical-align: middle; padding-left: 10px">
+                    <div class="newscss">
+                        <img id="dlDocuments_ctl00_Image1" src="{% static 'images/pdf_icon.png' %}" style="border-width:0px;">
+                        &nbsp;<a id="dlDocuments_ctl00_lnkViewPDF" href="javascript:void(0);">Download PDF</a>
+                        &nbsp;&nbsp;
+                        <span id="dlDocuments_ctl00_lblIsFullTextAvailable" style="display:none">NO</span>
+                        <a id="dlDocuments_ctl00_lnkViewHTML" disabled="disabled">View HTML</a>
+                        &nbsp;&nbsp;
+                        <span id="dlDocuments_ctl00_lblIsAbstractAvailable" style="display:none">NO</span>
+                        <a id="dlDocuments_ctl00_lnkAbstract" disabled="disabled">Abstract</a>
+                        &nbsp;&nbsp;
+                        <a id="dlDocuments_ctl00_lnkThumbnails" href="javascript:void(0);">Thumbnails</a>
+                        &nbsp;&nbsp;
+                        <a id="dlDocuments_ctl00_lnkRelatedContent" disabled="disabled">Related Content</a>
+                        &nbsp;&nbsp;
+                        <a id="dlDocuments_ctl00_lnkSupplementalMaterial" disabled="disabled">Supplemental Material</a>
+                    </div>
+                </td>
+                <td align="right"></td>
+            </tr>
+        `);
+    });
+});
+
+    </script>
+
+<style>
+     .card:hover {
+            transform: translateY(-10px);
+            background-color: #f1dd93; /* Change this to the color you want */
+            transition: background-color 0.3s ease; /* Optional: adds a smooth transition */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .animated-image {
+    transition: transform 0.5s ease;
+}
+
+.animated-image:hover {
+    transform: scale(1.1);
+}
+
+/* Container for the sidebar and issues section */
+.container {
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* Single row layout for sidebar and issues */
+.col {
+    display: flex;
+}
+
+/* Sidebar styling */
+.col-md-3 {
+    flex: 1;
+    padding: 15px;
+    padding-left: 0; /* Adjusted padding */
+    padding-right: 15px; /* Ensures spacing from other columns */
+}
+
+/* Accordion styling */
+.accordion-button {
+    background-color: #f8f9fa;
+    color: #333;
+    border: none;
+    font-weight: bold;
+}
+
+.accordion-button:not(.collapsed) {
+    color: #007bff;
+    background-color: #e9ecef;
+}
+
+.accordion-body {
+    padding: 15px;
+}
+
+.accordion-item {
+    margin-bottom: 10px;
+}
+
+/* Issues section styling */
+.issues-container {
+    border: 1px solid #ddd;
+    background-color: #ffffff;
+    padding: 15px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    width: 100%; /* Ensure full width in its column */
+}
+
+.current-issue h3, 
+.archives h3 {
+    color: #0073aa; /* Blue color */
+    font-size: 1.1em;
+    margin: 0 0 10px;
+    padding: 5px 0;
+    border-bottom: 2px solid #0073aa; /* Blue bottom border */
+    font-weight: bold;
+}
+
+.issues-container ul {
+    list-style-type: none; /* Removes default bullets */
+    padding-left: 0;
+}
+
+.issues-container li {
+    padding: 5px 0;
+    border-bottom: 1px dotted #ccc; /* Dotted line between items */
+    color: #333; /* Dark gray text */
+    font-size: 0.9em;
+}
+
+.issues-container li:before {
+    content: "» ";
+    color: #0073aa; /* Blue color for the arrow */
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.issues-container li:last-child {
+    border-bottom: none; /* Remove border from the last item */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .col {
+        flex-direction: column;
+    }
+}
+
+
+
+
+
+
+.journal-actions {
+    margin-top: 20px;
+}
+
+.journal-actions .btn {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 10px 15px;
+    color: #007bff;
+    background-color: #f9f9f9;
+    border: 1px solid #007bff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.journal-actions .btn:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+
+</style>
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 my-4 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <!-- <img src="{% static "images/background img.jpg" %}" alt="Books" class="img-fluid mb-4"> -->
+        <h1 class="display-4 text-white animated slideInDown mb-4">Journals & Magazines</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'index' %}">Home</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page">Journals & Magazines</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Right-Aligned Search Bar -->
+{% comment %} <div class="d-flex justify-content-center mb-2">
+    <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search by keywords">
+        <button class="search-button" id="search-button" aria-label="Search">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+</div> {% endcomment %}
+
+<form method="get" action="{% url 'journals' %}" class="mb-3">
+    <input type="text" name="search" value="{{ search_query }}" class="form-control" placeholder="Search journals...">
+</form>
+
+
+<!-- A to Z Filter Buttons -->
+<div class="container text-center my-4">
+    <div class="custom-btn-group box" role="group" aria-label="A to Z Filter">
+        <small class="mb-4">A to Z Book Filter:</small> <br/><!-- Added title -->
+        {% for letter in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' %}
+        <a href="?letter={{ letter }}" class="{% if letter == selected_letter %}active{% endif %}">{{ letter }}</a>
+        {% endfor %}
+        <!-- <a href="?letter=0-9" class="btn btn-outline-primary {% if selected_letter == '0-9' %}active{% endif %}">0-9</a> -->
+        <a href="?letter={{All}}" class="{% if selected_letter == 'All' %}active{% endif %}">All</a>
+    </div>
+</div>
+
+<div class="container mt-2">
+    <div class="row">
+        <!-- Left Section (Issues) -->
+        <div class="col-md-3">
+            <div class="issues-container">
+                <div class="current-issue mb-4">
+                
+                   <h3>Current Issue</h3>
+                    {% if current_issue %}
+                    <ul>
+                        <div class="current-issue mb-4">
+                
+                            <div class="archive-list">
+                                {% if current_issue %} 
+                                    <a href="{% url 'journals'%}?journal_id={{current_issue.id}}">{{ current_issue.volume }} - {{ current_issue.number}} {{current_issue.issue}} - {{ current_issue.title }}</a>
+                               {% comment %} {% url 'journal_detail' current_issue.id %} {% endcomment %}
+                                    {% else %}
+                                    <p>No current issue.</p>
+                                {% endif %}
+                            </div>
+        
+                        </div>
+                    </ul>
+                   {% else %}
+                    <p>No current issue available.</p>
+                {% endif %}  
+                </div>
+
+                <div class="archives">
+                    <h3>Archives</h3>
+                    <ul>
+                        <div class="left-panel">
+                            <div class="archive-list">
+                                {% for archive in archives %}
+                                        {% comment %} <li><a href="{% url 'archive_detail' archive.id %}">{{ archive.title }}</a></li> {% endcomment %}
+                                    <a href="{% url 'journals' %}?journal_id={{ archive.id }}"> {{ archive.volume }} - {{archive.number}} - {{archive.issue}} - {{ archive.title }} <br></a>
+                                {% empty %}
+                                    <p>No archives found.</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="col-md-9" id="rightside">
+            <div class="vision">
+                <div class="visheading">
+                    <span id="lblVolume">Select a Volume and Issue</span>
+                </div>
+                <div class="visdetail">
+                    <input type="hidden" name="hdcount" id="hdcount">
+                    <table cellspacing="0" cellpadding="4" border="0" style="width:100%;border-collapse:collapse;">
+                        <tbody>
+
+                            <div class="container mt-2">
+                                <div class="row">
+                                    <div class="col-md-9" id="rightside">
+                                        <div class="vision">
+                                            <div class="visdetail">
+                                                <input type="hidden" name="hdcount" id="hdcount">
+                                                <table id="dlDocuments" cellspacing="0" cellpadding="4" border="0" style="width:100%;border-collapse:collapse;">
+                                                    
+                                                    <tbody>
+                                                        {% for journal in journals %}
+                                                    <tr>
+                                                        <td>{{ journal.volume }}- {{journal.issue}}-{{ journal.title }} by <b>{{ journal.authors }}</b></td>
+                                                        <td style="font-size: 14px; color: #0079b2; vertical-align: middle; padding-left: 10px">
+                                                            <div class="newscss">
+                                                                <img id="dlDocuments_ctl00_Image1" src="{% static 'images/pdf_icon.png' %}" style="border-width:0px;">
+                                                                <a href="{% url 'download_pdf' journal.id %}">Download PDF</a>
+                                                                &nbsp;&nbsp;
+                                                                <span id="dlDocuments_ctl00_lblIsFullTextAvailable" style="display:none">NO</span>
+                                                                <a href="{% url 'view_html' journal.id %}" disabled="disabled">View HTML</a>
+                                                                &nbsp;&nbsp;
+                                                                <span id="dlDocuments_ctl00_lblIsAbstractAvailable" style="display:none">NO</span>
+                                                                <a href="{% url 'view_abstract' journal.id %}" disabled="disabled">Abstract</a>
+                                                               &nbsp;&nbsp;
+                                                                <a href="{% url 'view_thumbnails' journal.id %}">Thumbnails</a>
+                                                                &nbsp;&nbsp;
+                                                                <a href="{% url 'related_content' journal.id %}" disabled="disabled">Related Content</a>
+                                                                &nbsp;&nbsp;
+                                                                <a href="{% url 'supplemental_material' journal.id %}" disabled="disabled">Supplemental Material</a>
+                                                            </div>
+                                                        </td>
+                                                        <td align="right">
+                                                        </td>
+                                                    </tr>
+                                                    {% endfor %}
+                                                </tbody>
+
+                                                {% comment %} <div class="content">
+                                                    {% if current_issue %}
+                                                        <div class="issue-title"></div>
+                                                       
+                                                        <tr>
+                                                            <td>{{ current_issue.title }} by <b>{{ current_issue.authors }}</b></td>
+                                                            <td style="font-size: 14px; color: #0079b2; vertical-align: middle; padding-left: 10px">
+                                                                <div class="newscss">
+                                                                    <img id="dlDocuments_ctl00_Image1" src="{% static 'images/pdf_icon.png' %}" style="border-width:0px;">
+                                                                    <a href="{% url 'download_pdf' current_issue.id %}">Download PDF</a>
+                                                                    &nbsp;&nbsp;
+                                                                    <span id="dlDocuments_ctl00_lblIsFullTextAvailable" style="display:none">NO</span>
+                                                                    <a href="{% url 'view_html' current_issue.id %}" disabled="disabled">View HTML</a>
+                                                                    &nbsp;&nbsp;
+                                                                    <span id="dlDocuments_ctl00_lblIsAbstractAvailable" style="display:none">NO</span>
+                                                                    <a href="{% url 'view_abstract' current_issue.id %}" disabled="disabled">Abstract</a>
+                                                                   &nbsp;&nbsp;
+                                                                    <a href="{% url 'view_thumbnails' current_issue.id %}">Thumbnails</a>
+                                                                    &nbsp;&nbsp;
+                                                                    <a href="{% url 'related_content' current_issue.id %}" disabled="disabled">Related Content</a>
+                                                                    &nbsp;&nbsp;
+                                                                    <a href="{% url 'supplemental_material' current_issue.id %}" disabled="disabled">Supplemental Material</a>
+                                                                </div>
+                                                            </td>
+                                                            <td align="right">
+                                                            </td>
+                                                        </tr>
+                                                    {% else %}
+                                                        <p>Please select an issue.</p>
+                                                    {% endif %}
+                                                </div> {% endcomment %}
+
+                                            </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> 
+
+                            <!-- Details will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>  
+    </div>
+</div>
+
+  
+<!-- PAGINATION -->
+{% comment %} <div class="archive-pagination-container my-4">
+    <ul class="pagination" role="menubar" aria-label="Archive Pagination">
+        {% if archive_page_obj.has_previous %}
+            <li><a href="?archive_page=1"><span><i class="fa-regular fa-chevrons-left"></i></span></a></li>
+            <li><a href="?archive_page={{ archive_page_obj.previous_page_number }}"><span><i class="fa-regular fa-chevron-left"></i></span></a></li>
+        {% else %}
+            <li class="disabled"><span><i class="fa-regular fa-chevrons-left"></i></span></li>
+            <li class="disabled"><span><i class="fa-regular fa-chevron-left"></i></span></li>
+        {% endif %}
+
+        {% for num in archive_page_obj.paginator.page_range %}
+            {% if num == archive_page_obj.number %}
+                <li class="active"><span>{{ num }}</span></li>
+            {% else %}
+                <li><a href="?archive_page={{ num }}">{{ num }}</a></li>
+            {% endif %}
+        {% endfor %}
+
+        {% if archive_page_obj.has_next %}
+            <li><a href="?archive_page={{ archive_page_obj.next_page_number }}"><span><i class="fa-regular fa-chevron-right"></i></span></a></li>
+            <li><a href="?archive_page={{ archive_page_obj.paginator.num_pages }}"><span><i class="fa-regular fa-chevrons-right"></i></span></a></li>
+        {% else %}
+            <li class="disabled"><span><i class="fa-regular fa-chevron-right"></i></span></li>
+            <li class="disabled"><span><i class="fa-regular fa-chevrons-right"></i></span></li>
+        {% endif %}
+    </ul>
+</div> {% endcomment %}
+
+{% endblock %}
+
+<!-- Include Bootstrap JS for animations -->
+<script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/script.js' %}"></script>  
+

@@ -1,0 +1,544 @@
+{% extends "index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="static/css/policies.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+<script src="static/js/script.js"></script>
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 my-4 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <!-- <img src="{% static "images/background img.jpg" %}" alt="Books" class="img-fluid mb-4"> -->
+        <h1 class="display-4 text-white animated slideInDown mb-4">Policies</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'index' %}">Home</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page">About</li>
+                <li class="breadcrumb-item text-primary active" aria-current="page">Policies</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- <div class="heading2 f1r-page-heading with-breadcrumb">
+    <span class="t-h2">Policies</span>
+    <span class="is-hidden float-right is-right margin-top heading5 red header-update-message"></span>
+</div>
+
+<div class="policy-menu">
+    <a class="policy-menu__link is-active" href="#articlepolicies">Article Policies</a>
+    <a class="policy-menu__link" href="#postersandslides">Posters, Slides and Documents Policies</a>
+</div> -->
+
+<div class="container p-for-referees__content">
+    <div class="row     ">
+        <!-- Main Content -->
+        <div class="col-md-8 content d-flex ">
+            <div class="main-content">
+                <div class="page-content ">
+                    <h2 class="h1-title article-browse-h1-title bottom-shadow-wide" id="glossary-top">Policies</h2>
+                    <div class="c-hr--shadow"></div>
+<div class="policy-menu">
+    <a class="policy-menu__link is-active" href="#articlepolicies">Article Policies</a>
+    <a class="policy-menu__link" href="#postersandslides">Posters, Slides and Documents Policies</a>
+</div>
+ 
+<h2 name="articlepolicies" id="articlepolicies">Article Policies</h2>
+
+<p>
+    </p><ol type="1" class="infopage-list">
+        <li><a href="#originality">Originality</a></li>
+        <li><a href="#publicationcriteria">Publication criteria and authorship</a></li>
+        <li><a href="#compint">Competing interests</a></li>
+        <li>
+            <a href="#ethpol">Ethical Policies</a>
+            <br><span class="list-sub">4.1</span> <a href="#rihumans">Research involving humans</a>
+            <br><span class="list-sub">4.2</span> <a href="#rianimals">Research involving animals</a>
+            <br><span class="list-sub">4.3</span> <a href="#riplants">Research involving plants</a>
+        </li>
+        <li>
+            <a href="#imagemanip">Inappropriate image manipulation</a>
+        </li>
+        <li>
+            <a href="#regtrial">Registration of trials and systematic reviews</a>
+            <br><span class="list-sub">6.1</span> <a href="#trialreg">Trial registration</a>
+            <br><span class="list-sub">6.2</span> <a href="#sysrev">Systematic reviews registration</a>
+        </li>
+        <li><a href="#stofrep">Standards of reporting</a></li>
+        <li><a href="#dataavail">Data and software availability</a></li>
+        <li><a href="#licenses">Licenses</a></li>
+        <li>
+            <a href="#permcontent">Permanency of content</a>
+            <br><span class="list-sub">10.1</span> <a href="#correction">Correction</a>
+            <br><span class="list-sub">10.2</span> <a href="#retraction">Retraction</a>
+            <br><span class="list-sub">10.3</span> <a href="#ednote">Editorial Note</a>
+            <br><span class="list-sub">10.4</span> <a href="#exprofconcern">Expression of Concern</a>
+        </li>
+        <li><a href="#allofmisc">Allegations of misconduct</a></li>
+        <li><a href="#appealscomplaints">Appeals and complaints</a></li>
+        <li><a href="#commentspolicy">Policy for Comments on Articles</a></li>
+        <li>
+            <a href="#post-pub-peer-review">The peer review model</a>
+            <br><span class="list-sub">14.1</span> <a href="#stoppeerreview">Stopping peer review</a>
+        </li>
+        <li><a href="#advisorconduct">Guest Advisor and Advisory Board Code of Conduct</a></li>
+    </ol>
+<p></p>
+
+<p>Publication of any material in F1000Research denotes that all its authors have agreed to its content and have ensured that 
+F1000Research’s policies have been fully adhered to. Non-compliance with these policies may mean that an article cannot 
+be published.</p>
+<p>If an article is accepted for publication by F1000Research, F1000Research 
+    will publish your article on the F1000Research website in advance of any 
+    peer review being performed on the article. We seek to ensure that the 
+    content we produce, publish and for which we provide a platform is responsible, and 
+    has been selected and produced without bias. We respect the intellectual property rights
+     of our contributors and seek to avoid unethical publishing behaviors, which are not in 
+     line with our policies, including but not limited to, plagiarism, fabrication, defamation,
+      and misinformation.</p>
+<p class="u-mb--0">Our <a href="/about/legal/additionaltermsandconditions#publication" class="in-text-link small">Publication Terms and Conditions</a> set out the publishing standards by which we operate. We require that all work</p>
+<ul class="bullet-list">
+    <li class="standard-padding">sets out to be fair and accurate</li>
+    <li class="standard-padding">clearly differentiates between fact and opinion</li>
+    <li class="standard-padding">is obtained by legitimate and ethical means</li>
+    <li class="standard-padding">is evidence-based</li>
+    <li class="standard-padding">and shall be promptly corrected (where appropriate) or withdrawn if it is subsequently found to be dangerous, inaccurate or misleading.</li>
+</ul>
+<p>The acceptability of any article shall be decided by F1000Research at its discretion, taking into account F1000Research policies. F1000Research reserves the right, at its discretion, to not proceed with publication at any time or to remove the Content following publication, including but not limited to, if there are legal or ethical concerns with the article.</p>
+
+<h2 class="h2-title padding-top" name="originality" id="originality">1. Originality</h2>
+All articles submitted to F1000Research must be original; the work, or large parts of it, must not have been published previously or be currently under consideration or review elsewhere. If there is any significant overlap with another paper, this must be cited in the article and mentioned on submission. F1000Research uses Crossref’s similarity checker (iThenticate) to check for plagiarism in articles; if clear plagiarism (including self-plagiarism) is identified, the article will be rejected.
+<p>F1000Research strongly discourages excessive or inappropriate self-citation.</p>
+<p>Articles previously posted on a preprint server, such as ArXiv, bioRxiv, agriRxiv or PeerJ PrePrints can be submitted for publication in F1000Research. Posters and slides already posted on F1000Research can be written up as articles, following our <a href="/for-authors/article-guidelines" class="in-text-link small">article guidelines</a>, and submitted to F1000Research.</p>
+<p>Submitted articles with content that infringes copyright may be rejected if the problematic sections cannot be removed.</p>
+<p>Authors who wish to reproduce a figure or table from a previous copyrighted publication are responsible for obtaining the permission of copyright holders and for clearly referencing the original source. Figures that were previously published under a creative commons license may be reused under the condition of the <a href="http://creativecommons.org/licenses/" target="_blank" class="in-text-link small">specific license</a> that applies to those figures.</p>
+
+<h2 class="h2-title padding-top" name="publicationcriteria" id="publicationcriteria"><span id="aaa"></span>2. Publication criteria and authorship</h2>
+The F1000Research platform is set up to make it easy for research scholars in all fields to share their research rapidly, and to facilitate a constructive academic discussion. F1000Research does not have Editors who make an editorial judgement on whether results and data presented in a given article are 'valid'; this is ultimately the authors’ responsibility and assessed by expert reviewers.
+<p>However, articles on F1000Research must represent scholarly work that is suitable for formal peer review, so only authors formally affiliated with an accredited institution or recognised organization are able to publish. An objective requirement for publication of an article presenting research is therefore primarily based on affiliation, as outlined below. (Please note that some <a href="/gateways" class="in-text-link small">gateways</a> have more specific criteria (e.g. a requirement for authors to be affiliated with a specific organisation); details can be found in each gateway under “About this gateway”.)</p>
+
+<p class="u-mb--0"><span class="bold">Publication criteria for research outputs presenting original data and results:</span></p>
+<ul class="bullet-list">
+    <li class="standard-padding">Authors must be formally affiliated at an accredited institution or recognised organization.</li>
+    <li class="standard-padding">Author affiliation is verified through institutional/organizational email address AND institutional/organizational website profile (or other means).</li>
+    <li class="standard-padding">At least one author on the article (who should have made a key contribution to the article) must meet these key criteria for it to be suitable for publication in F1000Research.</li>
+    <li class="standard-padding">If authors do not believe that they meet the publication criteria, please contact the editorial office (<a href="mailto:research@f1000.com?_ga=910148448.1722511396">research@f1000.com</a>) to discuss further.</li>
+</ul>
+
+<p>Authors must be aware that using AI-based tools and technologies for article content generation, e.g. large language models (LLMs), generative AI, and chatbots (e.g. ChatGPT), is not in line with our authorship criteria. All authors are wholly responsible for the originality, validity and integrity of the content of their submissions. Therefore, LLMs and other similar types of tools do not meet the criteria for authorship.</p>
+
+<p><span class="bold">Publication of Reviews and Opinion articles</span></p>
+<p>F1000Research encourages open, scholarly review and debate of research findings, trends and topics that are of direct relevance to researchers in the form of Reviews and Opinion articles. Submissions of this type must represent a useful addition to the scientific literature and must be presented in a format that is suitable for peer review. While researchers who meet the criteria outlined above are entitled to publish any article presenting new research and data, the decision of whether a submitted review or opinion article is suitable for publication and subsequent open peer review by experts, ultimately lies with F1000Research's Editorial Director.</p>
+<p>Editorials are published by invitation only.</p>
+
+<p><span class="bold">CRediT</span></p>
+<p>All authors should have made a clear contribution to the published article. As a guide, authors should refer to the criteria for authorship that have been developed by <a href="http://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html" target="_blank" class="in-text-link small">The International Committee of Medical Journal Editors (ICMJE)</a>. Each author's contribution must be detailed by selecting <a href="http://credit.niso.org" target="_blank" class="in-text-link small">CRediT roles</a> on the article submission form.</p>
+<p>Anyone who has contributed but does not meet the criteria for authorship (for example, purely technical or writing assistance) should be listed in the 'Acknowledgments' section. The involvement of any professional scientific or medical writer assistance must be declared. Authors should obtain permission to include the name and affiliation, from all those mentioned in the Acknowledgments section.</p>
+<p>Any assistance from AI tools for content generation (e.g. LLMs) and other similar types of technical tools which generate article content, must be clearly acknowledged within the article. It is the responsibility of authors to ensure the validity, originality and integrity of their article content. Authors are expected to use these types of tools responsibly and in accordance with our editorial policies on authorship and principles of publishing ethics.</p>
+
+<p><span class="bold">Correspondence with authors</span>: If an author requires a change to the article, the editorial office will require confirmation of the identification of the individual. Usually, this will be via sending an email using the email address that F1000Research has stored on the system. If this is no longer possible, please contact the editorial team, who will be able to assist with confirmation of identification.</p>
+
+<p><span class="bold">Changes in authorship:</span> If the author list of an article changes following its publication, a new version of the article can be published with an explanation included in the ‘Amendments’ section at the top of the new version. Any changes in authorship must be confirmed by all authors. If the editorial team is unable to contact an author, the corresponding author is responsible for facilitating communication. In agreement with <a href="http://publicationethics.org/resources/guidelines" target="_blank" class="in-text-link small">COPE guidelines</a>, the editorial team cannot take responsibility for resolving any disputes over authorship; any disagreements amongst the authors must be settled by the authors’ institution(s).</p>
+
+<p><span class="bold">Changes to author names:</span> F1000Research understands that authors, reviewers or commenters may wish to change their names for many reasons, including gender identity recognition, marriage, divorce and other personal reasons. Following a name change request, the editorial office will require confirmation of the identification of the individual, as per all <a href="#publicationcriteria" class="in-text-link small scroll-adjust">communications with authors</a>, as we will need to check you are requesting the name change on your own behalf. To avoid any distress this process may cause, F1000Research is keen to work with researchers to enable them to provide identification on their own terms. We do not require legal or official proof of a name change.</p>
+
+<p>Researchers should note that the corresponding author will be contacted to make them aware that a name change has taken place. Researchers may wish to inform their co-authors of the change, for example so that they use an updated offline copy or change the way they cite the publication. Or researchers can rely on a notification from us to the corresponding author alone and the updated online version. Please inform us if we should wait until a particular date to enact the name change to give researchers time to communicate with co-authors if desired. If there are any reasons that the corresponding researcher should not be contacted, please let us know.</p>
+
+<p>For articles, any change of name will not require a new version of the article to be created; all existing versions will be edited to reflect the change and the DOI will remain the same. A Notice of Change will not be posted to articles unless requested by the researcher; if requested, the following standard text will be used: ‘A name change in the author list of this article was requested. The change was implemented on &lt;date&gt;’.</p>
+
+<p>If an article is indexed, F1000Research will exert all efforts to ensure that the change is propagated to indexer websites. However, please note that F1000Research cannot control the use or appearance on third party websites.</p>
+
+<p>Please note that F1000Research considers it a violation of publishing and personal ethics to request to change the name of another individual without their explicit consent. If an author, reviewer or commenter requires a name change, please contact the <a href="mailto:research@f1000.com?_ga=910148448.1722511396" target="_blank" class="in-text-link small">editorial office</a>. To protect the identify and personal data of the researcher requesting the name change, all correspondence will be treated in confidence, only team members that are required to implement the name change will be made aware, and the information will not be used for any use apart from name change implementation.</p>
+
+<h2 class="h2-title padding-top" name="compint" id="compint">3. Competing interests</h2>
+Authors must include a ‘Competing interests’ statement. A competing interest will not preclude publication, but it provides full transparency for the reviewers and readers. If there are no competing interests to declare, the following standard statement is added: ‘No competing interests were disclosed’.
+<p class="u-mb--0">A competing interest may be of non-financial or financial nature. Examples of competing interests include (but are not limited to):</p>
+<ul class="bullet-list">
+    <li class="standard-padding">individuals receiving funding, salary or other forms of payment from an organization, or holding stocks or shares from a company, that might benefit (or lose) financially from the publication of the findings;</li>
+    <li class="standard-padding">individuals or their funding organization or employer holding (or applying for) related patents;</li>
+    <li class="standard-padding">official affiliations and memberships with interest groups relating to the content of the publication;</li>
+    <li class="standard-padding">political, religious, or ideological competing interests.</li>
+</ul>
+Authors from pharmaceutical companies, or other commercial organizations that sponsor clinical trials, should declare these as competing interests on submission. The relationship of each author to such an organization should be explained in the ‘Competing interests’ section. Publications in F1000Research must not contain advertising.
+<p>The International Society for Medical Publication Professionals provides <a href="http://www.ismpp.org/gpp2" target="_blank" class="in-text-link small">good practice guidelines</a>, which are aimed at ensuring that “clinical trials sponsored by pharmaceutical companies are published in a responsible and ethical manner”.</p>
+<p>Reviewers are also required to declare any <a href="https://f1000research.s3.amazonaws.com/resources/F1000Research-Reviewer-Competing-Interests.pdf" target="_blank" class="in-text-link small">competing interests</a> in their reports, as are readers who contribute comments on the site.</p>
+<p>If an undisclosed competing interest is brought to the attention of the editorial office after publication, F1000Research will follow the <a href="https://publicationethics.org/competinginterests" target="_blank" class="in-text-link small">COPE guidelines</a>.</p>
+
+<h2 class="h2-title padding-top" name="ethpol" id="ethpol">4. Ethical Policies</h2>
+F1000Research adheres to the <a href="https://publicationethics.org/oversight" target="_blank" class="in-text-link small">COPE guidelines</a> relating to ethical oversight.
+<h4 class="h4-title" name="rihumans" id="rihumans">4.1 Research involving humans</h4>
+<div class="bold italic padding-top">Ethics approval</div>
+All studies involving humans (individuals, human data or material) must have been conducted according to the principles expressed in the <a href="https://www.wma.net/policies-post/wma-declaration-of-helsinki-ethical-principles-for-medical-research-involving-human-subjects" target="_blank" class="in-text-link small">Declaration of Helsinki</a>. Approval must have been obtained for all protocols from the authors’ institutional or other relevant ethics committee (Institutional Review Board, IRB) to ensure that they meet national and international guidelines. Details of this approval must be provided when submitting an article, including the institution, review board name, and permit number(s).
+<p>Human studies categorized by race/ethnicity, age, disease/disabilities, religion, sex/gender, sexual orientation, or other socially constructed groupings, should include a justification of the choice of definitions and categories, including whether any rules of human categorization were required by the relevant funding agencies. Appropriate non-stigmatizing language should be used when describing different groups.</p>
+<p>Ethics approval must be obtained before the research is conducted; retrospective approval can usually not be obtained and it may not be possible to publish the study.</p>
+<div class="bold italic padding-top">Patient privacy and informed consent for publication</div>
+As stated in the <a href="http://www.icmje.org/recommendations/" target="_blank" class="in-text-link small">Recommendations of the International Committee of Medical Journal Editors</a>: “Patients have a right to privacy that should not be infringed without informed consent. Identifying information should not be published in written descriptions, photographs, and pedigrees unless the information is essential for scientific purposes and the patient (or parent or guardian) gives written informed consent for publication. Informed consent for this purpose requires that the patient be shown the manuscript to be published. When informed consent has been obtained it should be indicated in the published article.”
+<p><span class="bold">Consent to participate:</span> For all studies involving human participants, including personal genomics studies, case reports, clinical trials, questionnaires, observations etc, informed written consent to take part in the research must have been obtained, and this should be stated in the article in a section entitled ‘Consent’. If only oral consent was obtained (rather than written), the reasons need to be explained, confirmation of IRB approval that oral consent was adequate must be provided, and a statement of how it was documented included in the Consent section.</p>
+<p><span class="bold">Consent for publication of identifiable data:</span> For any articles that include information that could potentially identify an individual, please ensure that you have obtained written, informed consent from all patients or healthy participants (or their legal guardians for minors, or next of kin if the participant is deceased), confirming that the results and any accompanying images can be published. This includes large clinical datasets with direct or indirect identifiers (<a href="http://www.trialsjournal.com/content/11/1/9" target="_blank" class="in-text-link small">see this article</a> for information), specific details about individuals, images and so on.</p>
+<p>If your article contains any identifiable images of individuals, you must include a statement confirming that you have permission to publish these images. If your article contains any clinical images or identifiable data then you must include an explicit consent statement under a separate heading of the ‘Consent’ section (we suggest: “We confirm that we have obtained permission to use [images/data] from the participants/patients/individuals included in this presentation”). Please also state the conditions under which the permission was obtained.</p>
+<p>Alternatively, if no consent for publication was required (e.g. the data has been anonymised), then this should be clearly stated and a note should be added confirming that such alterations have not distorted scientific meaning.</p>
+<p>Signed consent forms should be made available to the F1000Research editorial office if requested.</p>
+
+<h4 class="h4-title" name="rianimals" id="rianimals">4.2 Research involving animals</h4>
+Authors describing studies involving animals must have consulted the ‘<em>Animal Research: Reporting In Vivo Experiments</em>’ (ARRIVE) 2.0 <a href="http://www.nc3rs.org.uk/arrive-guidelines" target="_blank" class="in-text-link small">guidelines</a>, developed by the <a href="http://www.nc3rs.org.uk/" target="_blank" class="in-text-link small">NC3Rs</a> to improve standards of reporting, ensuring that the data from animal experiments can be fully scrutinized and utilized. Articles reporting <em>in vivo</em> experiments must adhere to the <a href="https://arriveguidelines.org/sites/arrive/files/documents/Author%20Checklist%20-%20E10%20only.pdf" target="_blank" class="in-text-link small">ARRIVE Essential 10 checklist</a> as a minimum, and we encourage authors to use the full ARRIVE 2.0 checklist. The relevant information outlined in these guidelines should be included in the appropriate section of the article.
+<p>Experiments involving vertebrates or regulated invertebrates must be carried out within the ethical guidelines provided by the authors’ institution and national or international regulations. Where applicable, a statement of ethics permission granted or animal licenses should be included. If animals were used but ethical approval was not required, a clear statement should be included stating why this approval was unnecessary.</p>
+<p>In all cases, a statement should be made to confirm that all efforts were made to ameliorate any suffering of animals and details of how this was achieved should be provided.</p>
+<p>Authors should comply with the <a href="http://www.cbd.int/convention/" target="_blank" class="in-text-link small">Convention on Biological Diversity</a> and the <a href="http://www.cites.org/eng/disc/text.php" target="_blank" class="in-text-link small">Convention on the Trade in Endangered Species of Wild Fauna and Flora</a>.</p>
+
+<h4 class="h4-title" name="riplants" id="riplants">4.3 Research involving plants</h4>
+Studies on plants must be carried out within the guidelines provided by the authors’ institution and national or international regulations. Where applicable, a statement of permissions granted or licenses should be included. Authors should comply with the <a href="http://www.cbd.int/convention/" target="_blank" class="in-text-link small">Convention on Biological Diversity</a> and the <a href="http://www.cites.org/eng/disc/text.php" target="_blank" class="in-text-link small">Convention on the Trade in Endangered Species of Wild Fauna and Flora</a>.
+
+
+
+<h2 class="h2-title padding-top" name="imagemanip" id="imagemanip">5. Inappropriate image manipulation</h2>
+<p>Photographic images published in F1000Research should accurately reflect the original image. As such, we require that all images, whether submitted as figures or uploaded as data, are not manipulated so that readers are not misled about what the images indicate. We understand that it is standard practice to use software to modify images to make them clearer and easier to interpret. However, any modifications that are made to images should be minor and must be made uniformly to the whole image. </p>
+<p>Modifications that alter the scientific meaning of the image, whether conducted on specific regions or the whole image, are not permitted. Where parts of the same gel are spliced together, this should be indicated on the figures with a dividing line, making it clear where the image has been joined. Areas from different gels should not be spliced together. Where loading controls are present, these should always be included in the image; if spliced together, any modifications to the loading control and area of interest must be identical. </p>
+<p>Authors are required to include details of all modifications made to images published as figures or uploaded as data in the Methods section of an article, including the name of the software (with version number) used to make these modifications. </p>
+<p>Examples of improper image manipulation are well described in an <a href="https://doi.org/10.1083/jcb.200406019" class="in-text-link small" target="_blank">article in the Journal of Cell Biology</a> (Rossner &amp; Yamada, 2004), published by the Rockefeller University Press.</p>
+<p>We also require the original, uncropped, unannotated and unprocessed versions of all gel and micrograph images, which we consider underlying data, to be deposited to an approved online repository (see our <a href="/for-authors/data-guidelines" class="in-text-link small">Data Guidelines</a> for further details on depositing your data).</p>
+<p>The Editorial Team will conduct checks of random selected figures and data using ImageTwin. In line with <a href="https://publicationethics.org/files/COPE_FLOW_Image_Manip_SCREEN_AW2.pdf" class="in-text-link small" target="_blank">COPE guidelines</a>, where images suspected of improper manipulation are detected, clarification with the authors will be sought. Where the reasons for these suspected manipulations are not explained satisfactorily, the article is likely to be rejected and the authors’ institution may be contacted.</p>
+
+
+<h2 class="h2-title padding-top" name="regtrial" id="regtrial">6. Registration of trials and systematic reviews</h2>
+<h4 class="h4-title" name="trialreg" id="trialreg">6.1 Trial registration</h4>
+F1000Research uses the <a href="http://www.who.int/ictrp/en/" target="_blank" class="in-text-link small">WHO definition of a clinical trial</a> to decide what constitutes a clinical trial:
+<p>“A clinical trial is any research study that prospectively assigns human participants or groups of humans to one or more health-related interventions to evaluate the effects on health outcomes. Interventions include (but are not restricted to) drugs, cells and other biological products, surgical procedures, radiologic procedures, devices, behavioural treatments, process-of-care changes, preventive care, etc”.</p>
+<p>Trials should be registered prospectively and the trial registration number and registration date must be included in the article. Further information can be found at the <a href="http://www.icmje.org/about-icmje/faqs/clinical-trials-registration/" target="_blank" class="in-text-link small">ICMJE faq on trial registration</a> and the WHO provides a <a href="https://www.who.int/clinical-trials-registry-platform/network/primary-registries" target="_blank" class="in-text-link small">list of approved registries</a>.</p>
+<p>Although we expect trials to be registered before patient recruitment starts, several initiatives (such as the <a href="http://www.alltrials.net/" target="_blank" class="in-text-link small">AllTrials campaign</a>) have recognized that retrospective trial registration will encourage publication of both positive and negative results, and trials that were conducted before registration was possible. In line with these initiatives, F1000Research will consider retrospectively registered trials, provided an explanation for the late registration is provided in the article. Again, the trial registration number and date of registration must be included in the Methods section of the article.</p>
+
+<h4 class="h4-title" name="sysrev" id="sysrev">6.2 Systematic reviews registration</h4>
+We encourage authors to register their systematic reviews in <a href="http://www.crd.york.ac.uk/PROSPERO" target="_blank" class="in-text-link small">PROSPERO</a> or another registry for systematic reviews. The registration number should be included in the article.
+
+
+<h2 class="h2-title padding-top" name="stofrep" id="stofrep">7. Standards of reporting</h2>
+For articles in the life sciences there are standards of reporting guidelines devised to help authors to ensure that they have provided a comprehensive description of their research, making it easier for others to assess and reproduce the work; for more detail and a comprehensive overview, see the <a href="http://fairsharing.org/standards" target="_blank" class="in-text-link small">FAIRSharing</a> initiative. Comprehensive lists of available reporting guidelines can be found on the <a href="http://www.equator-network.org/" target="_blank" class="in-text-link small">EQUATOR network website</a> for health research.
+<p>Specifically, articles in F1000Research that report clinical trials must adhere to the <a href="http://www.consort-statement.org/" target="_blank" class="in-text-link small">CONSORT reporting guidelines</a>. We ask authors to include a copy of the original trial protocol and a completed CONSORT <a href="http://www.consort-statement.org/checklists/view/32-consort/66-title" target="_blank" class="in-text-link small">checklist</a> and <a href="http://www.consort-statement.org/consort-statement/flow-diagram" target="_blank" class="in-text-link small">flow diagram</a> as supporting files, which will be published alongside the article. The trial registration number and registration date must be included in the Methods section. Any deviation from the original trial protocol must be explained in the article.</p>
+<p>Articles that report systematic reviews must adhere to the <a href="http://www.prisma-statement.org" target="_blank" class="in-text-link small">PRISMA</a> guidelines, and authors should also include a completed PRISMA <a href="http://www.prisma-statement.org/PRISMAStatement/Checklist.aspx" target="_blank" class="in-text-link small">checklist</a> and <a href="http://www.prisma-statement.org/PRISMAStatement/FlowDiagram.aspx" target="_blank" class="in-text-link small">flow diagram</a> as supporting files. Study protocols of systematic reviews must adhere to the <a href="http://www.prisma-statement.org/Extensions/Protocols.aspx" target="_blank" class="in-text-link small">PRISMA-P</a> guidelines. We ask authors to include a completed PRISMA-P <a href="http://www.prisma-statement.org/documents/PRISMA-P-checklist.pdf" target="_blank" class="in-text-link small">checklist</a>.</p>
+<p>Articles that report <em>in vivo</em> experiments involving animals must adhere to the <a href="https://arriveguidelines.org/" target="_blank" class="in-text-link small">ARRIVE 2.0 guidelines</a>, and authors should also include a completed <a href="https://arriveguidelines.org/sites/arrive/files/documents/Author%20Checklist%20-%20Full.pdf" target="_blank" class="in-text-link small">checklist</a> which should be uploaded to a repository as extended data. The <a href="https://arriveguidelines.org/sites/arrive/files/documents/Author Checklist - E10 only.pdf" target="_blank" class="in-text-link small">ARRIVE Essential 10</a> must be fully reported in the manuscript and a completed checklist provided, and we encourage authors to conform to the full ARRIVE 2.0 guidelines.</p>
+<p>Where completed reporting checklist are required, a copy should be uploaded to an online repository as extended data. Details of the repository, the DOI and license should be included in the Data Availability statement under the heading ‘Reporting Guidelines’. As the online version of your article will not have page numbers please use section names rather than page numbers when completing the checklist.</p>
+
+<h2 class="h2-title padding-top" name="dataavail" id="dataavail">8. Data and software availability</h2>
+<p class="h4-title"><strong>Data availability</strong></p>
+<p>All articles in F1000Research that report original results should provide access to all research data underlying the results, together with details of any software used to process the results. It is essential that others can see the data to ensure that your research and methods are transparent and that your results can be reproduced, where relevant.</p>
+<p>Failure to provide access to the research data without good justification is likely to result in the article being rejected. For detailed information about the type of datasets that authors need to include when publishing an article in F1000Research, where the datasets can be stored, and how they should be presented, see our <a href="/for-authors/data-guidelines" class="in-text-link small">data guidelines</a>.</p>
+<p>We recognize that there may be cases where openly sharing data may not be feasible (because of copyright, ethical or security considerations, or data protection issues). If you think that this applies to your article, please let the editorial team know at the submission stage, as we have policies in place to allow the publication of papers associated with such data, while maintaining the appropriate level of security.</p>
+<p>We expect all qualitative and quantitative data to be shared in English. If your dataset is not currently available in English, please contact the <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link small">editorial team</a>.
+</p><p>Exceptions to the policy on data availability may be made for:</p>
+
+<div class="bold italic padding-top">Ethical and security considerations</div>
+<p class="u-mb--0">If data access is restricted for ethical or security reasons, the manuscript must include:</p>
+<ul class="bullet-list">
+    <li class="standard-padding">a description of the restrictions on the data;</li>
+    <li class="standard-padding">what, if anything, the relevant Institutional Review Board (IRB) or equivalent said about data sharing; and</li>
+    <li class="standard-padding">all necessary information required for a reader or reviewer to apply for access to the data and the conditions under which access will be granted.</li>
+</ul>
+
+<div class="bold italic padding-top">Data protection issues</div>
+<p>Where human data cannot be effectively de-identified, data must not be shared in order to protect patient/participant privacy unless the individuals have given explicit written consent that their identifiable data can be made publicly available.</p>
+<p class="u-mb--0">In instances where the data cannot be made available, the manuscript must include:</p>
+<ul class="bullet-list">
+    <li class="standard-padding">an explanation of the data protection concern;</li>
+    <li class="standard-padding">any intermediary data that can be de-identified without compromising anonymity;</li>
+    <li class="standard-padding">what, if anything, the relevant Institutional Review Board (IRB) or equivalent said about data sharing; and,</li>
+    <li class="standard-padding">where applicable, all necessary information required for a reader or reviewer to apply for access to the data and the conditions under which access will be granted.</li>
+</ul>
+
+<div class="bold italic padding-top">Social media data</div>
+<p class="u-mb--0">Where data has been obtained from social media sites, we ask that authors do not share this data due to ethical and copyright restrictions. This includes reproductions of the data in the manuscript, e.g. images of representative posts, unless you have explicit written informed consent to publish from the author of the social media post. The manuscript should include:</p>
+<ul class="bullet-list">
+    <li class="standard-padding">a Methods section containing a detailed description of the methodology to allow replication by others, including sources, search dates, full search strategies/terms, eligibility criteria, and data selection processes; and</li>
+    <li class="standard-padding">a description of the data in the Data Availability section, including any variables assessed; and</li>
+    <li class="standard-padding">the following disclaimer in the Data Availability section: The underlying data to this research cannot be shared due to the ethical and copyright restrictions surrounding social media data. The Methods section contains detailed information to allow replication of the study. Any queries about the methodology should be directed to the corresponding author.</li>
+</ul>
+<p>If you are using data from Twitter, you are permitted to share the Tweet IDs or User IDs in a dataset. This allows others to ‘hydrate’ (get complete details of) these IDs using Twitter’s API. Datasets containing Tweet/User IDs should be uploaded as per our <a href="/for-authors/data-guidelines" class="in-text-link small">data guidelines</a> under a <a href="https://creativecommons.org/share-your-work/public-domain/cc0/" class="in-text-link small" target="_blank">CC0 Public Domain Dedication</a>, or a <a href="https://creativecommons.org/licenses/by/4.0/" class="in-text-link small" target="_blank">CC-BY 4.0 Creative Commons Attribution Only license</a>.</p>
+
+<div class="bold italic padding-top">Large data</div>
+<p>It is not always feasible to share large data sets. In these cases, authors should include a description of the data, including the file types and sizes, when submitting their manuscript. The editorial team can then advise on hosting.</p>
+<p class="u-mb--0">Where data is too large to be feasibly hosted by a recommended repository, the manuscript should include:</p>
+<ul class="bullet-list">
+    <li class="standard-padding">any intermediary data that can be easily shared; and</li>
+    <li class="standard-padding">all necessary information required for a reader or reviewer to access the data alongside a description of this process.</li>
+</ul>
+
+<div class="bold italic padding-top">Data under license or provided by a third party</div>
+<p class="u-mb--0">In cases where data has been obtained from a third party and restrictions apply to the availability of the data, the manuscript must include:</p>
+<ul class="bullet-list">
+    <li class="standard-padding">all necessary information required for a reader or reviewer to access the data by the same means as the authors;</li>
+    <li class="standard-padding">any intermediary data that can be shared legally; and</li>
+    <li class="standard-padding">publicly available data that is representative of the analysed dataset and can be used to apply the methodology described in the manuscript.</li>
+</ul>
+<p>In cases where data from human studies has been obtained from government level organisations (e.g. a Ministry of Health), and strict restrictions regarding availability of the data apply, the authors must include a clear explanation about the restrictions, and all the necessary information required for a reader or reviewer to request access from the data owners. This option will be discussed with authors on a case-by-case basis and can only be considered if there are no discernible competing interests, especially if these are commercial in nature.</p>
+
+<p class="h4-title"><strong>Proprietary software</strong></p>
+<p>Where third party proprietary software has been used, an open source alternative must be provided in the article to allow for the replication of the analysis or research by all readers. Please check <a href="https://alternativeto.net/" class="in-text-link small" target="_blank">Alternativeto.net</a> to identify available open source alternatives.</p>
+<p>Exceptions may be made if the chosen proprietary software performs specific functions and there is no open source alternative that can carry out these functions in the same manner.</p>
+<p class="u-mb--0">If this applies to your article, your manuscript should include:</p>
+<ul class="bullet-list">
+    <li class="standard-padding">A statement in the ‘Software Availability’ section that includes a clear description of the third-party proprietary software used, including the name and version number, and what it was used for in the research.</li>
+    <li class="standard-padding">A detailed ‘Methods’ section that allows for replication; for example, the mathematics underpinning any simulations or calculations run using the proprietary software.</li>
+    <li class="standard-padding">Any output data or analysis code generated during the research. This should be provided openly and in an open file format. If an open file format is not possible, this can be provided in the proprietary format. See our data guidelines for more information on uploading datasets.</li>
+</ul>
+
+
+<h2 class="h2-title padding-top" name="licenses" id="licenses">9. Licenses</h2>
+F1000Research articles are usually published under a CC BY license, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited, and leaves the copyright of the article with the current copyright holder (usually the author or his/her institution). Additional waivers are used for some governmental employees, as appropriate. <p></p>
+<p>Data associated with F1000Research articles are made available, where possible, under the terms of a Creative Commons Public Domain Dedication (CC0 license). This facilitates and encourages re-use and helps prevent the problems of attribution stacking when combining multiple datasets each authored by multiple authors that use multiple different licenses.</p>
+<p>Peer review reports that are published with a given article are also available under the CC BY license.</p>
+
+<h2 class="h2-title padding-top" name="permcontent" id="permcontent">10. Permanency of content</h2>
+All articles published in F1000Research receive a DOI and are permanently published. This applies regardless of the outcome of the peer review that follows after publication.
+<p>All content, including articles that have not (yet) passed peer review, is permanently archived in Portico. All versions of all articles that have passed peer review will be archived in PubMed, Scopus and elsewhere.</p>
+<p>Authors can revise, change and update their articles by publishing new versions, which are added to the article’s history; however, the individual versions, once published, cannot be altered or withdrawn and are permanently available on the F1000Research website. F1000Research participates in the <a href="http://www.crossref.org/crossmark/About.htm" target="_blank" class="in-text-link small">CrossMark</a> scheme, a multi-publisher initiative that has developed a standard way for readers to locate the current version of an article. By applying the CrossMark policies, F1000Research is committed to maintaining the content it publishes and to alerting readers to changes if and when they occur.</p>
+<p>Clicking on the CrossMark logo (at the top of each F1000Research article) will give you the current status of an article and direct you to the latest published version; it may also give you additional information such as new peer review reports.</p>
+<p>In order to maintain the integrity and completeness of the scholarly record, the following policies will be applied when published content needs to be corrected; these policies take into account current <a href="http://publicationethics.org/files/retraction%20guidelines.pdf" target="_blank" class="in-text-link small">best practice</a> in the scholarly publishing and library communities:</p>
+
+<h4 class="h4-title" name="correction" id="correction">10.1 Correction to an Article</h4>
+In traditional journals, where articles are peer reviewed before publication, Corrections (or Errata) are published to alert readers to errors in the article that became apparent following the publication of the final article.
+<p>By contrast, articles in F1000Research undergo peer review post publication and publication is not ‘final’ as new versions can be added at any stage. Possible mistakes that come to light during the peer review process may be highlighted in the published peer review reports, which are part of the article. Authors can publish revised versions, and any errors that become apparent during peer review or later can be corrected through the publication of new versions. Corrections and changes relative to the previous version are always summarized in the ‘Amendments’ section at the start of a new version.</p>
+
+<h4 class="h4-title" name="retraction" id="retraction">10.2 Retraction</h4>
+Articles may be retracted for several reasons, including:
+<ul class="bullet-list">
+    <li class="standard-padding">honest errors reported by the authors (for example, errors due to the mixing up of samples or use of a scientific tool or equipment that is found subsequently to be faulty)</li>
+    <li class="standard-padding">research misconduct (data fabrication)</li>
+    <li class="standard-padding">duplicate or overlapping publication</li>
+    <li class="standard-padding">fraudulent use of data</li>
+    <li class="standard-padding">clear plagiarism</li>
+    <li class="standard-padding">unethical research</li>
+</ul>
+For any retracted article, the reason for retraction and who is instigating the retraction will be clearly stated in the Retraction notice. The retraction notice will be linked to the retracted article (which usually remains on the site) and the article will be clearly marked as retracted (including the PDF).
+<p>An article is usually only retracted at the authors’ request or by the publisher in response to an institutional investigation. It is important to note in the context of F1000Research’s publication model, that ‐ as in traditional journals ‐ a retracted article is not ‘unpublished’ or ‘withdrawn’ in order for it to be published elsewhere. The reasons for retraction are usually so serious that the whole study, or large parts of it, are not appropriate for inclusion in the scientific literature anywhere.</p>
+
+<p>The content of a retracted article would only be removed where legal limitations have been placed upon the publisher, copyright holder or author(s), for example, if the article is clearly defamatory or infringes others’ legal rights, or if the article is the subject of a court order. In such cases, the bibliographic information for the article will be retained on the site along with information regarding the circumstances that led to the removal of the content.</p>
+<p>Under rare circumstances, for example, if false or inaccurate data have been published that, if acted upon, pose a serious health risk, the original incorrect version(s) may be removed and a corrected version published. The reason for this partial removal would be clearly stated on the latest version.</p>
+
+<h4 class="h4-title" name="ednote" id="ednote">10.3 Editorial Note</h4>
+If there is a potential, not yet resolved, problem with an article, it may be appropriate to alert readers with an Editorial Note. Such an Editorial Note may be added, for example, if F1000Research receives information that research or publication misconduct might have taken place, or that there is a serious dispute between authors or between the authors and third parties. The Editorial Note will usually be posted while further investigations take place and until a more permanent solution has been found (e.g. the publication of a revised ‘corrected’ version, or a Retraction).
+
+<h4 class="h4-title" name="exprofconcern" id="exprofconcern">10.4 Expression of Concern</h4>
+In rare cases, F1000Research may decide to publish an Expression of Concern, which is linked to the problematic article, if there are serious concerns about an article but no conclusive evidence can be obtained that would unequivocally justify a Retraction. This may include:
+<ul class="bullet-list">
+    <li class="standard-padding">if there is inconclusive evidence of research or publication misconduct</li>
+    <li class="standard-padding">there is evidence that there are problems with the article, but the authors’ institution will not investigate the case</li>
+    <li class="standard-padding">an investigation into alleged misconduct has not been impartial or conclusive</li>
+</ul>
+
+<h2 class="h2-title padding-top" name="allofmisc" id="allofmisc">11. Allegations of misconduct</h2>
+F1000Research is a member of the Committee on Publication Ethics (COPE) and provides an ethical publishing framework in accordance with COPE’s codes of conduct for editors and publishers.
+<p>If a case of suspected research or publication misconduct is brought to our attention, we will follow the guidance and workflows recommended by <a href="https://publicationethics.org/guidance/Flowcharts?classification=2771" target="_blank" class="in-text-link small">COPE</a>. In the first instance this will usually involve contacting the person/persons about whom the allegations have been raised to request an explanation. We may also need to contact the involved party's research institution, an ethics committee or other third parties.</p>
+<p>Research misconduct includes data fabrication or falsification, or cases where research involving animals or humans has not been carried out within an <a href="#ethpol" class="in-text-link small scroll-adjust">appropriate ethical framework</a>. Publication misconduct includes duplicate publication of articles or clear plagiarism. Honest errors or differences of opinion are not considered ‘misconduct’.</p>
+<p>If you suspect potential misconduct in an article published on F1000Research, please contact the F1000 editorial office (<a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link small">research@f1000.com</a>) - a member of the editorial team will contact you within 10 working days to confirm the details that you have provided and ask any additional questions needed for us to investigate. Please be aware that it may not be possible to keep you updated throughout the process, however we will endeavour to let you know the outcome where appropriate.</p>
+
+<h2 class="h2-title padding-top" name="appealscomplaints" id="appealscomplaints">12. Appeals and complaints</h2>
+F1000Research follows the <a href="http://publicationethics.org/appeals" target="_blank" class="in-text-link small">COPE guidelines</a> in relation to complaints and appeals. If you wish to make an appeal about an editorial decision or make a complaint you should contact the editorial office (<a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link small">research@f1000.com</a>). In the instance that your issue cannot be resolved by the editorial office, the <a href="/contact" class="in-text-link small">Publishing Director</a> should be contacted.
+
+<h2 class="h2-title padding-top" name="commentspolicy" id="commentspolicy">13. Policy for Comments on Articles</h2>
+We encourage unsolicited open scientific discussion on all research outputs. Such contributions are published through our Comment system. To ensure that comments contribute to, and focus on, the scholarly debate, we usually only allow comments from readers who have a formal affiliation with a research institution, or other relevant organization. Alternatively, we may also allow comments from readers who have demonstrable expertise in a relevant area of research. Consistent with our commitment to full transparency, the reader’s full name and affiliation appear on their public comment.
+<p>Comments should focus on the scholarly content presented in the article with which they are associated.</p>
+<p>Comments that appear to be advertising, are potentially libelous or legally problematic (including comments revealing patient information) are not permitted. We will not accept Comments that are offensive, indecent or contain negative comments of a personal, racial, ethnic, sexual orientation, or religious character.</p>
+<p>All Comments must be written in good English; a Comment may be rejected if it is deemed unintelligible.</p>
+<p>Readers who wish to comment on an article are asked to declare any competing interests. Competing interests can be of a financial nature (e.g. holding a patent or receiving fees from a company that may lose or gain financially from the publication of the Comment), or they can be personal, religious, political or other non-financial interests. When completing your declaration, please consider the issues summarized in the <a href="https://f1000research.s3.amazonaws.com/resources/F1000Research-Reader-Competing-Interests.pdf" target="_blank" class="in-text-link small">Declaration of Competing Interests</a>.</p>
+<p>While we welcome open scientific debate and discussion, we will not tolerate abusive behaviour towards our authors and reviewers via our Comment system or via social media. In extreme cases we will consider contacting the affiliated institution to report the abusive behaviour of individuals.</p>
+
+<h2 class="h2-title padding-top" name="post-pub-peer-review" id="post-pub-peer-review">14. The peer review model</h2>
+Peer review of articles on F1000Research takes place after publication; once the article is published, expert reviewers are formally invited to review under our open and transparent peer review model. To improve the consistency of definitions and terminology in peer review, F1000Research uses the <a href="https://www.niso.org/publications/z39106-2023-peerreview" class="in-text-link small" target="_blank">NISO standard terminology for peer review</a> to summarise our peer review process as:
+<ul class="bullet-list">
+    <li class="standard-padding">Identity transparency: All identities visible</li>
+    <li class="standard-padding">Reviewer interacts with: Editor, other reviewers, authors</li>
+    <li class="standard-padding">Review information published: Review reports, submitted manuscript, reviewer identities</li>
+    <li class="standard-padding">Post publication commenting: Open</li>
+</ul>
+<p>More information is available on Peer review process for articles section of the <a href="/about" class="in-text-link small">How it Works</a> page.</p>
+<p>Revisions and updates are published as new versions, with clear explanations (in an “Amendments” section) of the changes the authors made.</p>
+<p>Usually, an article receives 2 or 3 peer review reports. The reviewers choose an approval status, which contributes to determining whether the article has ‘passed peer review’ and is <a href="/about#section-box-4" class="in-text-link small">indexed in bibliographic databases</a>, such as PubMed.</p>
+<h4 class="h4-title" name="stoppeerreview" id="stoppeerreview">14.1 Stopping Peer Review</h4>
+Peer review may be discontinued on some articles that have not received sufficient peer review reports after a long period of time. As a general rule, authors may choose to stop peer review if their article has not received any reports after 6 months, or if only 1 report has been received after 9 months. In some cases, where authors have not actively pursued peer review, the F1000Research team may add an explanation on the article to alert readers that the peer review of the article is not active.
+<p>Articles with 0 or 1 report have not passed peer review and are not indexed in PubMed, Scopus and other bibliographic databases; if peer review is stopped <span class="bold">in consultation with the F1000Research team</span>, the article (which is permanently published with a DOI and cannot be removed) can be considered equivalent to a preprint and the authors may choose to submit the manuscript to a journal for peer review and publication elsewhere (it is at the discretion of the journal editors the authors are submitting to how they consider the history of the article at F1000Research).</p>
+
+<h2 class="h2-title padding-top" name="advisorconduct" id="advisorconduct">15. Guest Advisor and Advisory Board Code of Conduct</h2>
+F1000 is a member of the Committee on Publication Ethics (COPE). All F1000 platforms are expected to operate within COPE guidelines and work within all relevant legal and ethical frameworks. F1000 has a legal and ethical responsibility for all submitted works to ensure that papers are dealt with fairly.
+<p class="u-mb--0">To achieve this, we ask that guest advisors work within a Code of Conduct, as follows:</p>
+<ul class="bullet-list">
+    <li class="standard-padding">Follow COPE core practices and guidelines, as per <a href="#glossary-top" class="in-text-link small scroll-adjust">our policies</a>.</li>
+    <li class="standard-padding">Ensure F1000Research maintains a reputation for ethical standards and fair processes.</li>
+    <li class="standard-padding">Ensure that intellectual property is respected, and research integrity maintained.</li>
+    <li class="standard-padding">Declare any competing interests that may influence, or may be perceived to influence, decisions made as a guest advisor.</li>
+    <li class="standard-padding">Alert F1000 to any concerns about articles in the collection/gateway straight away.</li>
+    <li class="standard-padding">Work with F1000 to ensure the integrity of the peer review process for the collection/gateway is maintained.</li>
+    <li class="standard-padding">Collaborate with F1000 editorial office staff to resolve any issues or queries regarding submissions or published articles, using COPE guidance where appropriate.</li>
+    <li class="standard-padding">Advocate for F1000’s model of publishing, maintaining and improving F1000Research’s reputation.</li>
+</ul>
+<p>Guest advisors that do not uphold the Code of Conduct may have their appointment terminated and further action may be taken in line with <a href="#allofmisc" class="in-text-link small scroll-adjust">our misconduct policies</a>.</p>
+
+
+<div class="bottom-shadow"></div>
+
+
+<div class="c-hr--shadow"></div>
+        <h2 name="postersandslides" id="postersandslides">Posters, Slides and Documents Policies</h2>
+<p>
+    </p><ol type="1" class="infopage-list">
+        <li><a href="#ps-originality">Originality</a></li>
+        <li><a href="#ps-aopas">Authorship on Posters, Slides and Documents</a></li>
+        <li><a href="#ps-compint">Competing interests</a></li>
+        <li>
+            <a href="#ps-ethpol">Ethical Policies</a>
+            <br><span class="list-sub">4.1</span> <a href="#ps-rihumans">Research involving humans</a>
+            <br><span class="list-sub">4.2</span> <a href="#ps-rianimals">Research involving animals</a>
+            <br><span class="list-sub">4.3</span> <a href="#ps-riplants">Research involving plants</a>
+        </li>
+        <li>
+            <a href="#ps-regtrial">Registration of trials and systematic reviews</a>
+            <br><span class="list-sub">5.1</span> <a href="#ps-trialreg">Trial registration</a>
+            <br><span class="list-sub">5.2</span> <a href="#ps-sysrev">Systematic reviews registration</a>
+        </li>
+        <li><a href="#ps-stofrep">Standards of reporting</a></li>
+        <li><a href="#ps-licenses">Licenses</a></li>
+        <li>
+            <a href="#ps-permcontent">Permanency of content</a>
+            <br><span class="list-sub">8.1</span> <a href="#ps-correction">Correction</a>
+            <br><span class="list-sub">8.2</span> <a href="#ps-retraction">Retraction</a>
+            <br><span class="list-sub">8.3</span> <a href="#ps-removal">Removal</a>
+        </li>
+        <li><a href="#ps-allofmisc">Allegations of misconduct</a></li>
+        <li><a href="#ps-appealscomplaints">Appeals and complaints</a></li>
+        <li><a href="#ps-commentspolicy">Policy for Comments on Posters, Slides and Documents</a></li>
+    </ol>
+<p></p>
+
+<p>Publication of any material in F1000Research denotes that all its authors have agreed to its content and have ensured that F1000Research’s policies have been fully adhered to; adherence to sections 1-4 is compulsory for posters, slides and documents; sections 5 and 6 are strongly encouraged as they present good scientific practice and publishing standards.</p>
+<p>We seek to ensure that the posters, slides and documents we publish and for which we provide a platform are responsible and have been selected and produced without bias. We respect the intellectual property rights of our contributors and seek to avoid unethical publishing behaviors, which are not in line with our policies, including but not limited to, plagiarism, fabrication, defamation, and misinformation.</p>
+<p>Our <a href="/about/legal/additionaltermsandconditions#publication" class="in-text-link small">Publication Terms and Conditions</a> set out the publishing standards by which we operate. We require that all work sets out to be fair and accurate, clearly differentiates between fact and opinion, is obtained by legitimate and ethical means, is evidence-based, and shall be promptly corrected (where appropriate) or withdrawn if it is subsequently found to be dangerous, inaccurate or misleading.</p>
+<p>The acceptability of any poster, slide or document shall be decided by F1000Research at its discretion. F1000Research reserves the right, at its discretion, to not proceed with publication at any time or to remove the poster, slide or document following publication, including but not limited to, if there are legal or ethical concerns.</p>
+
+<h2 class="h2-title padding-top" name="originality" id="ps-originality">1. Originality</h2>
+We are happy to publish posters, slides and documents that directly relate to previous publications, as well as those that are unpublished.
+<p>Authors of posters, slides and documents <strong>must ensure that they do not breach copyright</strong> with any content they post. Authors who wish to reproduce a figure or table from a previous copyrighted publication are responsible for obtaining the permission of copyright holders and for clearly referencing the original source. Figures that were previously published under a creative commons license may be reused under the condition of the <a href="http://creativecommons.org/licenses/" target="_blank" class="in-text-link small">specific license</a> that applies to those figures.</p>
+
+<h2 class="h2-title padding-top" name="aaa" id="ps-aopas">2. Authorship on Posters, Slides and Documents</h2>
+
+<p>Any poster or slide whose author’s affiliation is a recognized research centre or clinical institution or organization clearly related to academic research can be posted. At least one author on the poster or slide must meet this key criterion.</p>
+
+<p>Documents always relate to specific gateways and usually only researchers who are directly affiliated with a gateway and have been invited by the gateway advisers will be able to publish documents.</p>
+
+<h2 class="h2-title padding-top" name="compint" id="ps-compint">3. Competing interests</h2>
+Authors must include a ‘Competing interests’ statement. A competing interest will not preclude publication, but it provides full transparency for readers. If there are no competing interests to declare, the following standard statement is added: ‘No competing interests were disclosed’.
+
+<p class="u-mb--0">A competing interest may be of non-financial or financial nature. Examples of competing interests include (but are not limited to):</p>
+<ul class="bullet-list">
+    <li class="standard-padding">individuals receiving funding, salary or other forms of payment from an organization, or holding stocks or shares from a company, that might benefit (or lose) financially from the publication of the findings;</li>
+    <li class="standard-padding">individuals or their funding organization or employer holding (or applying for) related patents;</li>
+    <li class="standard-padding">official affiliations and memberships with interest groups relating to the content of the publication;</li>
+    <li class="standard-padding">political, religious, or ideological competing interests.</li>
+</ul>
+Authors from pharmaceutical companies, or other commercial organizations that sponsor clinical trials, should declare these as competing interests on submission. The relationship of each author to such an organization should be explained in the ‘Competing interests’ section. Publications in F1000Research must not contain advertising.
+<p>The International Society for Medical Publication Professionals provides <a href="http://www.ismpp.org/gpp2" target="_blank" class="in-text-link small">good practice guidelines</a>, which are aimed at ensuring that “clinical trials sponsored by pharmaceutical companies are published in a responsible and ethical manner”.</p>
+<p>Readers who contribute comments on a poster, slide or document are also required to declare any competing interests.</p>
+<p>If an undisclosed competing interest is brought to the attention of the editorial office after publication, F1000Research will follow the <a href="http://publicationethics.org/competinginterests" target="_blank" class="in-text-link small">COPE guidelines</a>.</p>
+
+
+<h2 class="h2-title padding-top" name="ethpol" id="ps-ethpol">4. Ethical Policies</h2>
+F1000Research adheres to the <a href="http://publicationethics.org/oversight" target="_blank" class="in-text-link small">COPE guidelines</a> relating to ethical oversight.
+
+<h4 class="h4-title" name="rihumans" id="ps-rihumans">4.1 Research involving humans</h4>
+<div class="bold italic padding-top">Ethics approval</div>
+All studies involving humans (individuals, human data or material) must have been conducted according to the principles expressed in the <a href="https://www.wma.net/policies-post/wma-declaration-of-helsinki-ethical-principles-for-medical-research-involving-human-subjects" target="_blank" class="in-text-link small">Declaration of Helsinki</a>. Approval must have been obtained for all protocols from the authors’ institutional or other relevant ethics committee to ensure that they meet national and international guidelines. Details of this approval should be provided in the poster or slide, including the institution, review board name, and permit number(s).
+<p>Human studies categorized by race/ethnicity, age, disease/disabilities, religion, sex/gender, sexual orientation, or other socially constructed groupings, should include a justification of the choice of definitions and categories, including whether any rules of human categorization were required by the relevant funding agencies. Appropriate non-stigmatizing language should be used when describing different groups.</p>
+<p>Ethics approval must be obtained before the research is conducted; retrospective approval can usually not be obtained and it may not be possible to publish the study.</p>
+<div class="bold italic padding-top">Patient privacy and informed consent for publication</div>
+As stated in the <a href="http://www.icmje.org/recommendations/" target="_blank" class="in-text-link small">Recommendations of the International Committee of Medical Journal Editors</a>: “Patients have a right to privacy that should not be infringed without informed consent. Identifying information should not be published in written descriptions, photographs, and pedigrees unless the information is essential for scientific purposes and the patient (or parent or guardian) gives written informed consent for publication. Informed consent for this purpose requires that the patient be shown the manuscript to be published. When informed consent has been obtained it should be indicated in the published article.”
+<p><span class="bold">Consent to participate:</span> For all studies involving human participants, informed written consent to take part in the research must have been obtained, and this should be stated in the poster, slides or document in a section entitled ‘Consent’. If only oral consent was obtained (rather than written), the reasons need to be explained, confirmation of IRB approval that oral consent was adequate must be provided, and a statement of how it was documented included in the Consent section.</p>
+<p><span class="bold">Consent for publication of identifiable data:</span> For any posters, slides or documents that include information that could potentially identify an individual, please ensure that you have obtained written, informed consent from all patients or healthy participants (or their legal guardians for minors, or next of kin if the participant is deceased), confirming that the results and any images can be published. This includes large clinical datasets with direct or indirect identifiers (<a href="http://www.trialsjournal.com/content/11/1/9" target="_blank" class="in-text-link small">see this article</a> for information), specific details about individuals, images and so on.</p>
+<p>If your poster, slide or document contains any identifiable images of individuals, you must include a statement confirming that you have permission to publish these images. If your poster, slide or document contains any clinical images or identifiable data then you must include an explicit consent statement under a separate heading of the ‘Consent’ section (we suggest: “We confirm we have permission to use [images/data] from the participants/patients/individuals included in this presentation [conditions under which the permission was obtained]”).</p>
+<p>Alternatively, if no consent for publication was required (e.g. the data has been anonymised), then this should be clearly stated and a note should be added confirming that such alterations have not distorted scientific meaning.</p>
+<p>Signed consent forms should be made available to the F1000Research editorial office if requested.</p>
+
+<h4 class="h4-title" name="rianimals" id="ps-rianimals">4.2 Research involving animals</h4>
+Authors describing studies involving animals must have consulted the ‘<em>Animal Research: Reporting In Vivo Experiments</em>’ (ARRIVE) 2.0 <a href="http://www.nc3rs.org.uk/arrive-guidelines" target="_blank" class="in-text-link small">guidelines</a>, developed by the <a href="http://www.nc3rs.org.uk/" target="_blank" class="in-text-link small">NC3Rs</a> to improve standards of reporting, ensuring that the data from animal experiments can be fully scrutinized and utilized. Studies reporting <em>in vivo</em> experiments must adhere to the <a href="https://arriveguidelines.org/sites/arrive/files/documents/Author%20Checklist%20-%20E10%20only.pdf" target="_blank" class="in-text-link small">ARRIVE Essential 10 checklist</a> as a minimum, and we encourage authors to use the full ARRIVE 2.0 checklist.
+<p>Experiments involving vertebrates or regulated invertebrates must be carried out within the ethical guidelines provided by the authors’ institution and national or international regulations. Where applicable, a statement of ethics permission granted or animal licenses should be included. If animals were used but ethical approval was not required, a clear statement should be included stating why this approval was unnecessary.</p>
+<p>In all cases, a statement should be made to confirm that all efforts were made to ameliorate any suffering of animals and details of how this was achieved should be provided.</p>
+<p>Authors should comply with the <a href="http://www.cbd.int/convention/" target="_blank" class="in-text-link small">Convention on Biological Diversity</a> and the <a href="https://www.cites.org/eng/disc/text.php" target="_blank" class="in-text-link small">Convention on the Trade in Endangered Species of Wild Fauna and Flora</a>.</p>
+
+<h4 class="h4-title" name="riplants" id="ps-riplants">4.3 Research involving plants</h4>
+Studies on plants must be carried out within the guidelines provided by the authors’ institution and national or international regulations. Where applicable, a statement of permissions granted or licenses should be included. Authors should comply with the <a href="http://www.cbd.int/convention/" target="_blank" class="in-text-link small">Convention on Biological Diversity</a> and the <a href="http://www.cites.org/eng/disc/text.php" target="_blank" class="in-text-link small">Convention on the Trade in Endangered Species of Wild Fauna and Flora</a>.
+
+
+<h2 class="h2-title padding-top" name="regtrial" id="ps-regtrial">5. Registration of trials and systematic reviews</h2>
+
+<h4 class="h4-title" name="trialreg" id="ps-trialreg">5.1 Trial registration</h4>
+F1000Research uses the <a href="http://www.who.int/ictrp/en/" target="_blank" class="in-text-link small">WHO definition of a clinical trial</a> to decide what constitutes a clinical trial:
+<p>“A clinical trial is any research study that prospectively assigns human participants or groups of humans to one or more health-related interventions to evaluate the effects on health outcomes. Interventions include (but are not restricted to) drugs, cells and other biological products, surgical procedures, radiologic procedures, devices, behavioural treatments, process-of-care changes, preventive care, etc”.</p>
+<p>Trials should be registered prospectively and the trial registration number and registration date must be included in the poster or slide. Further information can be found at the <a href="http://www.icmje.org/about-icmje/faqs/clinical-trials-registration/" target="_blank" class="in-text-link small">ICMJE faq on trial registration</a> and the WHO provides a <a href="https://www.who.int/clinical-trials-registry-platform/network/primary-registries" target="_blank" class="in-text-link small">list of approved registries</a>.</p>
+<p>Although prospective trial registration is preferable, several initiatives (such as the <a href="http://www.alltrials.net/" target="_blank" class="in-text-link small">AllTrials campaign</a>) have recognized that retrospective trial registration will encourage publication of both positive and negative results.
+
+</p><h4 class="h4-title" name="sysrev" id="ps-sysrev">5.2 Systematic reviews registration</h4>
+We encourage authors to register their systematic reviews in <a href="http://www.crd.york.ac.uk/PROSPERO/" target="_blank" class="in-text-link small">PROSPERO</a> or another registry for systematic reviews. The registration number should be included in the poster, slides or document.
+
+
+<h2 class="h2-title padding-top" name="stofrep" id="ps-stofrep">6. Standards of reporting</h2>
+For articles in the life sciences there are standards of reporting guidelines devised to help authors to ensure that they have provided a comprehensive description of their research, making it easier for others to assess and reproduce the work; for more detail and a comprehensive overview, see the <a href="http://fairsharing.org/standards" target="_blank" class="in-text-link small">FAIRSharing</a> initiative. Comprehensive lists of available reporting guidelines can be found on the <a href="http://www.equator-network.org/" target="_blank" class="in-text-link small">EQUATOR network website</a> for health research.
+
+<p>For example, reports of clinical trials should adhere to the <a href="http://www.consort-statement.org/" target="_blank" class="in-text-link small">CONSORT reporting guidelines</a>. Any deviation from the original trial protocol should be explained.</p>
+
+
+<h2 class="h2-title padding-top" name="licenses" id="ps-licenses">7. Licenses</h2>
+Most F1000Research posters, slides and documents are published under a CC BY license, which permits unrestricted use, distribution, and reproduction in any medium, provided the original work is properly cited, and leaves the copyright of the poster, slide or document with the current copyright holder (usually the author or his/her institution). However, in some cases other Creative Commons licenses may apply. The specific license is listed for each poster, slide and document.
+
+<h2 class="h2-title padding-top" name="permcontent" id="ps-permcontent">8. Permanency of content</h2>
+All posters, slides and documents published in F1000Research receive a DOI and are permanently published, so they cannot be withdrawn once a DOI has been issued.
+<p>In order to maintain the integrity and completeness of the scholarly record, we will apply the following policies when published content needs to be corrected; these policies take into account current <a href="http://publicationethics.org/files/retraction%20guidelines.pdf" target="_blank" class="in-text-link small">best practice</a> in the scholarly publishing and library communities:</p>
+
+<h4 class="h4-title" name="correction" id="ps-correction">8.1 Correction to a Poster, Slide or Document</h4>
+<p>Posters, slides and documents may contain errors; authors and readers can point out such mistakes via the Comment system. In the rare instance that a poster, slide or document needs to be formally corrected, for example, if a change needs to be made to the author list, a Correction statement will be added.</p>
+
+<h4 class="h4-title" name="retraction" id="ps-retraction">8.2 Retraction</h4>
+This action is reserved for posters, slides or documents that are seriously flawed. They may be retracted for several reasons, including:
+<ul class="bullet-list">
+    <li class="standard-padding">honest errors reported by the authors (for example, errors due to the mixing up of samples or use of a scientific tool or equipment that is found subsequently to be faulty)</li>
+    <li class="standard-padding">research misconduct (data fabrication)</li>
+    <li class="standard-padding">duplicate or overlapping publication</li>
+    <li class="standard-padding">fraudulent use of data</li>
+    <li class="standard-padding">clear plagiarism</li>
+    <li class="standard-padding">unethical research</li>
+</ul>
+<p>For any retracted poster, slides or document, the reason for retraction and who is instigating the retraction will be clearly stated in the Retraction notice. A publication is usually only retracted at the authors’ request or by the publisher because serious misconduct has been brought to our attention.</p>
+
+<h4 class="h4-title" name="removal" id="ps-removal">8.3 Removal</h4>
+<p>The removal of a poster, slides or document would only be undertaken where legal limitations have been placed upon the publisher, copyright holder or author(s), for example, if the poster, slide or document is clearly defamatory or infringes others’ legal rights. The bibliographic information for a removed poster, slide or document will be retained on the site along with information regarding the circumstances that led to its removal.</p>
+
+<h2 class="h2-title padding-top" name="allofmisc" id="ps-allofmisc">9. Allegations of misconduct</h2>
+F1000Research is a member of the Committee on Publication Ethics (COPE) and provides an ethical publishing framework in accordance with COPE’s codes of conduct for editors and publishers.
+<p>Posters, slides and documents are not peer-reviewed or checked before being posted in F1000Research; publication of such shared content in F1000Research does not imply endorsement of its content, methods or ethical standards.</p>
+<p>If a case of suspected research or publication misconduct is brought to our attention, we will follow <a href="http://publicationethics.org/resources/flowcharts" target="_blank" class="in-text-link small">COPE guidelines</a>. This may involve contacting the authors’ research institution, an ethics committee or other third parties.</p>
+<p>Research misconduct includes data fabrication or falsification, or cases where research involving animals or humans has not been carried out within an <a href="#ps-ethpol" class="in-text-link small scroll-adjust">appropriate ethical framework</a>. Publication misconduct includes duplicate publication of articles or plagiarism. Honest errors or differences of opinion are not considered ‘misconduct’.</p>
+<p>If you suspect potential misconduct in an article published on F1000Research, please contact the editorial office (<a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link small">research@f1000.com</a>).</p>
+
+<h2 class="h2-title padding-top" name="ps-appealscomplaints" id="ps-appealscomplaints">10. Appeals and complaints</h2>
+F1000Research follows the <a href="http://publicationethics.org/appeals" target="_blank" class="in-text-link small">COPE guidelines</a> in relation to complaints and appeals. If you wish to make an appeal or complaint you should contact the editorial office (<a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="in-text-link small">research@f1000.com</a>). In the instance that your issue cannot be resolved by the editorial office, the <a href="/contact" class="in-text-link small">Publishing Director</a> should be contacted.
+
+<h2 class="h2-title padding-top" name="commentspolicy" id="ps-commentspolicy">11. Policy for Comments on Posters, Slides and Documents</h2>
+We encourage unsolicited open scientific discussion on all research outputs. Such contributions are published through our Comment system. To ensure that comments contribute to, and focus on, the scholarly debate, we usually only allow comments from readers who have a formal affiliation with a research institution, or other relevant organization. Alternatively, we may also allow comments from readers who have demonstrable expertise in a relevant area of research. Consistent with our commitment to full transparency, the reader’s full name and affiliation appear on their public comment.
+<p>Comments should focus on the scholarly content presented in the posters, slides and documents with which they are associated.</p>
+<p>Comments that appear to be advertising, are potentially libelous or legally problematic (including comments revealing patient information) are not permitted. We will not accept Comments that are offensive, indecent or contain negative comments of a personal, racial, ethnic, sexual orientation, or religious character.</p>
+<p>All Comments must be written in good English; a Comment may be rejected if it is deemed unintelligible.</p>
+<p>Readers who wish to comment are asked to declare any competing interests. Competing interests can be of a financial nature (e.g. holding a patent or receiving fees from a company that may lose or gain financially from the publication of the Comment), or they can be personal, religious, political or other non-financial interests. When completing your declaration, please consider the issues summarized in the <a href="https://f1000research.s3.amazonaws.com/resources/F1000Research-Reader-Competing-Interests.pdf" target="_blank" class="in-text-link small">Declaration of Competing Interests</a>.</p>
+<p>While we welcome open scientific debate and discussion, we will not tolerate abusive behaviour towards our authors and reviewers via our Comment system or via social media. In extreme cases we will consider contacting the affiliated institution to report the abusive behaviour of individuals.</p>
+
+</div>
+
+
+                </div>     
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}
+
+ 

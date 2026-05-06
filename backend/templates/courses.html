@@ -1,0 +1,588 @@
+{% extends "index.html" %} 
+
+{% load static %}
+
+{% block content %}
+
+<style>
+  /* Luxury Color Scheme */
+  :root {
+    --gold: #d4af37;
+    --light-gold: #f4d03f;
+    --cream: #fdf5e6;
+    --dark-gold: #996515;
+    --champagne: #fae5d3;
+    --shadow-gold: rgba(212, 175, 55, 0.3);
+  }
+
+  /* Animated Background Pattern */
+  body {
+    background: linear-gradient(135deg, var(--cream) 0%, var(--champagne) 100%);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--gold) 0%,
+        var(--gold) 1%,
+        transparent 1%,
+        transparent 50%
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        var(--light-gold) 0%,
+        var(--light-gold) 1%,
+        transparent 1%,
+        transparent 50%
+      );
+    background-size: 30px 30px;
+    opacity: 0.05;
+    z-index: -1;
+    animation: patternShift 30s linear infinite;
+  }
+
+  @keyframes patternShift {
+    0% {
+      background-position: 0 0;
+    }
+    100% {
+      background-position: 100px 100px;
+    }
+  }
+
+  /* Glassmorphism Header */
+  .page-header {
+    background: linear-gradient(135deg, #f5ebd8 0%, #8b6b4c 100%);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .page-header::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(
+        circle at 20% 50%,
+        #8b6b4c 0%,
+        /* Brown color */ transparent 25%
+      ),
+      radial-gradient(
+        circle at 80% 50%,
+        #f5ebd8 0%,
+        /* Cream color */ transparent 25%
+      );
+    opacity: 0.1;
+    animation: headerGlow 10s ease-in-out infinite;
+  }
+
+  @keyframes headerGlow {
+    0%,
+    100% {
+      opacity: 0.1;
+    }
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  /* Creative Course Cards */
+  .course-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+  }
+
+  .card {
+    background: linear-gradient(135deg, var(--cream) 0%, #ffffff 100%);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--gold), var(--light-gold));
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: 1;
+  }
+
+  .card:hover::before {
+    opacity: 0.9;
+  }
+
+  .card-icon {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    transition: all 0.5s ease;
+  }
+
+  .card h3 {
+    color: var(--dark);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    transition: all 0.5s ease;
+  }
+
+  .card p {
+    color: #666;
+    transition: all 0.5s ease;
+  }
+
+  .courses-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0;
+    z-index: 2;
+    transition: all 0.5s ease;
+  }
+
+  .card:hover .courses-overlay {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .card:hover .card-icon,
+  .card:hover h3,
+  .card:hover p {
+    transform: translateY(-20px);
+    color: var(--gold);
+  }
+
+  /* Custom Button Styles */
+  .btn-outline-primary {
+    background: transparent;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    border: 2px solid white;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline-primary:hover {
+    background: var(--gold);
+    color: var(--cream);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Add Course Button */
+  .btn-primary {
+    background: linear-gradient(45deg, var(--gold), var(--light-gold));
+    border: none;
+    box-shadow: 0 4px 15px var(--shadow-gold);
+    padding: 0.75rem 1.5rem;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(45deg, var(--light-gold), var(--gold));
+    box-shadow: 0 6px 20px var(--shadow-gold);
+  }
+
+  /* Modal Styling */
+  .modal-content {
+    background: var(--cream);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .modal-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+    color: white;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .form-control {
+    background: white;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border: none;
+    box-shadow: var(--shadow-inset);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.2rem var(--shadow-gold);
+  }
+
+  /* Floating Elements Animation */
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .card-icon {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .course-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      margin: 1rem 0;
+    }
+  }
+
+  /* Animation Classes */
+  .wow {
+    visibility: hidden;
+  }
+
+  .fadeIn {
+    animation: fadeIn 1s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .search-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .form-control {
+    padding: 12px 45px 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 2px 8px rgba(74, 144, 226, 0.2);
+  }
+
+  .form-control::placeholder {
+    color: #999;
+  }
+
+  .search-button {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.3s ease;
+  }
+
+  .search-button:hover {
+    color: #4a90e2;
+  }
+
+  .search-button:focus {
+    outline: none;
+  }
+
+  /* Font Awesome icon size adjustment */
+  .fa-search {
+    font-size: 18px;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 576px) {
+    .search-container {
+      max-width: 100%;
+      margin: 0 15px;
+    }
+
+    .form-control {
+      font-size: 14px;
+      padding: 10px 40px 10px 12px;
+    }
+
+    .fa-search {
+      font-size: 16px;
+    }
+  }
+</style>
+<!-- Page Header Start -->
+<div
+  class="container-fluid page-header py-6 my-6 mt-0 wow fadeIn"
+  data-wow-delay="0.1s"
+>
+  <div class="container text-center">
+    <h1 class="display-4 text-white animated slideInDown mb-4">Courses</h1>
+    <nav aria-label="breadcrumb animated slideInDown">
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item">
+          <a class="text-white" href="{% url 'index' %}">Home</a>
+        </li>
+        <li class="breadcrumb-item text-primary active" aria-current="page">
+          Courses
+        </li>
+      </ol>
+    </nav>
+  </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Include Animate.css and wow.js -->
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+/>
+<link
+  href="https://stackpath.bootstrapcdn.com/bootstrap/5.1.0/css/bootstrap.min.css"
+  rel="stylesheet"
+/>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/5.1.0/js/bootstrap.bundle.min.js"></script>
+<!-- <link href="static/css/bootstrap.min.css" rel="stylesheet"> -->
+<script>
+  new WOW().init();
+</script>
+
+<!-- Right-Aligned Search Bar -->
+<form action="{% url 'search' %}" method="get">
+  <div class="d-flex justify-content-center mb-2">
+    <div class="search-container">
+      <input
+        type="text"
+        class="form-control"
+        id="course_title"
+        name="course_title"
+        placeholder="Search by keywords"
+      />
+      <button class="search-button" aria-label="Search">
+        <i class="fas fa-search"></i>
+      </button>
+    </div>
+  </div>
+</form>
+
+<!-- Courses Start -->
+<div class="container-xxl py-2">
+  <div class="container">
+    <div
+      class="text-center mx-auto mb-5 wow fadeInUp"
+      data-wow-delay="0.1s"
+      style="max-width: 500px"
+    >
+      <h1 class="display-6 mb-2">Skill Development Courses and Certificates</h1>
+    </div>
+    <!-- Button to trigger modal -->
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCourseModal"> Add Course</button>
+
+    <!-- Modal -->
+    <div class="modal fade" id="addCourseModal" tabindex="-1" aria-labelledby="addCourseModalLabel" aria-hidden="true" >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addCourseModalLabel">Add New Course</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="addCourseForm" action="{% url 'courses' %}" method="post">
+              {% csrf_token %}
+              <div class="mb-3">
+                <label for="courseTitle" class="form-label">Course Title</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="courseTitle"
+                  name="title"
+                  placeholder="Enter course title"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="courseDescription" class="form-label">Course Description</label>
+                <textarea
+                  class="form-control"
+                  id="courseDescription"
+                  name="description"
+                  placeholder="Enter Description"
+                  style="height: 100px"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="courses mt-5">
+      <h2>Our Courses</h2>
+
+      <div class="course-cards">
+        <div class="card">
+          <div class="card-icon">
+            <i class="fa fa-graduation-cap"></i>
+          </div>
+          <h3>Diploma</h3>
+          <p>Learn more about our diploma courses.</p>
+          <div class="courses-overlay">
+            <a class="btn btn-outline-primary border-2" href="{% url 'diploma' %}">See More</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <i class="fa fa-certificate"></i>
+          </div>
+          <h3>Certificate</h3>
+          <p>Find out more about our certification programs.</p>
+          <div class="courses-overlay">
+            <a class="btn btn-outline-primary border-2" href="{% url 'certificate' %}">See More</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <i class="fa fa-book"></i>
+          </div>
+          <h3>Associate Degree</h3>
+          <p>Explore our associate degree options.</p>
+          <div class="courses-overlay">
+            <a class="btn btn-outline-primary border-2" href="{% url 'Associate_degree' %}" >See More</a>
+          </div>
+        </div>
+      </div>
+
+      {% comment %}
+      <div class="row">
+        {% for i in cid %}
+        <div
+          class="col-md-4 wow fadeInUp"
+          data-wow-delay="0.{{ forloop.counter }}s"
+        >
+          <div class="card mb-4">
+            <div class="card-body">
+              <h5 class="card-title">Course: {{i.title}}</h5>
+              <p class="card-text">{{i.description}}</p>
+              <a href="enrollform" class="btn btn-primary">Enroll</a>
+            </div>
+          </div>
+        </div>
+        {% empty %}
+        <center><b>No Data Found</b></center>
+        {% endfor %} {% endcomment %}
+      </div>
+    </section>
+
+    <!-- <section class="certificates mt-5">
+            <h2>Certificates</h2>
+            <div class="row">
+                <div class="col-md-4 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Certificate Title 1</h5>
+                            <p class="card-text">Description of the certificate. It is awarded for...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Certificate Title 2</h5>
+                            <p class="card-text">Description of the certificate. It is awarded for...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Certificate Title 3</h5>
+                            <p class="card-text">Description of the certificate. It is awarded for...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Certificate Title 4</h5>
+                            <p class="card-text">Description of the certificate. It is awarded for...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Certificate Title 5</h5>
+                            <p class="card-text">Description of the certificate. It is awarded for...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 wow fadeInUp" data-wow-delay="0.6s">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Certificate Title 6</h5>
+                            <p class="card-text">Description of the certificate. It is awarded for...</p>
+                        </div>
+                    </div>
+                </div>
+           
+            </div>
+        </section> -->
+  </div>
+</div>
+{% endblock %}

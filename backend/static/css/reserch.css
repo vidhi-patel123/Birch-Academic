@@ -1,0 +1,621 @@
+.p-for-referees__content{
+    display: flex;
+    width: 100%;
+    margin-top: -24px;
+    background-color: #fff;
+    padding-top: 24px;
+}
+
+.sidebar {
+    width: 250px;
+    padding: 20px;
+    /* border-right: 1px solid #ccc; */
+    
+}
+.content {
+    padding: 20px;
+    flex: 1;
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 20px;
+}
+
+
+.page-content {
+    margin-top: -6px;
+    display: inline-block;
+    min-height: 280px;
+    padding: 25px 20px 40px 20px;
+    text-align: left;
+    border-left: 1px solid #c3c3c3;
+}
+.section-nav-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+.section-text {
+    padding: 10px 0 0 0;
+}
+.heading4 {
+    font-family: Roboto, sans-serif;
+    font-size: 18px;
+    font-style: normal;
+    font-variant: normal;
+    font-weight: 700;
+    line-height: 21px;
+    color: #333;
+    letter-spacing: .01em;
+}
+.u-mt--2 {
+    margin-top: 16px;
+}
+
+@media (min-width: 840px) {
+    .p-for-referees .p-for-referees__title {
+        font-family: Roboto, sans-serif;
+        font-size: 30px;
+        font-style: normal;
+        font-variant: normal;
+        font-weight: 700;
+        line-height: 34px;
+    }
+}
+
+.u-1\/4 {
+    width: 25%;
+}
+
+@media (min-width: 840px) {
+    .t-body {
+        font-size: 14px;
+        line-height: 20px;
+    }
+}
+
+.u-weight--md {
+    font-weight: 700;
+}
+
+.o-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.o-layout__item {
+    width: 100%;
+}
+
+.u-center {
+    text-align: center;
+}
+
+.u-mb--1 {
+    margin-bottom: 1rem;
+}
+
+.u-mt--0 {
+    margin-top: 0;
+}
+.u-2\/3\@sm {
+        width: 66.66667%;
+    }
+
+@media (min-width: 600px) {
+    .o-layout__item {
+        padding-left: 24px;
+    }
+}
+
+.row {
+    display: flex;
+    
+  }
+
+.u-1\/3 {
+    width: 15.33333%;
+}
+
+.o-wrapper {
+    box-sizing: border-box;
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    max-width: 1032px;
+}
+
+.section-box {
+    margin: 0;
+    margin-bottom: 10px;
+}
+.about-list .section-box {
+    margin: 0 22px 10px 22px;
+    padding: 30px 23px;
+    background-color: #fff;
+}
+
+.section-title {
+    color: #f2673c !important;
+    border-bottom: 1px solid #dedede;
+    padding-bottom: 17px;
+}
+
+.research-layout .heading2 {
+    font-family: Roboto, sans-serif;
+    font-size: 24px;
+    font-style: normal;
+    font-variant: normal;
+    font-weight: 700;
+    line-height: 28px;
+    color: #333;
+    letter-spacing: .01em;
+}
+
+.section-detail {
+    padding: 0;
+    margin: 0;
+    list-style-type: none;
+}
+
+ .about-list .section-box .section-detail li.section-item {
+    border-bottom: 1px solid #dedede;
+    padding: 12px 0;
+    position: relative;
+    padding-right: 40px;
+}
+
+.section-content {
+    display: none;
+}
+.toggle-section {
+    cursor: pointer;
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 48px;
+    color: #dedede;
+    margin-right: 10px;
+    justify-content: center; /* Center the toggle button horizontally */
+    align-items: center; /* Center the toggle button vertically */
+    
+  }
+
+  /* Basic Reset */
+
+.row {
+    display: flex;
+}
+
+.section-nav {
+    background-color: #f8f9fa; /* Light background for the sidebar */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 20px; /* Adjust this value to control when the sticky effect starts */
+    border-right: 2px solid #F3BD00;
+   
+}
+
+
+
+
+.section-nav-list,
+.subsection-nav-list {
+    list-style-type: none;
+}
+
+.section-nav-list > li {
+    margin-bottom: 15px;
+}
+
+.sidebar-navigation-link {
+    text-decoration: none;
+    color: #F3BD00; /* Link color */
+    font-weight: 400;
+    display: block;
+    padding: 10px 15px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.sidebar-navigation-link:hover,
+.sidebar-navigation-link.is-selected {
+    background-color: #F3BD00; /* Highlight color */
+    color: #fff; /* Text color when highlighted */
+}
+
+.subsection-nav-list {
+    margin-top: 10px;
+    padding-left: 15px;
+    /* border-right: 2px solid #F3BD00;  */
+}
+
+.subsection-item a {
+    font-size: 0.9em;
+    color: #6c757d; /* Subsection link color */
+    padding: 5px 0;
+    display: block;
+}
+
+.subsection-item a:hover {
+    color: #F3BD00;
+    text-decoration: underline;
+}
+
+
+/* Container for the navigation */
+.site-nav {
+    background-color: #f5f5f5;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.col-md-2 {
+    padding: 15px;
+} 
+
+
+/* Heading style */
+.site-nav-heading {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* Navigation options */
+.site-nav-option {
+    margin-bottom: 10px;
+}
+
+/* Link styling */
+.sidebar-link {
+    color: #F3BD00;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.sidebar-link:hover {
+    color: #F3BD00;
+    text-decoration: underline;
+}
+
+.p-for-referees__title {
+    font-family: Roboto, sans-serif;
+    font-size: 30px;
+    font-style: normal;
+    font-variant: normal;
+    font-weight: 700;
+    line-height: 34px;
+}
+
+.section-text {
+    padding: 10px 0 0 0;
+}
+@media (min-width: 840px) {
+    .t-h4 {
+        font-size: 16px;
+        line-height: 24px;
+        font-weight: 700;
+    }
+}
+
+.t-body {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+
+.example-detail, #peer-review-tips .examples-list .example-quote {
+    padding: 10px 0 10px 20px;
+}
+
+.icon-col-container {
+    width: 40px;
+    float: left;
+    margin-top: 4px;
+}
+
+.site-nav-heading.extra-top-padding, .research-layout .site-nav-option.extra-top-padding {
+    padding-top: 20px;
+}
+
+.research-layout .site-nav-heading, .research-layout .site-nav-option {
+    border-bottom: 2px solid #c3c3c3;
+    padding: 0 0 6px 0;
+    margin: 0 0 6px 0;
+}
+
+/* Styling for the site-nav-heading */
+.site-nav-heading {
+    font-size: 20px; /* Adjust font size as needed */
+    color: #333; /* Dark gray color for text */
+    border-bottom: 2px solid #ccc; /* Light gray border */
+    padding-bottom: 10px; /* Space below heading */
+    margin-bottom: 20px; /* Space below heading */
+}
+
+/* Styling for each site-nav-option */
+.site-nav-option {
+    border: 1px solid #ddd; /* Light gray border */
+    border-radius: 4px; /* Rounded corners */
+    margin-bottom: 10px; /* Space between options */
+}
+
+.site-nav-option a.sidebar-link {
+    display: block;
+    padding: 10px 15px; /* Padding inside each link */
+    color: #F3BD00; /* Blue color for link text */
+    text-decoration: none; /* Remove underline */
+    font-size: 14px; /* Font size for link text */
+    border-left: 4px solid #F3BD00; /* Blue left border */
+    transition: background-color 0.3s; /* Smooth background color transition */
+}
+
+.site-nav-option a.sidebar-link:hover {
+    background-color: #f0f0f0; /* Light gray background on hover */
+}
+
+/* Styling for the view examples link */
+.icon-link {
+    display: inline-block;
+    font-size: 14px; /* Font size for the link */
+    color: #F3BD00; /* Blue color for text */
+    text-decoration: none; /* Remove underline */
+    margin-top: 10px; /* Space above the link */
+}
+
+.icon-link .f1r-icon {
+    vertical-align: middle; /* Align icon with text */
+    margin-left: 5px; /* Space between text and icon */
+}
+
+.icon-link:hover {
+    color: #F3BD00; /* Darker blue on hover */
+}
+
+.sidebar-info-box {
+    font-family: Roboto, sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-variant: normal;
+    font-weight: 400;
+    line-height: 16px;
+    background-color: #f3f3f3;
+    padding: 20px 10px 10px 10px;
+    margin: 0 0 20px 0;
+}
+
+    .sidebar-info-box .sidebar-heading-box {
+    position: relative;
+    padding: 4px 8px;
+    text-transform: uppercase;
+    background-color: #f2673c;
+    float: left;
+    z-index: 20;
+    color: #fff;
+    margin: -20px 0 0 -10px;
+    font-family: Roboto, sans-serif;
+    font-size: 11px;
+    font-style: normal;
+    font-variant: normal;
+    font-weight: 700;
+    line-height: 11px;
+}
+
+
+ .sidebar-item-title {
+    font-family: Roboto, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-variant: normal;
+    font-weight: 700;
+    line-height: 19px;
+}
+
+.sidebar-item-wrapper.first {
+    border: 0;
+}
+
+.sidebar-item-wrapper {
+    padding: 10px 0;
+    border-top: 1px solid #ccc;
+}
+
+.sidebar-item-published {
+    font-style: italic;
+}
+
+.research-layout .f1r-icon.orange:hover {
+    cursor: pointer;
+    color: #fe7b51;
+}
+ .f1r-icon.read-article-arrow {
+    position: absolute;
+    font-size: 24px;
+    margin: -4px 0 0 -8px;
+}
+
+/* Container styling */
+.o-media {
+    display: flex;
+    align-items: center; /* Vertically center the image and text */
+    gap: 10px; /* Space between the image and text */
+    margin-top: 10px; /* Top margin for spacing */
+}
+
+.o-media--sm {
+    font-size: 1.5rem; /* Adjust font size for small media */
+}
+
+
+
+/* Icon styling */
+.icon {
+    width: 24px; /* Set a small width for the icon */
+    height: 24px; /* Set a small height for the icon */
+}
+
+/* Text styling */
+.o-media__body {
+    font-size: 1.25rem; /* Adjust font size for the text */
+    font-weight: bold; /* Make the text bold */
+}
+
+.u-mt--2 {
+    margin-top: 16px;
+}
+.o-flex--cross-center {
+    align-items: center;
+}
+.o-flex--wrap {
+    flex-wrap: wrap;
+}
+.o-flex {
+    display: flex;
+}
+
+.u-right {
+    text-align: right !important;
+}
+
+.o-flex__item img {
+    margin-right: 10px; /* Adjust the value as needed */
+  }
+  
+ a.icon-link {
+    font-family: Roboto, sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-variant: normal;
+    font-weight: 700;
+    line-height: 14px;
+    letter-spacing: .02em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.arrow-icon {
+    margin-left: 5px; /* Space between text and arrow */
+    font-size: 16px; /* Adjust size of the arrow */
+    vertical-align: middle; /* Align with the text */
+}
+
+.icon-link {
+    text-decoration: none;
+    font-weight: bold; /* Ensures the text is bold */
+    color: #000; /* Text color */
+}
+
+.icon-link:hover {
+    color: #ff6600; /* Change text color on hover */
+}
+
+
+
+.link-arrow {
+    margin-left: 8px; /* Space between text and arrow */
+    font-size: 16px; /* Size of the arrow */
+    vertical-align: middle; /* Aligns the arrow with the text */
+}
+
+.icon-link:hover .link-arrow {
+    color: #ff6600; /* Arrow color on hover */
+}
+
+/* .submit-grey-box {
+    background: #f0f0f0 no-repeat 450px 5px;
+    padding: 10px 9px;
+    margin: 20px 0;
+    font-size: 0;
+    border-radius: 2px;
+}
+
+.submit-grey-box__item {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 10px 9px;
+    font-size: 1rem;
+}
+
+._mdl-layout .mdl-button--filled.mdl-button--colored:hover {
+    background-color: #d55a35;
+}
+._mdl-layout .mdl-button--filled.mdl-button--colored {
+    background: #f2673c;
+    color: #fff;
+    fill: #fff;
+} */
+
+.submit-grey-box {
+    background: #f0f0f0 no-repeat 450px 5px;
+    padding: 10px 9px;
+    margin: 20px 0;
+    font-size: 0;
+    border-radius: 2px;
+}
+
+.submit-grey-box__item {
+    display: inline-block;
+    vertical-align: middle;
+    padding: 10px 9px;
+    font-size: 1rem;
+}
+
+._mdl-layout .mdl-button--filled.mdl-button--colored {
+    background: #f2673c;
+    color: #fff;
+    fill: #fff;
+}
+
+._mdl-layout .mdl-button__ripple-container {
+    display: block;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 0;
+    overflow: hidden;
+}
+
+._mdl-layout .mdl-button--filled .mdl-ripple {
+    background: #fff;
+}
+
+.mdl-ripple.is-animating {
+    transition: transform .3s cubic-bezier(0,0,.2,1), width .3s cubic-bezier(0,0,.2,1), height .3s cubic-bezier(0,0,.2,1), opacity .6s cubic-bezier(0,0,.2,1);
+}
+
+a.icon-link:hover {
+    text-decoration: none;
+}
+a.icon-link.medium {
+    font-family: Roboto, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-variant: normal;
+    font-weight: 500;
+    line-height: 16px;
+}
+
+.research-layout .f1r-icon.orange {
+    color: #f2673c;
+}
+.research-layout .f1r-icon {
+    font-size: 20px;
+    color: #c4c4c4;
+}
+
+@media (min-width: 840px) {
+    .t-h2 {
+        font-size: 24px;
+        line-height: 32px;
+    }
+}

@@ -1,0 +1,5 @@
+also Rest-API password is this.
+
+name = admin
+email = admin@gmail.com
+password = 0105

@@ -1,0 +1,175 @@
+.p-for-referees__content{
+    display: flex;
+    width: 100%;
+    margin-top: -24px;
+    background-color: #fff;
+    padding-top: 24px;
+}
+
+.content {
+    padding: 20px;
+    flex: 1;
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 20px;
+}
+/* .sidebar-right {
+    width: 250px;
+    padding: 20px;
+    border-left: 1px solid #ccc;
+} */
+
+.page-content {
+    margin-top: -6px;
+    display: inline-block;
+    min-height: 280px;
+    padding: 25px 20px 40px 20px;
+    text-align: left;
+    /* width: 58%; */
+    border-left: 1px solid #c3c3c3;
+}
+.section-nav-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+.section-text {
+    padding: 10px 0 0 0;
+}
+.heading4 {
+    font-family: Roboto, sans-serif;
+    font-size: 18px;
+    font-style: normal;
+    font-variant: normal;
+    font-weight: 700;
+    line-height: 21px;
+    color: #333;
+    letter-spacing: .01em;
+}
+.u-mt--2 {
+    margin-top: 16px;
+}
+
+@media (min-width: 840px) {
+    .p-for-referees .p-for-referees__title {
+        font-family: Roboto, sans-serif;
+        font-size: 30px;
+        font-style: normal;
+        font-variant: normal;
+        font-weight: 700;
+        line-height: 34px;
+    }
+}
+
+
+
+.u-1\/4 {
+    width: 25%;
+}
+
+@media (min-width: 840px) {
+    .t-body {
+        font-size: 14px;
+        line-height: 20px;
+    }
+}
+
+.u-weight--md {
+    font-weight: 700;
+}
+
+.o-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.o-layout__item {
+    width: 100%;
+}
+
+.u-center {
+    text-align: center;
+}
+
+.u-mb--1 {
+    margin-bottom: 1rem;
+}
+
+.u-mt--0 {
+    margin-top: 0;
+}
+.u-2\/3\@sm {
+        width: 66.66667%;
+    }
+
+/* Styling for horizontal shadow lines */
+.c-hr--shadow {
+    display: block;
+    width: 80%; /* Adjust the width as needed */
+    height: 0;
+    padding-top: .78125%;
+    background: transparent url(/static/images/long_shadow.png) no-repeat  left; /* Align background shadow to the left */
+    background-size: 100% auto;
+    transform: scaleY(-1); /* Invert the shadow if needed */
+    margin-left: 0; /* Ensure the element is aligned to the left */
+    padding-left: 0; /* Remove any extra padding that could affect alignment */
+    position: relative; /* Keep the positioning context */
+}
+
+/* 
+.c-hr--shadow {
+    float: left;
+}
+
+.c-hr--shadow {
+    position: absolute;
+    left: 0;
+} */
+
+/* Layout styling for the content */
+.o-layout__item {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.policy-menu {
+    display: flex;
+    gap: 30px; /* Space between the links */
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd; /* Bottom border to give a separation line */
+}
+
+.policy-menu__link {
+    text-decoration: none;
+    color: #6c757d; /* Neutral gray color for inactive links */
+    font-size: 16px;
+    font-weight: bold;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.policy-menu__link.is-active {
+    color: #000; /* Active link color */
+}
+
+.policy-menu__link.is-active::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    background-color: #F3BD00; /* Orange underline color */
+    transition: width 0.3s ease;
+}
+
+.policy-menu__link:hover {
+    color: #000; /* Change color to black on hover */
+}
+
+.policy-menu__link:hover::after {
+    width: 100%; /* Expand the underline on hover */
+}

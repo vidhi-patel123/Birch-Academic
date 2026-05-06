@@ -1,0 +1,286 @@
+{% extends "index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="icon" href="static/images/birch logo.jpg" type="image/x-icon">
+<link rel="stylesheet" href="static/css/about.css">
+<script src="static/js/sidebar.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 my-4 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <!-- <img src="{% static "images/background img.jpg" %}" alt="Books" class="img-fluid mb-4"> -->
+        <h1 class="display-4 text-white animated slideInDown mb-4"> Article Guidelines (New Versions)</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'index' %}">Home</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page"> Article Guidelines (New Versions)</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<div class="heading2 f1r-page-heading with-breadcrumb">
+    <span class="t-h2">How to Publish</span>
+    <span class="is-hidden float-right is-right margin-top heading5 red header-update-message"></span>
+</div>
+
+<div class="container p-for-referees__content">
+  <div class="row">
+      <div class="sidebar">
+      <!-- Sidebar Left -->
+      <div class="col-md-3">
+          <div class="sidebar section-nav heading11 js-sticky-nav">
+            <ul class="section-nav-list">
+              <li><a href="{% url 'submit_your_research' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'submit_your_research' %}is-selected{% endif %}">Submit your Research</a></li>
+          
+              <li><a href="{% url 'my_submissions' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'my_submissions' %}is-selected{% endif %}">My Submissions</a></li>
+          
+              <li><a href="{% url 'article_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines' %}is-selected{% endif %}">Article Guidelines</a></li>
+          
+              <li><a href="{% url 'article_guidelines_new' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_guidelines_new' %}is-selected{% endif %}">Article Guidelines (New Versions)</a></li>
+          
+              <li><a href="{% url 'data_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'data_guidelines' %}is-selected{% endif %}">Data Guidelines</a></li>
+          
+              <li><a href="{% url 'poster_slides' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'poster_slides' %}is-selected{% endif %}">Posters and Slides Guidelines</a></li>
+          
+              <li><a href="{% url 'document_guidelines' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'document_guidelines' %}is-selected{% endif %}">Document Guidelines</a></li>
+          
+              <li><a href="{% url 'article_processing_charges' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'article_processing_charges' %}is-selected{% endif %}">Article Processing Charges</a></li>
+          
+              <li><a href="{% url 'peer_review' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'peer_review' %}is-selected{% endif %}">Peer Review</a></li>
+          
+              <ul class="subsection-nav-list">
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="peer-review"><a href="#prp" class="{% if request.path == '/peer_review/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+          
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="etr" data-pageid="peer-review"><a href="#etr" class="{% if request.path == '/peer_review/#etr' %}is-selected{% endif %}">The Editorial Team’s Role</a></li>
+          
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="uprr" data-pageid="peer-review"><a href="#uprr" class="{% if request.path == '/peer_review/#uprr' %}is-selected{% endif %}">Understanding Peer Review Reports and Statuses</a></li>
+          
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="rartr" data-pageid="peer-review"><a href="#rartr" class="{% if request.path == '/peer_review/#rartr' %}is-selected{% endif %}">Revising and Responding to Reviewers</a></li>
+              </ul>
+          
+              <li><a href="{% url 'find_article_reviewers' %}" class="sidebar-navigation-link {% if request.resolver_match.url_name == 'find_article_reviewers' %}is-selected{% endif %}">Finding Article Reviewers</a></li>
+          
+              <ul class="subsection-nav-list">
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp" data-pageid="tips-for-finding-referees"><a href="#prp" class="{% if request.path == '/find_article_reviewers/#prp' %}is-selected{% endif %}">The Peer Review Process</a></li>
+          
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="refc" data-pageid="tips-for-finding-referees"><a href="#refc" class="{% if request.path == '/find_article_reviewers/#refc' %}is-selected{% endif %}">Reviewer Criteria</a></li>
+          
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="hatfr" data-pageid="tips-for-finding-referees"><a href="#hatfr" class="{% if request.path == '/find_article_reviewers/#hatfr' %}is-selected{% endif %}">Hints and Tips for Finding Reviewers</a></li>
+          
+                  <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="dadsr" data-pageid="tips-for-finding-referees"><a href="#dadsr" class="{% if request.path == '/find_article_reviewers/#dadsr' %}is-selected{% endif %}">Dos and Don’ts for Suggesting Reviewers</a></li>
+              </ul>
+          </ul>
+          </div>
+      </div>
+  </div>
+      <!-- Main Content -->
+      <div class="col-md-6 content">
+          <div class="main-content">
+              <div class="page-content" >
+                <h1 class="u-sr-only">Article guidelines (New Versions)</h1>
+                <!-- <div class="t-h3 u-weight--md p-for-referees__title">Article Guidelines (New Versions)</div> -->              
+                <ul class="numbered-list-links no-margin heading10" style="list-style-type: none;">
+                  <li class="links-padding u-mt--1 js-table-scroll-to" data-sectionid="wianv">
+                      <a class="standard-list-link"> <span class="u-mr--1">1.</span> What is a new version?</a>
+                  </li>
+                  <li class="links-padding u-mt--1 js-table-scroll-to" data-sectionid="htsanv">
+                      <a class="standard-list-link"><span class="u-mr--1">2.</span> How to submit a new version</a>
+                  </li>
+                  <li class="links-padding u-mt--1 js-table-scroll-to" data-sectionid="os">
+                      <a class="standard-list-link"><span class="u-mr--1">3.</span> Overleaf submissions</a>
+                  </li>
+                  <li class="links-padding u-mt--1 js-table-scroll-to" data-sectionid="htvya">
+                      <a class="standard-list-link"><span class="u-mr--1">4.</span> How to version your article</a>
+                  </li>
+                                  <ul class="no-type-list no-margin no-padding" style="list-style-type: none;">
+                                          <li class="links-padding js-table-scroll-to " data-sectionid="authors">
+                            <!-- <span class="u-mr--1">4.1</span> -->
+                            <a href="#authors" class="standard-list-link">4.1 Authors</a>
+                          </li>
+                                          <li class="links-padding js-table-scroll-to " data-sectionid="abstract">
+                            <a href="#abstract" class="standard-list-link">4.2 Abstract</a>
+                          </li>
+                                          <li class="links-padding js-table-scroll-to " data-sectionid="fat">
+                            <a href="#fat" class="standard-list-link">4.3 Figures and tables</a>
+                          </li>
+                                          <li class="links-padding js-table-scroll-to " data-sectionid="dasa">
+                            <a href="#dasa" class="standard-list-link">4.4 Data and software availability</a>
+                          </li>
+                                          <li class="links-padding js-table-scroll-to " data-sectionid="sm">
+                            <a href="#sm" class="standard-list-link">4.5 Supplementary material</a>
+                          </li>
+                                          <li class="links-padding js-table-scroll-to " data-sectionid="rab">
+                            <a href="#rab" class="standard-list-link">4.6 References and bibliography</a>
+                          </li>
+                                          <li class="links-padding js-table-scroll-to " data-sectionid="ut">
+                            <a href="#ut" class="standard-list-link">4.7 Update text</a>
+                          </li>
+                                          <li class="links-padding js-table-scroll-to " data-sectionid="rtppr">
+                            <a href="#rtppr" class="standard-list-link"> 4.8 Responses to peer review reports</a>
+                          </li>
+                                      </ul>
+                                      </ul>
+            
+                                
+                                  <div class="heading4 section-subheading" name="wianv" id="wianv">1. What is a new version?</div>
+                
+                <div class="heading10 section-text">
+                  Publication in F1000Research is much more dynamic than in traditional journals and our articles are still “developing” after the authors’ initial version is published. To distinguish more clearly between different types of article versions, we label them with the following badges:
+                </div>
+                <div class="heading10 section-text">
+                  [Revised] indicates a new version that usually incorporates changes in response to the reviewers’ comments; an [Update] is a new version, often after the article is indexed and/or the peer review is considered complete, in which authors can add small developments relevant to the research discussed in that article.
+                </div>
+            
+                <div class="heading4 section-subheading" name="htsanv" id="htsanv">2. How to submit a new version</div>
+                
+                <div class="heading10 section-text">
+                  A new version of an article can only be submitted by the author who submitted the previous version.
+                </div>
+                <ul class="c-counter no-type-list no-margin heading10">
+                  <li class="c-counter__item links-padding u-mt--1">
+                    <span class="u-weight--bd">Log in</span> and go to <a href="/my/submissions" class="standard-list-link">My Account &gt; Submissions</a> - the article will be listed under the “Published” tab. 
+                  </li>
+                  <li class="c-counter__item links-padding u-mt--1">
+                    <span class="u-weight--bd">Download</span> a copy of the final published version of your article (as we will have made minor changes throughout the production process) in either DOC or RFT format (if you are not the submitting author, these options will not be available to you).
+                  </li>
+                  <li class="c-counter__item links-padding u-mt--1">
+                    <span class="u-weight--bd">Switch on Track Changes</span> before you start to edit this file (otherwise we cannot process the submission as your changes will not be visible).
+                  </li>
+                  <li class="c-counter__item links-padding u-mt--1">
+                    Once you have added your revisions (see the <a href="#htvya" class="standard-list-link">specific guidance notes</a> below), return to the article on the published tab of My Account &gt; Submissions and click on <span class="u-weight--bd">Submit New Version</span> (if you are not the submitting author, this option will not be available to you; if you are the submitting author, this option will disappear once you start a new version submission).
+                  </li>
+                  <li class="c-counter__item links-padding u-mt--1">
+                    Complete the <span class="u-weight--bd">New version submission form</span> (you can save as draft at any time and return later).
+                  </li>
+                </ul>
+                <div class="heading10 section-text">
+                  The editorial team will process the new version and contact you with any questions, or let you know when the revised article has been sent to be typeset.
+                </div>
+            
+                <div class="heading4 section-subheading" name="os" id="os">3. Overleaf submissions</div>
+                
+                  <div class="heading10 section-text">
+                    Please note that Overleaf’s latest release does not currently support submission of new versions (see this <a href="https://www.overleaf.com/blog/overleaf-v2-launch-announcement" target="_blank" class="standard-list-link">blog</a> for more information). We are working on a solution for this and hope to restore LaTeX versioning as soon as possible. In the meantime, if your previous version was submitted using Overleaf, please use the DOC/RTF file as detailed above to draft and submit your new version. If you have any queries, please email the <a href="mailto:research@f1000.com?_ga=910148448.1722511396" class="standard-list-link">editorial team</a>.
+                  </div>
+                
+                
+                        
+                <div class="heading4 section-subheading" name="htvya" id="htvya">4. How to version your article</div>
+                
+                <div class="heading6 section-subheading" name="authors" id="authors">4.1 Authors</div>
+                
+                <div class="heading10 section-text">
+                  The author list can be amended in a new version, provided all authors have contributed to the article. As a guide authors should refer to the criteria for authorship developed by <a href="http://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html" target="_blank" class="standard-list-link">The International Committee of Medical Journal Editors (ICMJE)</a>. More detail can be found in our <a href="/about/policies#publicationcriteria" class="standard-list-link">authorship policies</a>.
+                </div>
+                <div class="heading10 section-text">
+                  To change the author list, please add a note to the editors on the new version submission form to let them know why the changes are being made, along with the email address, affiliation(s), and <a href="http://credit.niso.org" target="_blank" class="standard-list-link">CRediT roles</a> of any new authors. Changes to the author list must also be detailed in the Update Text.
+                </div>
+                <div class="heading10 section-text">
+                  As per our <a href="/about/policies#publicationcriteria" class="standard-list-link">policies</a> all authors on both the old and new versions of an article will be contacted if the author list changes, and all authors must confirm they accept these changes before a new version can be published.
+                </div>
+            
+                <div class="heading6 section-subheading" name="abstract" id="abstract">4.2 Abstract</div>
+                
+                <div class="heading10 section-text">
+                  If revisions are being made to the abstract, please mark these edits on both the new version submission form and within the uploaded revised/updated manuscript. As per the first version of an article the abstract should be up to 300 words long, with any abbreviations spelled out and no citations included.
+                </div>
+            
+                <div class="heading6 section-subheading" name="fat" id="fat">4.3 Figures and tables</div>
+                
+                <div class="heading10 section-text">
+                  Please upload all new figures to the new version submission form. We ask that all new figures are provided as separate files, preferably at <span class="u-weight--bd">300 dpi</span> and in <span class="u-weight--bd">EPS/TIFF</span> format.
+                </div>
+                <div class="heading10 section-text">
+                  Existing tables can be edited within the revised/updated manuscript or replacement tables can be uploaded as separate files alongside any new tables on the new version submission form - these will be added to the new version when the PDF proof is prepared.
+                </div>
+                <div class="heading10 section-text">
+                  All figures and tables must be cited and discussed in the article text, and their titles and legends should be provided in the revised/updated manuscript.
+                </div>
+                <div class="heading10 section-text">
+                  Any clinical images or identifiable data must be accompanied by <span class="u-weight--bd">written informed consent for use of publication</span> from the individuals involved. Any distinguishing features that could be used to identify the patient or participant concerned, including medical record numbers or codes in the case of clinical images, must be removed. Please review our <a href="/about/policies#rihumans" class="standard-list-link">article policies</a> for more information about research involving humans.
+                </div>
+                <div class="heading10 section-text">
+                  <span class="u-weight--bd">Figure and Table Permissions</span>: If reusing or adapting a figure or table from a previous copyrighted publication, the authors are responsible for obtaining permission from the copyright holder and for the payment of any fees (if applicable). Please include a note in the legend to state that: ‘This figure/table has been reproduced with permission from [include original publication citation]’.
+                </div>
+            
+                <div class="heading6 section-subheading" name="dasa" id="dasa">4.4 Data and software availability</div>
+                
+                <div class="heading10 section-text">
+                  If your article contains data or source code that has been deposited in a repository (e.g. GitHub, Zenodo, Figshare), please <span class="u-weight--bd">ensure</span> the repository is up to date and reflects the revisions made in the new version of the article. Most repositories support versioning and will allow you to deposit the updated data or code. A new DOI should also be obtained for the updated version of the repository entry. Please ensure the new DOI replaces the old DOI in the Software/Data availability section(s) of the manuscript.
+                </div>
+            
+                <div class="heading6 section-subheading" name="sm" id="sm">4.5 Supplementary material</div>
+                
+                <div class="heading10 section-text">
+                  Under our updated data policies, we no longer host supplementary material. Instead, we ask that these be deposited in an approved repository and included in the article’s Data Availability section as “<span class="u-weight--bd">Extended data</span>”. For more information on how to structure the Data Availability section, please see our <a href="/for-authors/article-guidelines" class="standard-list-link">article guidelines</a>.
+                </div>
+                <div class="heading10 section-text">
+                  We strongly recommend that you deposit any previous data or supplementary material to an approved repository (even if it is unchanged in the new version) and follow our <a href="/for-authors/data-guidelines" class="standard-list-link">data guidelines</a>, including <a href="/for-authors/data-guidelines#addstatement" class="standard-list-link">adding a Data availability statement</a> to the revised/updated manuscript. 
+                </div>
+            
+                <div class="heading6 section-subheading" name="rab" id="rab">4.6 References and bibliography</div>
+                
+                <div class="heading10 section-text">
+                  Please remove any references that are no longer needed from the revised/updated manuscript and delete their in-text citations. To add new references, please include them at the end of the current reference list and cite them in the main text where needed. The reference list will be set to the correct order during the typesetting process.
+                </div>
+            
+                <div class="heading6 section-subheading" name="ut" id="ut">4.7 Update text</div>
+                
+                <div class="heading10 section-text">
+                  When submitting a new version, you will need to provide some Update Text (<span class="u-weight--bd">300 words max</span>). This text will be displayed beneath the abstract of your new version and should highlight to the readers what has been changed. It <span class="u-weight--bd">must</span> contain specific information detailing all revisions made, including changes to the text, new or revised/updated figures, updates to the author list, or additional data or code. We ask for this summary separate from your responses to peer review reports as those are not available for readers on PubMed.
+                </div>
+            
+                <div class="heading6 section-subheading" name="rtppr" id="rtppr">4.8 Responses to peer review reports</div>
+                
+                <div class="heading10 section-text">
+                  To upload responses to peer review reports, please visit the article page and click “read” under the Reviewer report in the Open Peer Review box on the right-hand side of the article. Click “Respond to this report” at the end of the report to upload your response. Please be aware that responses to review reports will be published alongside the new version of your article.  We <span class="u-weight--bd">strongly recommend</span> that individual responses to each peer reviewer are uploaded in addition to the update text in order to assist the reviewers as they reassess the revised/updated article. Where possible reviews should be responded to in a point-by-point format so that it is clear which reviewer comments have or haven’t been addressed, and why.
+                </div>
+                <div class="heading10 section-text">
+                  When the new version is published, reviewers who have previously provided a peer review report for the article will automatically be made aware of the updated publication. They will then have the option to re-review the paper and change their peer review status.
+                </div>
+          </div>            
+      </div>
+  </div>
+</div>
+      <!-- Sidebar Right -->
+      <div class="col-md-2">
+        <div class="site-nav u-hide u-show--ib@md">
+            <div class="site-nav-heading heading5 align-right">
+                About F1000Research
+            </div>
+            <div class="site-nav-option">
+                <a href="{% url 'how_it_works' %}" class="sidebar-link" title="Open the How it Works page.">How it Works</a>
+            </div>
+            <div class="site-nav-option">
+                <a href="{% url 'reviewers' %}" class="sidebar-link" title="Open the Reviewer Guidelines page.">For Reviewers</a>
+            </div>
+            <div class="site-nav-option">
+                <a href="{% url 'editors' %}" class="sidebar-link" title="Open the advisors page.">Our Advisors</a>
+            </div>
+            <div class="site-nav-option">
+                <a href="{% url 'policies' %}" class="sidebar-link" title="Open the policies page.">Policies</a>
+            </div>
+            {% comment %} <div class="site-nav-option">
+                <a href="/glossary" class="sidebar-link" title="Open the glossary page.">Glossary</a>
+            </div>
+            <div class="site-nav-option">
+                <a href="/faqs" class="sidebar-link" title="Open the FAQs page.">FAQs</a>
+            </div> {% endcomment %}
+            <div class="site-nav-option">
+                <a href="{% url 'contact' %}" class="sidebar-link" title="Open the contact page.">Contact</a>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+ 

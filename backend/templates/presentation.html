@@ -1,0 +1,235 @@
+{% extends "index.html" %} 
+
+{% load static %} 
+
+{% block content %}
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Arial", sans-serif;
+  }
+
+  body {
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  header {
+    background: linear-gradient(
+      to right,
+      #8b6b4c,
+      #f5ebd8
+    ); /* Brown to cream gradient */
+    color: #333; /* Darker text color for better readability */
+    text-align: center;
+    padding: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  .container {
+    width: 85%;
+    margin: auto;
+    overflow: hidden;
+    padding: 20px;
+  }
+
+  .sections {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+  }
+
+  .section {
+    flex-basis: 22%;
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+
+  .section:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .section a {
+    text-decoration: none;
+    color: #2c3e50;
+  }
+
+  .section h2 {
+    margin-bottom: 10px;
+    color: #3498db;
+  }
+
+  .features-section {
+    background-color: white;
+    padding: 40px 0;
+    margin-top: 30px;
+    text-align: center;
+  }
+
+  .features {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+  }
+
+  .feature {
+    flex-basis: 22%;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+  }
+
+  .feature:hover {
+    background-color: #e9ecef;
+  }
+
+  .cta {
+    background-color: #3498db;
+    color: white;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .cta-button {
+    display: inline-block;
+    background-color: white;
+    color: #3498db;
+    padding: 12px 24px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+
+  .content-section {
+    background-color: #f4f4f4;
+    padding: 40px 0;
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .content-item {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+</style>
+<body>
+  <header>
+    <h1>PresentPro: Elevate Your Presentations</h1>
+    <p>Smart, Collaborative, Powerful Presentation Platform</p>
+  </header>
+
+  <div class="container">
+    <div class="sections">
+      <div class="section">
+        <a href="/presentation_intro">
+          <h2>Smart Design</h2>
+          <p>AI-powered slide creation and design optimization</p>
+        </a>
+      </div>
+      <div class="section">
+        <a href="/section1">
+          <h2>Collaboration</h2>
+          <p>Real-time team editing and feedback</p>
+        </a>
+      </div>
+      <div class="section">
+        <a href="/section2">
+          <h2>Analytics</h2>
+          <p>Performance tracking and audience insights</p>
+        </a>
+      </div>
+      <div class="section">
+        <a href="/conclusion">
+          <h2>Integration</h2>
+          <p>Seamless connection with productivity tools</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <section class="features-section">
+    <h2>Platform Capabilities</h2>
+    <div class="container features">
+      <div class="feature">
+        <h3>Advanced Design</h3>
+        <p>Professional templates and AI design suggestions</p>
+      </div>
+      <div class="feature">
+        <h3>Global Collaboration</h3>
+        <p>Connect with team members worldwide</p>
+      </div>
+      <div class="feature">
+        <h3>Cross-Platform</h3>
+        <p>Access from desktop, tablet, and mobile</p>
+      </div>
+      <div class="feature">
+        <h3>Secure Sharing</h3>
+        <p>Controlled access and privacy management</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <h2 style="text-align: center; margin-bottom: 20px">
+        What Sets Us Apart
+      </h2>
+      <div class="content-grid">
+        <div class="content-item">
+          <h3>AI-Powered Design</h3>
+          <p>
+            Our intelligent system suggests layouts, color schemes, and content
+            optimizations to make your presentations stand out.
+          </p>
+        </div>
+        <div class="content-item">
+          <h3>Comprehensive Analytics</h3>
+          <p>
+            Track audience engagement, slide effectiveness, and presentation
+            performance with detailed insights and metrics.
+          </p>
+        </div>
+        <div class="content-item">
+          <h3>Seamless Workflow</h3>
+          <p>
+            Integrate with popular tools like Slack, Zoom, and Microsoft Office
+            for a smooth presentation creation experience.
+          </p>
+        </div>
+        <div class="content-item">
+          <h3>Enterprise-Grade Security</h3>
+          <p>
+            Advanced encryption, multi-factor authentication, and compliance
+            with global data protection standards.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Transform Your Presentation Strategy</h2>
+    <p>
+      Join innovative professionals leveraging cutting-edge presentation
+      technology
+    </p>
+    <a href="/signup" class="cta-button">Start Your Free Trial</a>
+  </section>
+</body>
+
+{% endblock %}

@@ -1,0 +1,578 @@
+{% extends "index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="static/css/about.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<script>
+  $(document).ready(function() {
+  $('.more-less-link.more').click(function(event) {
+    event.preventDefault();
+    var $exampleDetail = $(this).closest('.example-detail');
+    
+    $exampleDetail.find('.collapsed-section').hide();
+    $exampleDetail.find('.expanded-section').show();
+
+    // Update the link text and functionality
+    $(this).text('Show less');
+    $(this).removeClass('more').addClass('less');
+    $(this).attr('title', 'Show less');
+    $(this).find('.f1r-icon').removeClass('icon-27_sub_marker').addClass('icon-77_sub_marker_up');
+  });
+
+  $('.more-less-link.less').click(function(event) {
+    event.preventDefault();
+    var $exampleDetail = $(this).closest('.example-detail');
+    
+    $exampleDetail.find('.expanded-section').hide();
+    $exampleDetail.find('.collapsed-section').show();
+
+    // Update the link text and functionality
+    $(this).text('Read full report');
+    $(this).removeClass('less').addClass('more');
+    $(this).attr('title', 'Read full report');
+    $(this).find('.f1r-icon').removeClass('icon-77_sub_marker_up').addClass('icon-27_sub_marker');
+  });
+});
+
+</script>
+<style>
+  .collapsed-section {
+  display: block; /* Initially visible */
+}
+
+.expanded-section {
+  display: none; /* Initially hidden */
+}
+</style>
+
+<!-- Page Header Start -->
+<!-- Page Header Start -->
+<div class="container-fluid page-header py-4 my-4 mt-0 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container text-center">
+        <!-- <img src="{% static "images/background img.jpg" %}" alt="Books" class="img-fluid mb-4"> -->
+        <h1 class="display-4 text-white animated slideInDown mb-4">For Reviewers</h1>
+        <nav aria-label="breadcrumb animated slideInDown">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a class="text-white" href="{% url 'index' %}">Home</a></li>
+                <li class="breadcrumb-item text-primary"><a href="{% url 'reviewers' %}">For Reviewers</a></li>
+                <li class="breadcrumb-item text-primary active" aria-current="page">Peer Reviewing Tips</li>
+            </ol>            
+        </nav>
+    </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Main Content Start -->
+<div class="p-for-referees__content">
+  <div class="row">
+      <div class="sidebar">
+      <!-- Sidebar Left -->
+      <div class="col-md-3">
+          <div class="sidebar section-nav heading11 js-sticky-nav">
+              <ul class="section-nav-list">
+                  <li>
+                      <a href="/for-referees/guidelines" class="sidebar-navigation-link is-selected">
+                          Reviewer Guidelines
+                      </a>
+                      <ul class="subsection-nav-list parent-is-selected">
+                          <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prm">
+                              <a href="#prm">Peer review model</a>
+                          </li>
+                          <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="sae">
+                              <a href="#sae">Scope &amp; article eligibility</a>
+                          </li>
+                          <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="rel">
+                              <a href="#rel">Reviewer eligibility</a>
+                          </li>
+                          <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="con">
+                              <a href="#con">Peer reviewer code of conduct</a>
+                          </li>
+                          <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="gfr">
+                              <a href="#gfr">Guidelines for reviewing</a>
+                          </li>
+                          <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="hts">
+                              <a href="#hts">How to submit</a>
+                          </li>
+                          <li class="subsection-item js-ref-scroll-to" data-gatewaypath="" data-sectionid="prp">
+                              <a href="#prp">The peer-review process</a>
+                          </li>
+                      </ul>
+                  </li>
+                  <li>
+                      <a href="{% url 'peer_reviewing_tips' %}" class="sidebar-navigation-link">
+                          Peer Reviewing Tips
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{% url 'incentives' %}" class="sidebar-navigation-link">
+                          Benefits for Reviewers
+                      </a>
+                  </li>
+              </ul>
+          </div>
+      </div>
+  </div>
+        
+        <!-- Main Content -->
+        <div class="col-md-6 main-content">
+            <div class="page-content" style="margin-left: 0px;">
+        
+                <div class="t-h3 u-weight--md p-for-referees__title">Peer Reviewing Tips</div>
+
+        <div class="section-text t-h4 u-weight--bd">How to write a good peer review report</div>
+        <div class="section-text t-body">
+          <p>In scientific publishing, researchers are both authors and reviewers, but while many graduate students will be taught how to write an article, not all PhD students and postdocs will be taught how to write a peer review report. Since all peer review reports on F1000Research articles are public, they form a collective resource of peer review examples. Below, experienced peer reviewers share their tips for writing a good peer review report. In addition, we have selected several peer review reports from papers published in F1000Research that can be used as examples.</p>
+        </div>
+
+        <ul class="examples-list">
+            
+          <li class="first">
+            <span>Stay In Scope</span>
+            <div class="example-quote">
+              <div class="icon-col-container"><span class="quote-mark"></span></div>
+              <div class="quote-text">Keep comments within the scope of the paper.</div>
+              <div class="col-details t-body u-weight--rg u-mt--1">
+                <span class="quote-user">– Sheila McCormick</span>,
+                University of California, Berkeley
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <span>Be Constructive</span>
+            <div class="example-quote">
+              <div class="icon-col-container"><span class="quote-mark"></span></div>
+              <div class="quote-text">Be constructive, view your reviewer role as an opportunity to help improve the paper you are reviewing.</div>
+              <div class="col-details t-body u-weight--rg u-mt--1">
+                <span class="quote-user">– Bruce MacIver</span>,
+                Stanford University
+              </div>
+            </div>
+
+            <div class="example-detail">
+              <div class="icon-col-container"><span class="comment-box"></span></div>
+              <div class="section-body-text detail-heading">A helpful review with advice for improvement</div>
+              <div class="section-body-text detail-author">John Banks says:</div>
+              
+              <div class="section-body-text detail-report-text col-details collapsed-section">
+                <p>This article addresses the links between habitat condition and an endangered bird species in an important forest reserve (ASF) in eastern Kenya. It addresses an important topic, especially given ongoing anthropogenic pressures on this and similar types of forest reserves in eastern Kenya and throughout the tropics. Despite the rather small temporal and spatial extent of the study, it should make an important contribution to bird and forest conservation.</p>
+
+                <div class="link-row">
+                  <a href="" title="Read full report" class="more-less-link more icon-link tiny">
+                    Read full report <span class="f1r-icon icon-27_sub_marker link-arrow-tiny orange"></span>
+                  </a>
+                  </div>
+              </div>
+
+              <div class="section-body-text detail-report-text col-details expanded-section">
+                <p>This article addresses the links between habitat condition and an endangered bird species in an important forest reserve (ASF) in eastern Kenya. It addresses an important topic, especially given ongoing anthropogenic pressures on this and similar types of forest reserves in eastern Kenya and throughout the tropics. Despite the rather small temporal and spatial extent of the study, it should make an important contribution to bird and forest conservation.</p>
+                <p>There are a number of issues with the methods and analysis that need to be clarified/addressed however; furthermore, some of the conclusions overreach the data collected, while other important results are given less emphasis that they warrant. Below are more specific comments by section:</p>
+
+                <div class="detail-report-subheading">Abstract:</div>
+                <p>The conclusion that human-driven tree removal is an important contributor to the degradation of ASF is reasonable given the data reported in the article. Elephant damage, while clearly likely a very big contributor to habitat modification in ASF, was not the focus of the study (the authors state clearly in the Discussion that elephant damage was not systematically quantified, and thus no data were analyzed) ‐ and thus should only be mentioned in passing here ‐ if at all.</p>
+
+                <div class="detail-report-subheading">Introduction:</div>
+                <p>More information about the life history ecology of <em>A. Sokokensis</em> would provide welcome context here. A bit more detail about breeding sites as well as dispersal behavior etc. would be helpful – and especially why these and other aspects render the Pipit a good indicator species/proxy for habitat condition. This could be revisited in the Discussion as links are made between habitat conditions and occurrence of the bird (where you discuss the underlying mechanisms for why it thrives in some parts of ASF and not others, and why it’s abundance correlate strongly with some types of disturbance and not others). Again, you reference other studies that have explored other species in ASF and forest disturbance, but do not really explicitly state why the Pipit is a particularly important indicator of forest condition.</p>
+
+                <div class="detail-report-subheading">Methods:</div>
+                <ul class="bullet-list">
+                  <li>Bird Survey: As described, all sightings and calls were recorded and incorporated into distance analysis – but it is not clear here whether or not distances to both auditory and visual encounters were measured the same way (i.e., with the rangefinder). Please clarify.</li>
+
+                  <li>Floor litter sampling: Not clear here whether or not litter cover was recorded as a continuous or categorical variable (percentage). If not, please describe percentage “categories” used.</li>
+                </ul>
+
+                <div class="detail-report-subheading">Results:</div>
+                <ul class="bullet-list">
+                  <li>Mean litter depth graph (Figure 2) and accompanying text reports the means and sd but no post-hoc comparison test (e.g. Tukey HSD) – need to report the stats on which differences were/were not significant.</li>
+
+                  <li>Figure 3 – you indicate litter depth was better predictor of bird abundance than litter cover, but r-squared is higher for litter cover. Need to clarify (and also indicate why you chose only to shown depth values in Figure 3.</li>
+
+                  <li>The linear equation can be put in Figure 3 caption (not necessary to include in text).</li>
+
+                  <li>Figure 4 – stats aren’t presented here; also, the caption states that tree loss and leaf litter are inversely correlated – this might be taken to mean, given discussion (below) about pruning, that there could be a poaching threshold below which poaching may pay dividends to Pipits (and above which Pipits are negatively affected). This warrants further exploration/elaboration.</li>
+
+                  <li>The pruning result is arguably the most important one here – this suggests an intriguing trade-off between poaching and bird conservation (in particular, the suggestion that pruning by poachers may bolster Pipit populations – or at the very least mitigate against other aspects of habitat degradation). Worth highlighting this more in Discussion.</li>
+                </ul>
+
+                <div class="detail-report-subheading">Discussion:</div>
+                <ul class="bullet-list">
+                  <li>Last sentence on p. 7 suggests causality (“That is because…”) – but your data only support correlation (one can imagine that there may have been other extrinsic or intrinsic drivers of population decline).</li>
+
+                  <li>P. 8: discussion of classification of habitat types in ASF is certainly interesting, but could be made much more succinct in keeping with focus of this paper.</li>
+
+                  <li>P. 9, top: first paragraph could be expanded – as noted before, tradeoff between poaching/pruning and Pipit abundance is worth exploring in more depth. Could your results be taken as a prescription for understory pruning as a conservation tool for the Sokoke Pipit or other threatened species? More detail here would be welcome (and also in Conclusion); in subsequent paragraph about Pipit foraging behavior and specific relationship to understory vegetation at varying heights could be incorporated into this discussion. Is there any info about optimal perch height for foraging or for flying through the understory? Linking to results of other studies in ASF, is there potential for positive correlations with optimal habitat conditions for the other important bird species in ASF in order to make more general conclusions about management?</li>
+                </ul>
+
+                <div class="link-row">
+                  <a href="/articles/3-59" title="View article and reports" class="examples-link show-arrows">View Article &amp; Reports</a>
+                  <div class="show-less-container">
+                    <a href="#" title="Show less" class="more-less-link less icon-link tiny">
+                      Show less <span class="f1r-icon icon-77_sub_marker_up link-arrow-tiny orange"></span>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <span>Manage Your Time</span>
+            <div class="example-quote">
+              <div class="icon-col-container"><span class="quote-mark"></span></div>
+              <div class="quote-text">Don’t underestimate the time it takes to carefully analyze a manuscript and write a constructive review.</div>
+              <div class="col-details t-body u-weight--rg u-mt--1">
+                <span class="quote-user">– Hugues Abriel</span>,
+                University of Bern
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <span>Organize Your Comments</span>
+            <div class="example-quote">
+              <div class="icon-col-container"><span class="quote-mark"></span></div>
+              <div class="quote-text">When listing your specific concerns, separate them into “major” and “minor” points and, if your list is very long, consolidate the most minor points.</div>
+              <div class="col-details t-body u-weight--rg u-mt--1">
+                <span class="quote-user">– Robert Fisher</span>,
+                Mount Sinai School of Medicine
+              </div>
+            </div>
+
+            <div class="example-detail">
+              <div class="icon-col-container"><span class="comment-box"></span></div>
+              <div class="section-body-text detail-heading">This well-organized review helped the authors improve their article</div>
+              <div class="section-body-text detail-author">Lisa Locatello says:</div>
+
+              <div class="section-body-text detail-report-text col-details collapsed-section">
+                <p>Bierbach and co-authors investigated the topic of the evolution of the audience effect in live bearing fishes, by applying a comparative method. They specifically focused on the hypothesis that sperm competition risk, arising from male mate choice copying, and avoidance of aggressive interactions play a key role in driving the evolution of audience-induced changes in male mate choice behavior.</p>
+
+                <div class="link-row">
+                  <a href="#" title="Read full report" class="more-less-link more icon-link tiny">
+                    Read full report <span class="f1r-icon icon-27_sub_marker link-arrow-tiny orange"></span>
+                  </a>
+                </div>
+              </div>
+              
+              <div class="section-body-text detail-report-text col-details expanded-section">
+                <p>Bierbach and co-authors investigated the topic of the evolution of the audience effect in live bearing fishes, by applying a comparative method. They specifically focused on the hypothesis that sperm competition risk, arising from male mate choice copying, and avoidance of aggressive interactions play a key role in driving the evolution of audience-induced changes in male mate choice behavior.</p>
+                <p>The authors found support to their hypothesis of an influence of SCR on the evolution of deceptive behavior as their findings at species level showed a positive correlation between mean sexual activity and the occurrence of deceptive behavior. Moreover, they found a positive correlation between mean aggressiveness and sexual activity but they did not detect a relationship between aggressiveness and audience effects.</p>
+
+                <p>The manuscript is certainly well written and attractive, but I have some major concerns on the data analyses that prevent me to endorse its acceptance at the present stage.</p>
+
+                <p>I see three main problems with the statistics that could have led to potentially wrong results and, thus, to completely misleading conclusions.</p>
+
+                <ul class="bullet-list">
+                  <li>First of all the Authors cannot run an ANCOVA in which there is a significant interaction between factor and covariate Tab. 2 (a). Indeed, when the assumption of common slopes is violated (as in their case), all other significant terms are meaningless. They might want to consider alternative statistical procedures, e.g. Johnson—Neyman method.</li>
+
+                  <li>Second, the Authors cannot retain into the model a non significant interaction term, as this may affect estimations for the factors Tab. 2 (d). They need to remove the species x treatment interaction (as they did for other non significant terms, see top left of the same page 7).</li>
+
+                  <li>The third problem I see regards all the GLMs in which species are compared. Authors entered the 'species' level as fixed factor when species are clearly a random factor. Entering species as fixed factors has the effect of badly inflating the denominator degrees of freedom, making authors’ conclusions far too permissive. They should, instead, use mixed LMs, in which species are the random factor. They should also take care that the degrees of freedom are approximately equal to the number of species (not the number of trials). To do so, they can enter as random factor the interaction between treatment and species.</li>
+                </ul>
+
+                <p>Data need to be re-analyzed relying on the proper statistical procedures to confirm results and conclusions.</p>
+
+                <p>A more theoretical objection to the authors’ interpretation of results (supposing that results will be confirmed by the new analyses) could emerge from the idea that male success in mating with the preferred female may reduce the probability of immediate female’s re-mating, and thus reduce the risk of sperm competition on the short term. As a consequence, it may be not beneficial to significantly increase the risk of losing a high quality and inseminated female for a cost that will not be paid with certainty. The authors might want to consider also this for discussion.</p>
+
+                <p>Lastly, I think that the scenario generated from comparative studies at species level may be explained by phylogenetic factors other than sexual selection. Only the inclusion of phylogeny, that allow to account for the shared history among species, into data analyses can lead to unequivocal adaptive explanations for the observed patterns. I see the difficulty in doing this with few species, as it is the case of the present study, but I would suggest the Authors to consider also this future perspective. Moreover, a phylogenetic comparative study would be aided by the recent development of a well-resolved phylogenetic tree for the genus Poecilia (Meredith 2011).</p>
+
+                <p>Minor comments:</p>
+
+                <p>Page 3: the authors should specify that also part of data on male aggressiveness (3 species from Table 1) come from previous studies, as they do for data on deceptive male mating behavior.</p>
+
+                <p>Page 5: since data on mate choice come from other studies is it so necessary to report a detailed description of methods for this section? Maybe the authors could refer to the already published methods and only give a brief additional description.</p>
+
+                <p>Page 6: how do the authors explain the complete absence of aggressive displays between the focal male and the audience male during the mate choice experiments? This sounds curious if considering that in all the examined species aggressive behaviors and dominance establishment are always observed during dyadic encounters.</p>
+
+                <div class="link-row expanded-example">
+                  <a href="/articles/2-75" title="View article and reports" class="examples-link show-arrows">View Article &amp; Reports</a>
+                  <div class="show-less-container">
+                    <a href="#" title="Show less" class="more-less-link less icon-link tiny">
+                      Show less <span class="f1r-icon icon-77_sub_marker_up link-arrow-tiny orange"></span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <span>Focus On The Science</span>
+            <div class="example-quote">
+              <div class="icon-col-container"><span class="quote-mark"></span></div>
+              <div class="quote-text">If the paper is in English, but not written by a native speaker, please be tolerant and just point out anything which changes the meaning: they have done a fantastic job in the first place.</div>
+              <div class="col-details t-body u-weight--rg u-mt--1">
+                <span class="quote-user">– Sue Malcolm</span>,
+                Institute of Child Health, University College London
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <span>Start At The End</span>
+            <div class="example-quote">
+              <div class="icon-col-container"><span class="quote-mark"></span></div>
+              <div class="quote-text">Look at the conclusion paragraph first, that’s going to tell you how exciting the science is. A good introduction tells you how a paper advances science; a good conclusion tells you how it’s going to change the world!</div>
+              <div class="col-details t-body u-weight--rg u-mt--1">
+                <span class="quote-user">– Vincent Rotello</span>,
+                The University of Massachusetts Amherst
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <span>Consider The Statistics</span>
+            <div class="example-quote">
+                <div class="icon-col-container"><span class="quote-mark"></span></div>
+                <div class="quote-text">It’s helpful if you comment on the number of replicates, the controls, and the statistical analyses. This information is crucial for understanding how robust the outcome is.</div>
+                <div class="col-details t-body u-weight--rg u-mt--1">
+                    <span class="quote-user">– Christine Mummery</span>,
+                    Leiden University Medical Center
+                </div>
+            </div>
+
+            <div class="example-detail">
+              <div class="icon-col-container"><span class="comment-box"></span></div>
+              <div class="section-body-text detail-heading">An example of addressing statistical analysis</div>
+              <div class="section-body-text detail-author">Chris Baker says:</div>
+
+              <div class="section-body-text detail-report-text col-details collapsed-section">
+                <p>In their response to my previous comments, the authors have clarified that only the data from the “Experimental phase” were used to calculate prediction accuracy. However, if I now understand the analysis procedure correctly, there are serious concerns with the approach adopted.</p>
+                
+                <div class="link-row">
+                  <a href="#" title="Read full report" class="more-less-link more icon-link tiny">
+                    Read full report <span class="f1r-icon icon-27_sub_marker link-arrow-tiny orange"></span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="section-body-text detail-report-text col-details expanded-section">
+                <p>In their response to my previous comments, the authors have clarified that only the data from the “Experimental phase” were used to calculate prediction accuracy. However, if I now understand the analysis procedure correctly, there are serious concerns with the approach adopted.</p>
+                <p>First, let me state what I now understand the analysis procedure to be:</p>
+
+                <ul class="number-list">
+                    <li>For each subject the PD values across the 20 trials were converted to z-scores.</li>
+
+                    <li>For each stimulus, the mean z-score was calculated.</li>
+
+                    <li>The sign of the mean z-score for each stimulus was used to make predictions.</li>
+
+                    <li>For each of the 20 trials, if the sign of the z-score on that trial was the same as for the mean z-score for that stimulus, a hit (correct prediction) was assigned. In contrast, if the sign of the z-score on that trial was the opposite as for the mean z-score for that stimulus, a miss (incorrect prediction) was assigned.</li>
+
+                    <li>For each stimulus the total hits and misses were calculated.</li>
+
+                    <li>Average hits (correct prediction) for each stimulus was calculated across subjects.</li>
+                </ul>
+
+                <p>If this is a correct description of the procedure, the problem is that the same data were used to determine the sign of the z-score that would be associated with a correct prediction and to determine the actual correct predictions. This will effectively guarantee a correct prediction rate above chance.</p>
+
+                <p>To check if this is true, I quickly generated random data and used the analysis procedure as laid out above (see MATLAB code below). Across 10,000 iterations of 100 random subjects, the average “prediction” accuracy was ~57% for each stimulus (standard deviation, 1.1%), remarkably similar to the values reported by the authors in their two studies.  In this simulation, I assumed that all subjects contributed 20 trials, but in the actual data analyzed in the study, some subjects contributed fewer than 20 trials due to artifacts in the pupil measurements.</p>
+
+                <p>If the above description of the analysis procedure is correct, then I think the authors have provided no evidence to support pupil dilation prediction of random events, with the results reflecting circularity in the analysis procedure.</p>
+
+                <p>However, if the above description of the procedure is incorrect, the authors need to clarify exactly what the analysis procedure was, perhaps by providing their analysis scripts.</p>
+
+                <div class="detail-report-subheading">MATLAB code:</div>
+
+<pre class="pre-code">nTrials = 10; % 10 trials for each stimulus/condition
+
+for boot = 1:10000 % 10,000 iterations for bootstrapping
+  
+  for i = 1:100 % 100 subjects
+
+    data = randn(nTrials,2); % generate random values for each trial
+
+    meandata = squeeze(mean(data(:))); % calculate mean
+    stddata = std(data(:)); % calculate standard deviation
+
+    zdata = (data - meandata)/(stddata); % convert to z-scores
+
+    meancond1 = mean(zdata(:,1)); % calculate mean for each stimulus/condition
+    meancond2 = mean(zdata(:,2));
+
+    if meancond1 &gt; 0 % evaluate sign of the mean values
+        conscore = 1; % conscore indicates for which condition, positive z-values will indicate correctness
+        conscoreB = 2; % conscoreB indicates for which condition, negative z-values will indicate correctness
+    elseif meancond2 &gt; 0
+        conscore = 2;
+        conscoreB = 1;
+    else
+        error = 'They are equal' % if mean z-values are equal, arbitrarily assign correctness
+        conscore = 1;
+        conscoreB = 2;
+    end
+
+    accScores(i) = sum(squeeze(zdata(:,conscore))&gt;0)./nTrials; %calculate average correct for each condition for each subject
+    accScoresB(i) = sum(squeeze(zdata(:,conscoreB))&lt;0)./nTrials;
+
+  end
+
+  mAcc(boot) = mean(accScores); % calculate average correct for each condition across subjects for each iteration
+  mAccB(boot) = mean(accScoresB);
+
+end
+
+meanBoot = mean(mAcc)% calculate mean correct for each condition across iterations
+meanBootB = mean(mAccB)
+
+stdBoot = std(mAcc)% calculate standard deviation for each condition across iterations
+stdBootB = std(mAccB)
+
+</pre>
+
+                <div class="link-row expanded-example">
+                  <a href="/articles/2-262" title="View article and reports" class="examples-link show-arrows">View Article &amp; Reports</a>
+                  <div class="show-less-container">
+                    <a href="#" title="Show less" class="more-less-link less icon-link tiny">
+                      Show less <span class="f1r-icon icon-77_sub_marker_up link-arrow-tiny orange"></span>
+                    </a>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </li>
+
+          <li>
+            <span>If It’s Good, Say So</span>
+            <div class="example-quote">
+                <div class="icon-col-container"><span class="quote-mark"></span></div>
+                <div class="quote-text">Don’t be afraid to be positive. If a paper that you are asked to review is really good, say so!</div>
+                <div class="col-details t-body u-weight--rg u-mt--1">
+                    <span class="quote-user">– Anthony Imbalzano</span>,
+                    University of Massachusetts Medical School
+                </div>
+            </div>
+
+            <div class="example-detail">
+              <div class="icon-col-container"><span class="comment-box"></span></div>
+              <div class="section-body-text detail-heading">Positive comments in a detailed review</div>
+              <div class="section-body-text detail-author">Sue Griffin says:</div>
+
+              <div class="section-body-text detail-report-text col-details collapsed-section">
+                <p>I think this paper excellent and is an important addition to the literature. I really like the conceptualization of a self-replicating cycle as it illustrates the concept that the “problem” starts with the neuron, i.e., due to one or more of a variety of insults, the neuron is negatively impacted and releases H1, which in turn activates microglia with over expression of cytokines that may, when limited, foster repair but when activated becomes chronic (as is demonstrated here with the potential of cyclic H1 release) and thus facilitates neurotoxicity.  I hope the authors intend to measure cytokine expression soon, especially IL-1 and TNF in both astrocytes and microglia, and S100B in astrocytes.</p>
+
+                <div class="link-row">
+                    <a href="#" title="Read full report" class="more-less-link more icon-link tiny">
+                        Read full report <span class="f1r-icon icon-27_sub_marker link-arrow-tiny orange"></span>
+                    </a>
+                </div>
+              </div>
+              
+              <div class="section-body-text detail-report-text col-details expanded-section">
+                <p>I think this paper excellent and is an important addition to the literature. I really like the conceptualization of a self-replicating cycle as it illustrates the concept that the “problem” starts with the neuron, i.e., due to one or more of a variety of insults, the neuron is negatively impacted and releases H1, which in turn activates microglia with over expression of cytokines that may, when limited, foster repair but when activated becomes chronic (as is demonstrated here with the potential of cyclic H1 release) and thus facilitates neurotoxicity.  I hope the authors intend to measure cytokine expression soon, especially IL-1 and TNF in both astrocytes and microglia, and S100B in astrocytes.</p>
+
+                <div class="detail-report-subheading">02/08/2013 ‐ additional comments</div>
+                <p>In more detail, Gilthorpe and colleagues provide novel experimental data that demonstrate a new role for a specific histone protein—the linker histone, H1—in neurodegeneration. This study, which was originally designed to identify axonal chemorepellents, actually provided a previously unknown role for H1, as well as other novel and thought provoking results. Fortuitously, as sometimes happens, the authors had a pleasant surprise: their results set some old dogmas on their respective ears and opened up new avenues of approach for studying the role of histones in self-amplification of neurodegenerative cycles. In point, they show that H1 is not just a nice little partner of nuclear DNA as previously thought. H1 is released from ‘damaged’ (or leaky) neurons, kills adjacent healthy neurons, and promotes a proinflammatory profile in both microglia and astrocytes.</p>
+
+                <p>Interestingly, the authors’ conceptualization of a damaged neuron → H1 release → healthy neuron killing cycle does not take into account the H1-mediated proinflammatory glial response. This facet of the study opens for these investigators a new avenue they may wish to follow: the role of H1 in stimulation of neuroinflammation with overexpression of cytokines. This is interesting, as neuronal injury has been shown to set in motion an acute phase response that activates glia, increases their expression of cytokines (interleukin-1 and S100B), which, in turn, induce neurons to produce excess Alzheimer-related proteins such as βAPP and ApoE (favoring formation of mature Aβ/ApoE plaques), activated MAPK-p38 and hyperphosphorylated tau (favoring formation of neurofibrillary tangles), and α synuclein (favoring formation of Lewy bodies). To date, the neuronal response shown responsible for stimulating glia is neuronal stress related release of sAPP, but these H1 results from Gilthorpe and colleagues may contribute to or exacerbate the role of sAPP.</p>
+                
+                <div class="link-row expanded-example">
+                    <a href="/articles/2-148" title="View article and reports" class="examples-link show-arrows">View Article &amp; Reports</a>
+                    <div class="show-less-container">
+                        <a href="#" title="Show less" class="more-less-link less icon-link tiny">
+                            Show less <span class="f1r-icon icon-77_sub_marker_up link-arrow-tiny orange"></span>
+                        </a>
+                    </div>
+                </div>
+
+              </div>
+            </div>
+          </li>
+
+        </ul>
+
+      </div>
+        </div>
+        
+        <!-- Sidebar Right -->
+        <div class="col-md-2 sidebar-right">
+            <div class="site-nav u-hide u-show--ib@md">
+                <div class="site-nav-heading heading5 align-right">
+                    About F1000Research
+                </div>
+                <div class="site-nav-option">
+                    <a href="/about" class="sidebar-link" title="Open the How it Works page.">How it Works</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="/for-referees/guidelines" class="sidebar-link" title="Open the Reviewer Guidelines page.">For Reviewers</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="/advisors" class="sidebar-link" title="Open the advisors page.">Our Advisors</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="/about/policies" class="sidebar-link" title="Open the policies page.">Policies</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="/glossary" class="sidebar-link" title="Open the glossary page.">Glossary</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="/faqs" class="sidebar-link" title="Open the FAQs page.">FAQs</a>
+                </div>
+                <div class="site-nav-option">
+                    <a href="/contact" class="sidebar-link" title="Open the contact page.">Contact</a>
+                </div>
+            
+        </div>
+   
+
+<div class="site-nav-heading heading5 extra-top-padding">Peer Review Examples</div>
+<div class="site-nav-option">
+  <a href="/for-referees/peer-reviewing-tips/examples#critical-rereview" class="sidebar-link">
+      Critical re-review with well-organized points of concern
+  </a>
+</div>
+
+<div class="site-nav-option">
+  <a href="/for-referees/peer-reviewing-tips/examples#positive-feedback" class="sidebar-link">
+      Positive feedback with specific examples
+  </a>
+</div>
+
+<div class="site-nav-option">
+  <a href="/for-referees/peer-reviewing-tips/examples#concise-review" class="sidebar-link">
+      Concise review with suggestions for a few minor revisions
+  </a>
+</div>
+
+<div class="site-nav-option">
+  <a href="/for-referees/peer-reviewing-tips/examples#clear-report" class="sidebar-link">
+      Clear report emphasizes relevance of the article
+  </a>
+</div>
+<a href="/for-referees/peer-reviewing-tips/examples" class="icon-link">VIEW EXAMPLES <span class="f1r-icon icon-27_sub_marker link-arrow-small orange"></span></a>
+
+<div class="sidebar-info-box for-referees-sidebar">
+  <div class="sidebar-heading-box">Other Resources</div>
+  <div class="sidebar-item-wrapper first">
+      <div class="sidebar-item-title">Peer Review: The Nuts And Bolts</div>
+      <div class="sidebar-item-published">Published by Sense About Science</div>
+      <a href="https://senseaboutscience.org/activities/peer-review-the-nuts-and-bolts-2/" class="icon-link" target="_blank">Read article <span class="f1r-icon icon-27_sub_marker read-article-arrow orange"></span></a>
+  </div>
+  <div class="sidebar-item-wrapper">
+      <div class="sidebar-item-title">A Guide to Peer Review in Ecology and Evolution</div>
+      <div class="sidebar-item-published">Published by the British Ecological Society</div>
+      <a href="http://www.britishecologicalsociety.org/publications/journals/" target="_blank" class="icon-link">Read Article <span class="f1r-icon icon-27_sub_marker read-article-arrow orange"></span></a>
+  </div>
+  <div class="sidebar-item-wrapper">
+      <div class="sidebar-item-title">Are We Training Pit Bulls To Review Our Manuscripts?</div>
+      <div class="sidebar-item-published">By Virginia Walbot (Stanford University)</div>
+      <a href="http://jbiol.com/content/8/3/24" target="_blank" class="icon-link">Read Article <span class="f1r-icon icon-27_sub_marker read-article-arrow orange"></span></a>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content End -->
+
+
+{% endblock %}
+
+ 
+
+ 
